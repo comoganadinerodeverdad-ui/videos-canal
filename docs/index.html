@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La pizarra de Nico</title>
+<meta name="claude:search" content="Borrador de la web de un maestro de primaria: un aula ilustrada que se recorre de lado a lado, con una mascota (una pizarra con ojos) que camina entre zonas: pizarra, Lengua, Matemáticas, Conocimiento del medio, tutoría y vídeos. Cada zona se abre con ideas de aula y análisis de criterios de evaluación. Estilo verde pizarra y dorado, hecho con ilustraciones vectoriales.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2D3E36;--dark:#243229;--gold:#C4A470;--cream:#F1EAD6;--ink:#1B261F;--coral:#E5836F;--yel:#F0CD5A;--mint:#8FCFAE;--sky:#8DBBD6;--wood:#B9855A}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--cream);font-family:Poppins,sans-serif;line-height:1.5;overflow:hidden}
+h1,h2,h3{font-family:Lora,serif;margin:0}a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:linear-gradient(var(--dark),rgba(36,50,41,.0))}
+.brand{display:flex;align-items:center;gap:10px;font-family:Lora,serif;font-weight:700;font-size:18px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav button{font:600 12px Poppins,sans-serif;color:var(--cream);background:rgba(241,234,214,.1);border:2px solid transparent;border-radius:999px;padding:6px 12px;cursor:pointer}
+nav button.on{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+main{display:flex;height:100vh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.room{position:relative;flex:0 0 100vw;min-width:0;height:100vh;scroll-snap-align:start;padding:76px 7vw 150px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;align-items:center;overflow:hidden}
+.room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:repeating-linear-gradient(90deg,#B9855A 0 120px,#A87549 120px 122px);border-top:5px solid var(--ink)}
+.room.r1{background:#2D3E36}.room.r2{background:#33473C}.room.r3{background:#2A3F3A}.room.r4{background:#2E4136}.room.r5{background:#313F38}.room.r6{background:#27382F}
+.scene{align-self:end;justify-self:center;width:100%;max-height:52vh;z-index:1;margin-bottom:-16px}
+.scene svg{width:100%;height:auto;max-height:52vh;display:block}
+.card{position:relative;z-index:2;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:26px;padding:22px 24px 24px;max-height:calc(100vh - 250px);overflow:auto}
+.card i{display:block;width:52px;height:10px;border-radius:6px;margin-bottom:12px}
+.card h2{font-size:clamp(26px,4vw,40px);line-height:1.1;margin-bottom:8px}
+.card p{margin:0 0 12px}.sub{color:#5a6b5f;font-weight:600;font-size:14px;margin:0 0 10px!important}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;border:3px solid var(--ink);font:700 14px Poppins,sans-serif;text-decoration:none;color:var(--ink);background:var(--gold);cursor:pointer;margin:2px 6px 6px 0}
+.btn.alt{background:var(--yel)}
+details{border:3px solid var(--ink);border-radius:16px;margin:8px 0;background:#fff8e6;overflow:hidden}
+summary{cursor:pointer;font-weight:700;padding:9px 14px;list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:"＋ ";color:#b9704f}details[open] summary::before{content:"－ "}
+details div{padding:0 14px 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{background:var(--dark);color:var(--cream);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.src{font-size:12px;color:#5a6b5f;margin-top:10px}
+#piz{position:fixed;left:6vw;bottom:70px;z-index:15;width:84px;pointer-events:none;transition:transform .25s}
+#piz svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+#piz .leg{transform-box:fill-box;transform-origin:50% 0}
+#piz.walk svg{animation:bob .32s ease-in-out infinite}
+#piz.walk .l1{animation:step .32s ease-in-out infinite}#piz.walk .l2{animation:step .32s ease-in-out infinite reverse}
+@keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes step{50%{transform:rotate(22deg)}}
+.arrow{position:fixed;top:50%;z-index:20;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--gold);color:var(--ink);font:700 22px Poppins,sans-serif;cursor:pointer;transform:translateY(-50%)}
+#prev{left:10px}#next{right:10px}
+@media(max-width:820px){.room{grid-template-columns:1fr;padding:70px 5vw 150px;align-items:start;gap:0}.scene{display:none}.card{max-height:calc(100vh - 235px)}nav button{padding:5px 8px;font-size:11px}.brand span{display:none}#piz{width:62px;bottom:62px}.arrow{top:auto;bottom:80px;transform:none;width:42px;height:42px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 60 60" width="38" height="38" aria-label="NV"><circle cx="30" cy="30" r="27" fill="#C4A470" stroke="#1B261F" stroke-width="3"/><text x="30" y="39" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="24" fill="#1B261F">NV</text></svg><span>La pizarra de Nico</span></div>
+<nav id="nav"><button data-i="0">Pizarra</button><button data-i="1">Lengua</button><button data-i="2">Matemáticas</button><button data-i="3">Conocimiento del medio</button><button data-i="4">Tutoría</button><button data-i="5">Vídeos</button></nav></header>
+<button class="arrow" id="prev" aria-label="Anterior">‹</button><button class="arrow" id="next" aria-label="Siguiente">›</button>
+<div id="piz" aria-hidden="true"><svg viewBox="-130 -170 260 400"><g stroke="#1B261F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g class="leg l1"><path d="M-45,125 L-55,185" fill="none"/><ellipse cx="-62" cy="192" rx="32" ry="16" fill="#E5836F"/></g><g class="leg l2"><path d="M45,125 L55,185" fill="none"/><ellipse cx="62" cy="192" rx="32" ry="16" fill="#E5836F"/></g><rect x="-115" y="-150" width="230" height="285" rx="26" fill="#C28E5A"/><rect x="-97" y="-132" width="194" height="225" rx="14" fill="#2F4A3C"/><rect x="-97" y="100" width="194" height="26" rx="8" fill="#C28E5A"/><circle cx="-42" cy="-70" r="30" fill="#fff"/><circle cx="-34" cy="-78" r="13" fill="#1B261F" stroke="none"/><circle cx="42" cy="-70" r="30" fill="#fff"/><circle cx="50" cy="-78" r="13" fill="#1B261F" stroke="none"/><path d="M-34,-8 Q0,32 34,-8" fill="#fff"/><path d="M-62,58 L-20,28 L10,52 L58,18" fill="none" stroke="#F1EAD6"/></g></svg></div>
+<main id="aula">
+
+<section class="room r1" id="pizarra"><div class="card"><i style="background:var(--gold)"></i><h2>Ideas de aula para enseñar y evaluar mejor</h2><p>Soy Nico, maestro de primaria. Cuento en menos de un minuto lo que pasa de verdad en clase. Entra y recorre el aula.</p><button class="btn" data-go="1">Entrar en el aula →</button><a class="btn alt" href="#redes" data-go="5">Sígueme</a></div>
+<div class="scene"><svg viewBox="0 0 600 420"><rect x="40" y="30" width="520" height="290" rx="14" fill="#C28E5A" stroke="#1B261F" stroke-width="6"/><rect x="62" y="52" width="476" height="246" rx="8" fill="#2F4A3C" stroke="#1B261F" stroke-width="4"/><g stroke="#F1EAD6" stroke-width="7" stroke-linecap="round" fill="none"><path d="M110 110 q30 -30 60 0 t60 0"/><path d="M110 160 h170"/><path d="M110 200 h120"/><path d="M330 120 l40 40 l60 -50"/><circle cx="440" cy="220" r="34"/></g><rect x="40" y="320" width="520" height="22" rx="8" fill="#C28E5A" stroke="#1B261F" stroke-width="5"/><rect x="90" y="323" width="46" height="14" rx="5" fill="#fff" stroke="#1B261F" stroke-width="3"/><rect x="150" y="323" width="30" height="14" rx="5" fill="#F0CD5A" stroke="#1B261F" stroke-width="3"/><circle cx="80" cy="390" r="0" fill="none"/></svg></div></section>
+
+<section class="room r2" id="lengua"><div class="card"><i style="background:var(--coral)"></i><h2>Lengua</h2><p class="sub">Ortografía y lectura</p><p>Ortografía y lectura sin acostumbrar el ojo a las faltas.</p>
+<details><summary>Analizar criterios · Lengua 6.º, criterio 5.1</summary><div><p>Un criterio se entiende mejor cuando lo desmontas en piezas y decides qué observar de cada una. Estas son las seis piezas del criterio 5.1 y cómo se ven en una actividad real.</p>
+<div class="chips"><span class="chip">1 · Producir: lo escribe el alumno</span><span class="chip">2 · Texto de relativa complejidad</span><span class="chip">3 · Coherencia y adecuación</span><span class="chip">4 · Distintos soportes</span><span class="chip">5 · Normas al servicio de la cohesión</span><span class="chip">6 · El proceso: planificar, revisar, editar</span></div>
+<p><b>Tres actividades para evaluarlo:</b> la carta para otra clase, las instrucciones de un juego y una noticia del cole.</p><p class="src">Criterio: Decreto 66/2022 (Cantabria), BOC n.º 135.</p></div></details>
+<details><summary>La carta para otra clase</summary><div>Observas el plan previo, la revisión con un compañero, la cohesión y el progreso entre borrador y versión final.</div></details>
+<details><summary>Las instrucciones de un juego</summary><div>Observas el orden y la claridad, el plan previo y si lo revisó con un compañero.</div></details>
+<details><summary>Una noticia del cole</summary><div>Observas el soporte (papel y pantalla), la puntuación y los conectores, y el progreso entre su borrador y la versión final.</div></details></div>
+<div class="scene"><svg viewBox="0 0 600 420"><rect x="60" y="190" width="480" height="30" rx="8" fill="#E5836F" stroke="#1B261F" stroke-width="6"/><rect x="90" y="220" width="22" height="130" fill="#C28E5A" stroke="#1B261F" stroke-width="5"/><rect x="488" y="220" width="22" height="130" fill="#C28E5A" stroke="#1B261F" stroke-width="5"/><path d="M150 190 q70 -50 150 0 q80 -50 150 0 v-8 q-70 -50 -150 0 q-80 -50 -150 0z" fill="#F1EAD6" stroke="#1B261F" stroke-width="5"/><g transform="translate(130 40)"><rect width="120" height="90" rx="10" fill="#F0CD5A" stroke="#1B261F" stroke-width="5"/><text x="60" y="64" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="52" fill="#1B261F">Aa</text></g><g transform="translate(300 60) rotate(8)"><rect width="110" height="80" rx="10" fill="#8FCFAE" stroke="#1B261F" stroke-width="5"/><path d="M18 30h74M18 50h54" stroke="#1B261F" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(440 150) rotate(-35)"><rect width="110" height="16" rx="5" fill="#F0CD5A" stroke="#1B261F" stroke-width="4"/><path d="M110 0l22 8-22 8z" fill="#F1EAD6" stroke="#1B261F" stroke-width="4"/></g></svg></div></section>
+
+<section class="room r3" id="mates"><div class="card"><i style="background:var(--yel)"></i><h2>Matemáticas</h2><p class="sub">Problemas que hacen pensar</p><p>Problemas que hacen pensar, también cuando no tienen pregunta: un enunciado y tres preguntas inventadas.</p><a class="btn" href="https://www.instagram.com/reel/Dgo1-g7hfgR/">Ver el vídeo</a><p class="src">Me inspiro en J. A. Fernández Bravo.</p></div>
+<div class="scene"><svg viewBox="0 0 600 420"><rect x="90" y="60" width="420" height="300" rx="14" fill="#F1EAD6" stroke="#1B261F" stroke-width="6"/><g stroke="#1B261F" stroke-width="6"><path d="M130 130h340M130 210h340M130 290h340"/></g><g stroke="#1B261F" stroke-width="5"><circle cx="190" cy="130" r="22" fill="#E5836F"/><circle cx="250" cy="130" r="22" fill="#E5836F"/><circle cx="320" cy="130" r="22" fill="#F0CD5A"/><circle cx="220" cy="210" r="22" fill="#8FCFAE"/><circle cx="300" cy="210" r="22" fill="#8FCFAE"/><circle cx="360" cy="210" r="22" fill="#8FCFAE"/><circle cx="420" cy="210" r="22" fill="#8DBBD6"/><circle cx="200" cy="290" r="22" fill="#F0CD5A"/><circle cx="410" cy="290" r="22" fill="#E5836F"/></g><path d="M130 60v300M470 60v300" stroke="#1B261F" stroke-width="6" opacity="0"/></svg></div></section>
+
+<section class="room r4" id="medio"><div class="card"><i style="background:var(--mint)"></i><h2>Conocimiento del medio</h2><p class="sub">Aprender el entorno haciendo, preguntando y observando</p>
+<details><summary>Analizar criterios · 6.º, criterio 2.3</summary><div><p>El criterio, desmontado en piezas: <b>diseñar</b> y realizar experimentos guiados · cuando la investigación lo requiera · técnicas de indagación y modelos · instrumentos y dispositivos de forma segura · observaciones y mediciones precisas, bien registradas.</p>
+<p>Si solo miras el resultado del experimento, no evalúas todo el criterio: observa también cómo se usan los instrumentos y cómo se registran los datos.</p><p class="src">Criterio: Decreto 66/2022 (Cantabria), BOC n.º 135.</p></div></details>
+<details><summary>¿Qué material absorbe más agua?</summary><div>Predicen, prueban, miden, anotan y comentan los resultados entre todos. Observas la seguridad con los instrumentos y el registro preciso.</div></details>
+<details><summary>Medir la temperatura del agua</summary><div>Observas cómo usa el termómetro con seguridad y si anota cada medida con su unidad.</div></details>
+<details><summary>Cómo crece una planta</summary><div>Observas qué observa y qué mide en cada fecha, y si lo registra de forma ordenada y correcta.</div></details></div>
+<div class="scene"><svg viewBox="0 0 600 420"><circle cx="170" cy="190" r="100" fill="#8DBBD6" stroke="#1B261F" stroke-width="6"/><path d="M110 150q40-40 70 0t40 50q-50 20-60 60-40-10-50-60z" fill="#8FCFAE" stroke="#1B261F" stroke-width="5"/><rect x="150" y="290" width="40" height="40" fill="#C28E5A" stroke="#1B261F" stroke-width="5"/><rect x="110" y="330" width="120" height="16" rx="6" fill="#C28E5A" stroke="#1B261F" stroke-width="5"/><path d="M420 340h110l-14-90h-82z" fill="#E5836F" stroke="#1B261F" stroke-width="6"/><path d="M475 250V150" stroke="#1B261F" stroke-width="7"/><path d="M475 190q-60-10-60-60 50 0 60 60zM475 160q60-10 60-60-50 0-60 60z" fill="#8FCFAE" stroke="#1B261F" stroke-width="5"/><g transform="translate(300 270)"><rect width="46" height="80" rx="10" fill="#F1EAD6" stroke="#1B261F" stroke-width="5"/><rect x="3" y="30" width="40" height="46" rx="8" fill="#8DBBD6"/></g></svg></div></section>
+
+<section class="room r5" id="tutoria"><div class="card"><i style="background:var(--sky)"></i><h2>Tutoría y gestión de aula</h2><p class="sub">Rutinas, normas y clima</p><p>Rutinas, normas y clima para que la clase funcione. Y estos hilos cruzan todas las áreas:</p>
+<div class="chips"><span class="chip">Evaluar para aprender</span><span class="chip">Atención a la diversidad</span><span class="chip">DUA</span><span class="chip">Convivencia</span></div>
+<p>Evaluar para aprender: el error como parte del proceso. DUA: cada uno aprende a su manera. Convivencia: aprender a vivir y trabajar juntos.</p></div>
+<div class="scene"><svg viewBox="0 0 600 420"><ellipse cx="300" cy="320" rx="240" ry="60" fill="#E5836F" stroke="#1B261F" stroke-width="6"/><ellipse cx="300" cy="320" rx="150" ry="36" fill="#F1EAD6" stroke="#1B261F" stroke-width="5"/><g stroke="#1B261F" stroke-width="5" fill="#8FCFAE"><rect x="130" y="250" width="50" height="46" rx="8"/><rect x="420" y="250" width="50" height="46" rx="8"/><rect x="275" y="352" width="50" height="40" rx="8"/></g><g transform="translate(220 40)"><rect width="160" height="130" rx="10" fill="#F0CD5A" stroke="#1B261F" stroke-width="5"/><path d="M24 40h112M24 70h112M24 100h76" stroke="#1B261F" stroke-width="6" stroke-linecap="round"/></g></svg></div></section>
+
+<section class="room r6" id="redes"><div class="card"><i style="background:var(--gold)"></i><h2>Vídeos y redes</h2><p class="sub">Se abren en Instagram</p>
+<a class="btn" href="https://www.instagram.com/reel/Dgo1-g7hfgR/">Problemas sin pregunta</a><a class="btn" href="https://www.instagram.com/reel/DgmSWQgpmFE/">Nunca les pongo textos con faltas</a>
+<p class="sub" style="margin-top:12px!important">Me inspiran</p><div class="chips"><span class="chip">Neus Sanmartí</span><span class="chip">J. A. Fernández Bravo</span><span class="chip">Coral Elizondo y el CAST</span><span class="chip">Wynne Harlen</span><span class="chip">Schneider y Robin</span><span class="chip">Boqué y Torrego</span><span class="chip">Carles Caño</span></div>
+<p class="sub">Sígueme</p><a class="btn alt" href="https://www.instagram.com/la.pizarra.de.nico/">Instagram</a><a class="btn alt" href="https://www.tiktok.com/@la.pizarra.de.nico">TikTok</a><a class="btn alt" href="https://www.youtube.com/@lapizarradenico">YouTube</a></div>
+<div class="scene"><svg viewBox="0 0 600 420"><rect x="80" y="50" width="440" height="270" rx="26" fill="#1B261F" stroke="#C4A470" stroke-width="8"/><rect x="104" y="74" width="392" height="222" rx="14" fill="#2F4A3C"/><path d="M270 130l90 55-90 55z" fill="#F0CD5A" stroke="#1B261F" stroke-width="6" stroke-linejoin="round"/><rect x="250" y="320" width="100" height="24" fill="#C4A470" stroke="#1B261F" stroke-width="5"/><rect x="200" y="344" width="200" height="16" rx="8" fill="#C4A470" stroke="#1B261F" stroke-width="5"/></svg></div></section>
+</main>
+<script>
+(function(){
+var m=document.getElementById('aula'),rooms=[].slice.call(m.querySelectorAll('.room')),btns=[].slice.call(document.querySelectorAll('#nav button')),piz=document.getElementById('piz');
+function idx(){return Math.round(m.scrollLeft/m.clientWidth)}
+function go(i){i=Math.max(0,Math.min(rooms.length-1,i));m.scrollTo({left:i*m.clientWidth,behavior:'smooth'})}
+btns.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.go)})});
+document.getElementById('prev').addEventListener('click',function(){go(idx()-1)});
+document.getElementById('next').addEventListener('click',function(){go(idx()+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx()+1);if(e.key==='ArrowLeft')go(idx()-1)});
+var last=0,t;
+m.addEventListener('scroll',function(){var x=m.scrollLeft;if(x!==last){piz.style.transform=x<last?'scaleX(-1)':'scaleX(1)';piz.classList.add('walk')}last=x;clearTimeout(t);t=setTimeout(function(){piz.classList.remove('walk')},160);var i=idx();btns.forEach(function(b,k){b.classList.toggle('on',k===i)})});
+btns[0].classList.add('on');
+})();
+</script>
+</body></html>
