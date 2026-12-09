@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La pizarra de Nico · Nota o comentario</title>
+<style>
+  @font-face { font-family: Lora; src: url(fonts/Lora.ttf); font-weight: 400 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-ExtraBold.ttf); font-weight: 800; }
+
+  html, body { margin: 0; padding: 0; background: #2D3E36; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #2D3E36; }
+  .scene { position: absolute; inset: 0; display: none; transform-origin: 50% 45%; }
+  /* .o = punto de anclaje (centro del objeto); .c = contenido centrado en ese punto */
+  .o { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+  .c { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+  svg { display: block; overflow: visible; }
+  .ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+  .title { font-family: Lora; font-weight: 700; font-size: 62px; color: #F1EAD6;
+           text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; text-align: center; }
+  .label { font-family: Poppins; font-weight: 700; font-size: 29px; color: #C4A470; letter-spacing: 5px;
+           white-space: nowrap; padding-bottom: 12px; border-bottom: 3px solid #C4A470; }
+  .card { width: 790px; box-sizing: border-box; padding: 44px 52px 50px; background: #F1EAD6;
+          border: 6px solid #1B261F; border-radius: 40px; box-shadow: 0 12px 0 #1B261F;
+          font-family: Lora; font-weight: 700; font-size: 74px; line-height: 1.16; color: #1B261F; text-align: center; }
+  .pill { font-family: Poppins; font-weight: 700; font-size: 34px; color: #1B261F; background: #C4A470;
+          border: 5px solid #1B261F; border-radius: 999px; padding: 10px 34px; box-shadow: 0 7px 0 #1B261F; white-space: nowrap; }
+  .kw { font-family: Lora; font-weight: 700; text-transform: uppercase; white-space: nowrap; position: relative;
+        text-shadow: 0 6px 0 #1B261F; letter-spacing: 1px; }
+  .hl { display: inline-block; position: relative; transform-origin: 50% 60%; }
+  .u { position: absolute; left: -3%; width: 106%; bottom: -10px; height: 18px; }
+  .u path, .dp { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .u path { stroke-width: 5; }
+  .bubble { background: #F1EAD6; border: 6px solid #1B261F; border-radius: 34px; box-shadow: 0 10px 0 #1B261F; }
+  .row { display: flex; align-items: center; gap: 24px; font-family: Poppins; font-weight: 700; font-size: 44px;
+         color: #1B261F; white-space: nowrap; }
+  .credit { width: 830px; box-sizing: border-box; background: rgba(27, 38, 31, .92); border: 4px solid #C4A470;
+            border-radius: 30px; padding: 26px 30px 30px; font-family: Poppins; font-weight: 600; font-size: 33px;
+            line-height: 1.45; color: #F1EAD6; text-align: center; }
+  .credit .ln { display: block; }
+  .nv { width: 92px; height: 92px; border-radius: 50%; background: #C4A470; border: 4px solid #1B261F;
+        display: flex; align-items: center; justify-content: center; font-family: Lora; font-weight: 700;
+        font-size: 36px; color: #1B261F; box-sizing: border-box; box-shadow: 0 4px 0 #1B261F; }
+</style>
+<script src="tiempos.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ---------------------------------------------------------------------
+//  Paleta
+// ---------------------------------------------------------------------
+const C = { bg:'#2D3E36', gold:'#C4A470', cream:'#F1EAD6', coral:'#E5836F', yellow:'#F0CD5A',
+            mint:'#8FCFAE', blue:'#8DBBD6', dark:'#1B261F', red:'#D9453B', line:'#B8B09A',
+            board:'#3C5A4B', goldDark:'#A98A57' };
+
+// ---------------------------------------------------------------------
+//  Utilidades de animación (todo es función pura del tiempo t)
+// ---------------------------------------------------------------------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const pr = (t, t0, d) => cl((t - t0) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const eEl = p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -9 * p) * Math.sin((p * 9 - .75) * (2 * Math.PI / 3)) + 1;
+const eBounce = p => { const n = 7.5625, d = 2.75;
+  if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
+  if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+const TAU = Math.PI * 2;
+
+const cache = {};
+const G = id => cache[id] || (cache[id] = document.getElementById(id));
+
+// Mezcla de estados {x,y,s,sx,sy,r,o}
+function M(...a) {
+  const q = { x: 0, y: 0, s: 1, sx: 1, sy: 1, r: 0, o: 1 };
+  for (const z of a) { if (!z) continue;
+    q.x += z.x || 0; q.y += z.y || 0; q.r += z.r || 0;
+    q.s *= z.s ?? 1; q.sx *= z.sx ?? 1; q.sy *= z.sy ?? 1; q.o *= z.o ?? 1; }
+  return q;
+}
+// Aplica estado a un elemento HTML
+function S(id, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.style.transform = `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px) rotate(${q.r.toFixed(2)}deg) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)},${Math.max(1e-4, q.s * q.sy).toFixed(4)})`;
+  e.style.opacity = cl(q.o).toFixed(3);
+}
+// Aplica estado a un elemento SVG alrededor del punto (cx,cy)
+function A(id, cx, cy, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.setAttribute('transform', `translate(${(q.x + cx).toFixed(2)} ${(q.y + cy).toFixed(2)}) rotate(${q.r.toFixed(2)}) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)} ${Math.max(1e-4, q.s * q.sy).toFixed(4)}) translate(${-cx} ${-cy})`);
+  e.setAttribute('opacity', cl(q.o).toFixed(3));
+}
+// Entradas: up, down, left, right, pop, zoom, drop, stamp
+function E(t, t0, k = 'up', d = .55) {
+  if (t < t0) return { o: 0 };
+  const p = pr(t, t0, d), fo = cl((t - t0) / (d * .3));
+  switch (k) {
+    case 'up':    return { y: (1 - eBack(p)) * 170, o: fo };
+    case 'down':  return { y: -(1 - eBack(p)) * 170, o: fo };
+    case 'left':  return { x: -(1 - eBack(p)) * 850, r: -(1 - eOut(p)) * 10, o: fo };
+    case 'right': return { x: (1 - eBack(p)) * 850, r: (1 - eOut(p)) * 10, o: fo };
+    case 'pop':   return { s: Math.max(.001, eEl(p)), o: fo };
+    case 'zoom':  return { s: .2 + .8 * eBack(p), o: fo };
+    case 'drop':  return { y: -(1 - eBounce(p)) * 750, o: fo };
+    case 'stamp': return { s: 1 + (1 - eOut(p)) * 2.2, r: -(1 - eOut(p)) * 25, o: fo };
+  }
+}
+// Salida
+function X(t, t0, d = .3) { if (t < t0) return {}; const p = eInOut(pr(t, t0, d)); return { s: 1 - .6 * p, o: 1 - p, y: -30 * p }; }
+const bob = (t, a = 8, f = .5, ph = 0) => ({ y: a * Math.sin(TAU * f * t + ph) });
+const sway = (t, a = 2, f = .4, ph = 0) => ({ r: a * Math.sin(TAU * f * t + ph) });
+const breathe = (t, a = .025, f = .45, ph = 0) => ({ s: 1 + a * Math.sin(TAU * f * t + ph) });
+const pulse = (t, t0, a = .2, d = .45) => { const p = pr(t, t0, d); return { s: 1 + a * Math.sin(Math.PI * p) }; };
+const shake = (t, t0, a = 6, d = .45) => { const p = pr(t, t0, d); return { r: (p > 0 && p < 1) ? a * Math.sin(p * Math.PI * 6) * (1 - p) : 0 }; };
+const hop = (t, t0, h = 40, d = .4) => { const p = pr(t, t0, d); return { y: -h * Math.sin(Math.PI * p) }; };
+function drawP(id, p) { const e = G(id); if (e) { e.style.strokeDashoffset = (1 - cl(p)).toFixed(4); e.style.opacity = p > .001 ? 1 : 0; } }
+
+// Palabra resaltada dentro de un texto: cambia de color, salta y se subraya
+function HL(id, t, t0, col, amt = .18) {
+  const e = G(id); if (!e) return;
+  e.style.color = t >= t0 ? col : '';
+  S(id, pulse(t, t0, amt, .5));
+  const u = G(id + '_u'); if (u) { u.style.stroke = col; drawP(id + '_u', eOut(pr(t, t0 + .08, .45))); }
+}
+
+// ---------------------------------------------------------------------
+//  Constructores HTML / SVG
+// ---------------------------------------------------------------------
+const O = (id, x, y, inner, cls = '', style = '') =>
+  `<div class="o" id="${id}" style="left:${x}px;top:${y}px"><div class="c ${cls}" style="${style}">${inner}</div></div>`;
+const U = id => `<svg class="u" viewBox="0 0 100 14" preserveAspectRatio="none"><path id="${id}_u" pathLength="1" d="M2 9 Q 26 3 50 8 T 98 6"/></svg>`;
+const hl = (id, txt) => `<span class="hl" id="${id}">${txt}${U(id)}</span>`;
+const kw = (id, x, y, txt, col, size) => O(id, x, y, `<span class="kw" style="color:${col};font-size:${size}px">${txt}${U(id + 'k')}</span>`);
+
+// Flecha dibujable (curva cuadrática con punta)
+function arrow(id, x0, y0, cx, cy, x1, y1, col, w = 9) {
+  const ang = Math.atan2(y1 - cy, x1 - cx) * 180 / Math.PI;
+  return `<path id="${id}" class="dp" pathLength="1" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" stroke="${col}" stroke-width="${w}"/>
+    <g id="${id}_h" opacity="0"><path d="M${x1 - 26} ${y1 - 17} L${x1} ${y1} L${x1 - 26} ${y1 + 17}" transform="rotate(${ang} ${x1} ${y1})"
+      fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function arrowAt(id, t, t0, d = .6) {
+  const p = eInOut(pr(t, t0, d)); drawP(id, p);
+  const h = G(id + '_h'); if (h) h.setAttribute('opacity', p > .9 ? 1 : 0);
+}
+
+// Hoja de trabajo (con nota roja o con comentario)
+function sheet(id, { grade = null, comment = false, w = 300 } = {}) {
+  const h = w * 390 / 300;
+  const lines = grade !== null ? [[105, 150], [145, 140], [200, 258], [240, 236], [280, 258], [320, 200]]
+              : comment ? [[105, 170], [145, 180], [190, 250]]
+              : [[105, 250], [145, 230], [185, 258], [225, 210]];
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 300 390">
+    <rect x="6" y="6" width="288" height="378" rx="22" fill="${C.cream}" stroke="${C.dark}" stroke-width="7"/>
+    <path d="M6 30 Q6 6 30 6 H270 Q294 6 294 30 V60 H6 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="7" stroke-linejoin="round"/>
+    <g id="${id}_lines">${lines.map(([y, x2]) => `<line x1="36" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.line}" stroke-width="10" stroke-linecap="round"/>`).join('')}</g>`;
+  if (grade !== null) s += `<g id="${id}_g"><circle cx="222" cy="128" r="50" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/>
+    <text x="222" y="150" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">${grade}</text></g>`;
+  if (comment) s += `<g id="${id}_bub">${bubbleIcon(198, 92, 1)}</g>
+    <clipPath id="${id}_cp"><rect id="${id}_cr" x="20" y="215" width="0" height="160"/></clipPath>
+    <g clip-path="url(#${id}_cp)">
+      <text x="36" y="262" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">¡Buen inicio!</text>
+      <text x="36" y="306" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">Revisa el final</text>
+      <path d="M36 332 Q 120 346 250 328" fill="none" stroke="${C.mint}" stroke-width="7" stroke-linecap="round"/>
+    </g>`;
+  return s + `</svg>`;
+}
+// Icono de bocadillo (coordenadas en un SVG ya abierto)
+function bubbleIcon(x, y, k = 1, fill = C.mint) {
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="M14 0 H82 Q96 0 96 14 V54 Q96 68 82 68 H40 L20 88 L22 68 H14 Q0 68 0 54 V14 Q0 0 14 0 Z" fill="${fill}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="28" cy="34" r="6" fill="${C.dark}"/><circle cx="48" cy="34" r="6" fill="${C.dark}"/><circle cx="68" cy="34" r="6" fill="${C.dark}"/></g>`;
+}
+
+// Mascota Pizarrín: una pizarra con ojos y piernas
+function piz(id, w = 240) {
+  const h = w * 320 / 300, d = C.dark;
+  return `<svg width="${w}" height="${h}" viewBox="-40 -10 300 320">
+    <g id="${id}_legL"><line x1="78" y1="200" x2="74" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="64" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_legR"><line x1="142" y1="200" x2="146" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="156" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armL"><path d="M16 120 Q-6 142 -16 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="-17" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armR"><path d="M204 120 Q226 142 236 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="237" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <rect x="10" y="20" width="200" height="186" rx="18" fill="${C.gold}" stroke="${d}" stroke-width="7"/>
+    <rect x="27" y="37" width="166" height="152" rx="9" fill="${C.board}" stroke="${d}" stroke-width="4"/>
+    <path d="M42 60 q8 -9 16 0 t16 0" fill="none" stroke="${C.cream}" stroke-opacity=".45" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M150 172 h26 M156 164 v16" fill="none" stroke="${C.cream}" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round"/>
+    <g id="${id}_eL"><ellipse cx="80" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pL" cx="80" cy="101" r="9.5" fill="${d}"/></g>
+    <g id="${id}_eR"><ellipse cx="140" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pR" cx="140" cy="101" r="9.5" fill="${d}"/></g>
+    <circle cx="60" cy="140" r="9" fill="${C.coral}" opacity=".65"/><circle cx="160" cy="140" r="9" fill="${C.coral}" opacity=".65"/>
+    <path id="${id}_m" d="M92 144 Q110 160 128 144" fill="none" stroke="${C.cream}" stroke-width="5.5" stroke-linecap="round"/>
+    <ellipse id="${id}_mo" cx="110" cy="150" rx="9" ry="11" fill="${d}" stroke="${C.cream}" stroke-width="4" opacity="0"/>
+    <rect x="28" y="200" width="164" height="11" rx="4" fill="${C.goldDark}" stroke="${d}" stroke-width="3.5"/>
+  </svg>`;
+}
+// Parpadeo automático + extra
+function blinkV(t, ph = 0) { const c = ((t + ph) % 2.9); const dd = Math.abs(c - 2.75); return dd < .1 ? .12 + .88 * dd / .1 : 1; }
+function setPiz(id, t, o = {}) {
+  const { look = [0, 0], blink = blinkV(t, o.ph || 0), legL = 0, legR = 0, armL = 0, armR = 0, mouth = 1, wow = 0 } = o;
+  for (const s of ['L', 'R']) {
+    const cx = s === 'L' ? 80 : 140;
+    A(id + '_e' + s, cx, 98, { sy: blink });
+    const p = G(id + '_p' + s); p.setAttribute('transform', `translate(${look[0]} ${look[1]})`); p.setAttribute('r', 9.5 * (1 + .35 * wow));
+  }
+  A(id + '_legL', 78, 200, { r: legL }); A(id + '_legR', 142, 200, { r: legR });
+  A(id + '_armL', 16, 120, { r: armL }); A(id + '_armR', 204, 120, { r: armR });
+  G(id + '_m').setAttribute('d', `M92 144 Q110 ${144 + 16 * mouth} 128 144`);
+  G(id + '_m').setAttribute('opacity', wow > .5 ? 0 : 1); G(id + '_mo').setAttribute('opacity', wow > .5 ? 1 : 0);
+}
+const walk = (t, on) => on ? { legL: 22 * Math.sin(TAU * 2.4 * t), legR: -22 * Math.sin(TAU * 2.4 * t) } : {};
+const walkBob = (t, on) => on ? { y: -7 * Math.abs(Math.sin(TAU * 2.4 * t)) } : {};
+
+// Alumno/a dibujado/a (genérico) sujetando su hoja con nota
+function kid(id, { shirt, hair, grade, w = 280 }) {
+  const h = w * 430 / 260, d = C.dark;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 260 430">
+    <rect x="50" y="236" width="160" height="186" rx="50" fill="${shirt}" stroke="${d}" stroke-width="6"/>
+    <circle cx="130" cy="142" r="80" fill="${C.cream}" stroke="${d}" stroke-width="6"/>
+    <path d="${hair}" fill="${shirt === C.coral ? C.yellow : C.gold}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+    <g id="${id}_eyes"><circle cx="102" cy="150" r="9.5" fill="${d}"/><circle cx="158" cy="150" r="9.5" fill="${d}"/></g>
+    <circle cx="86" cy="178" r="10" fill="${C.coral}" opacity=".55"/><circle cx="174" cy="178" r="10" fill="${C.coral}" opacity=".55"/>
+    <path id="${id}_m" d="M110 186 Q130 200 150 186" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round"/>
+    <g id="${id}_sh">
+      <circle id="${id}_glow" cx="130" cy="290" r="40" fill="${C.yellow}" opacity="0"/>
+      <rect x="62" y="252" width="136" height="168" rx="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/>
+      <circle cx="130" cy="290" r="26" fill="${C.cream}" stroke="${C.red}" stroke-width="5.5"/>
+      <text x="130" y="302" text-anchor="middle" font-family="Lora" font-weight="700" font-size="32" fill="${C.red}">${grade}</text>
+      <g id="${id}_lines">${[335, 357, 379, 401].map((y, i) => `<line x1="80" y1="${y}" x2="${[178, 166, 180, 150][i]}" y2="${y}" stroke="${C.line}" stroke-width="7" stroke-linecap="round"/>`).join('')}</g>
+      <g id="${id}_x" opacity="0"><path d="M84 330 L176 408 M176 330 L84 408" stroke="${C.coral}" stroke-width="10" stroke-linecap="round"/></g>
+      <circle cx="62" cy="372" r="15" fill="${C.cream}" stroke="${d}" stroke-width="5"/>
+      <circle cx="198" cy="372" r="15" fill="${C.cream}" stroke="${d}" stroke-width="5"/>
+    </g>
+  </svg>`;
+}
+const HAIR_A = 'M50 140 Q48 58 130 56 Q212 58 210 140 Q196 108 160 102 Q150 120 122 104 Q92 98 70 112 Q56 122 50 140 Z';
+const HAIR_B = 'M52 132 Q60 60 130 58 Q200 60 208 132 Q190 96 130 96 Q70 96 52 132 Z M196 96 Q232 110 224 150 Q214 128 200 120 Z';
+
+// Pequeñas piezas
+const star = (col = C.yellow, k = 1) => `<svg width="${60 * k}" height="${60 * k}" viewBox="-30 -30 60 60"><path d="M0 -26 L7 -8 L26 -8 L11 4 L17 23 L0 12 L-17 23 L-11 4 L-26 -8 L-7 -8 Z" fill="${col}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const checkBox = id => `<svg width="64" height="64" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/>
+  <path id="${id}" class="dp" pathLength="1" d="M16 33 L28 45 L49 19" stroke="${C.dark}" stroke-width="8"/></svg>`;
+
+// ---------------------------------------------------------------------
+//  ESCENAS (una por frase del guion)
+// ---------------------------------------------------------------------
+const ESC = [];
+
+// 1 · GANCHO / PORTADA ------------------------------------------------
+ESC.push({
+  id: 's1_gancho', cola: .4,
+  frase: '¿Y si la nota no es lo que más ayuda a aprender?',
+  claves: { nota: 'nota', aprender: 'ayuda a aprender' },
+  html: () =>
+    O('s1_label', 540, 222, 'LA PIZARRA DE NICO', 'label') +
+    O('s1_card', 528, 492, `¿Y si la ${hl('s1_hn', 'nota')} no es<br>lo que más <span style="white-space:nowrap">${hl('s1_ha', 'ayuda a aprender')}?</span>`, 'card') +
+    O('s1_sheet', 320, 1020, sheet('s1_sh', { grade: 5, w: 300 })) +
+    O('s1_piz', 770, 1050, piz('s1_p', 260)) +
+    O('s1_q', 840, 790, `<div style="font-family:Lora;font-weight:700;font-size:150px;color:${C.yellow};text-shadow:0 7px 0 ${C.dark}">?</div>`) +
+    O('s1_pill', 540, 1352, '¿Nota o comentario?', 'pill') +
+    `<svg class="ov" width="1080" height="1920">${arrow('s1_arr', 548, 712, 600, 800, 470, 880, C.coral)}</svg>`,
+  draw(t, D, K) {
+    // Portada: tarjeta, etiqueta, hoja y mascota ya visibles en el fotograma 0
+    S('s1_label', sway(t, 1, .5));
+    S('s1_card', breathe(t, .012, .6), sway(t, .6, .35, 1));
+    HL('s1_hn', t, K.nota, C.coral, .22);
+    HL('s1_ha', t, K.aprender, C.red, .12);
+    S('s1_sheet', { r: -7 }, bob(t, 9, .55), shake(t, K.nota + .45, 9, .6));
+    A('s1_sh_g', 222, 128, pulse(t, K.nota + .45, .35, .55));
+    arrowAt('s1_arr', t, K.nota + .05, .5);
+    const lookSheet = t > K.nota + .1 && t < K.aprender ? [-8, 6] : t >= K.aprender ? [4, -9] : [-3, 0];
+    setPiz('s1_p', t, { look: lookSheet, armR: t > K.aprender ? -95 - 10 * Math.sin(TAU * 1.5 * t) : 0, mouth: t > K.aprender ? -.6 : 1, ph: .8 });
+    S('s1_piz', bob(t, 6, .9), hop(t, K.aprender, 35, .4));
+    S('s1_q', E(t, K.aprender + .1, 'pop', .7), sway(t, 12, .9));
+    S('s1_pill', E(t, Math.min(K.aprender + .55, D - 1.1), 'up', .55), bob(t, 4, .7));
+  }
+});
+
+// 2 · DOS DEVOLUCIONES -----------------------------------------------
+ESC.push({
+  id: 's2_dos_trabajos', cola: .45,
+  frase: 'Devuelve un trabajo con nota. Ahora devuelve otro solo con un comentario.',
+  claves: { nota: 'nota', ahora: 'Ahora', comentario: 'comentario' },
+  html: () =>
+    O('s2_title', 540, 268, 'Dos devoluciones', 'title') +
+    O('s2_a', 290, 740, sheet('s2_sa', { grade: 6, w: 290 })) +
+    O('s2_b', 790, 740, sheet('s2_sb', { comment: true, w: 290 })) +
+    O('s2_vs', 540, 740, `<div style="width:118px;height:118px;border-radius:50%;background:${C.yellow};border:6px solid ${C.dark};display:flex;align-items:center;justify-content:center;font-family:Lora;font-weight:700;font-size:46px;color:${C.dark};box-shadow:0 7px 0 ${C.dark}">VS</div>`) +
+    kw('s2_k1', 540, 1210, 'Con nota', C.coral, 110) +
+    kw('s2_k2', 540, 1210, 'Comentario', C.mint, 110) +
+    `<svg class="ov" width="1080" height="1920">${arrow('s2_arr', 300, 960, 540, 1060, 760, 960, C.yellow, 8)}</svg>`,
+  draw(t, D, K) {
+    S('s2_title', E(t, .05, 'down', .5));
+    S('s2_a', E(t, .2, 'left', .6), { r: -4 }, bob(t, 7, .5), shake(t, K.nota + .3, 7));
+    A('s2_sa_g', 222, 128, E(t, K.nota, 'stamp', .4), pulse(t, K.nota + 1.2, .15));
+    S('s2_vs', E(t, K.ahora - .1, 'pop', .6), sway(t, 8, .8));
+    S('s2_b', E(t, K.ahora + .05, 'right', .6), { r: 4 }, bob(t, 7, .5, 1.5));
+    // El comentario se escribe mientras se dice
+    G('s2_sb_cr').setAttribute('width', 270 * eInOut(pr(t, K.comentario - .9, 1.3)));
+    A('s2_sb_bub', 246, 136, E(t, K.comentario, 'pop', .6), sway(t, 6, .9));
+    arrowAt('s2_arr', t, (K.ahora + K.comentario) / 2, .7);
+    S('s2_k1', E(t, K.nota, 'pop', .6), X(t, K.comentario - .25, .25));
+    drawP('s2_k1k_u', eOut(pr(t, K.nota + .15, .4))); G('s2_k1k_u').style.stroke = C.coral;
+    S('s2_k2', E(t, K.comentario, 'pop', .6), sway(t, 1.5, .6));
+    drawP('s2_k2k_u', eOut(pr(t, K.comentario + .15, .45))); G('s2_k2k_u').style.stroke = C.mint;
+  }
+});
+
+// 3 · SE COMPARAN ----------------------------------------------------
+ESC.push({
+  id: 's3_comparan', cola: .4,
+  frase: 'Con el número, el alumno mira el del compañero y deja de leer.',
+  claves: { numero: 'número', mira: 'mira', companero: 'compañero', leer: 'deja de leer' },
+  html: () =>
+    O('s3_title', 540, 268, 'Se comparan', 'title') +
+    O('s3_a', 320, 800, kid('s3_ka', { shirt: C.coral, hair: HAIR_A, grade: 6 })) +
+    O('s3_b', 760, 800, kid('s3_kb', { shirt: C.blue, hair: HAIR_B, grade: 8 })) +
+    `<svg class="ov" width="1080" height="1920">${arrow('s3_arr', 370, 560, 560, 420, 722, 900, C.yellow, 8)}</svg>` +
+    kw('s3_k1', 540, 1225, 'El número', C.yellow, 104) +
+    kw('s3_k2', 540, 1225, 'Compañero', C.blue, 104) +
+    kw('s3_k3', 540, 1225, 'Deja de leer', C.coral, 96),
+  draw(t, D, K) {
+    S('s3_title', E(t, .05, 'down', .5));
+    S('s3_a', E(t, .1, 'left', .6), bob(t, 5, .6), shake(t, K.leer + .1, 5));
+    S('s3_b', E(t, .3, 'right', .6), bob(t, 5, .6, 2));
+    // Las notas brillan cuando se dice "número"
+    for (const k of ['s3_ka', 's3_kb']) {
+      const g = G(k + '_glow'); const p = pr(t, K.numero, .9);
+      g.setAttribute('opacity', (p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0) * .9);
+      g.setAttribute('r', 30 + 30 * p);
+    }
+    A('s3_ka_sh', 130, 336, pulse(t, K.numero, .08, .5));
+    A('s3_kb_sh', 130, 336, pulse(t, K.numero + .12, .08, .5), pulse(t, K.companero, .14, .5));
+    // Miradas
+    const lookA = t > K.mira ? 13 * eOut(pr(t, K.mira, .25)) : 0;
+    const lookB = t > K.mira + .25 ? -13 * eOut(pr(t, K.mira + .25, .25)) : 0;
+    A('s3_ka_eyes', 130, 150, { x: lookA, y: t > K.mira ? 4 : 0 });
+    A('s3_kb_eyes', 130, 150, { x: lookB, y: t > K.mira + .25 ? 4 : 0 });
+    arrowAt('s3_arr', t, K.mira + .05, .6);
+    // Deja de leer: las líneas se apagan y aparece una cruz
+    const off = eOut(pr(t, K.leer, .5));
+    G('s3_ka_lines').setAttribute('opacity', 1 - .75 * off);
+    A('s3_ka_x', 130, 369, E(t, K.leer + .1, 'stamp', .4));
+    G('s3_ka_m').setAttribute('d', `M110 ${186 + 6 * off} Q130 ${200 - 22 * off} 150 ${186 + 6 * off}`);
+    S('s3_k1', E(t, K.numero, 'pop', .6), X(t, K.companero - .25, .25));
+    S('s3_k2', E(t, K.companero, 'pop', .6), X(t, K.leer - .2, .2));
+    S('s3_k3', E(t, K.leer, 'pop', .6), shake(t, K.leer + .5, 3, .5));
+    for (const [k, c, t0] of [['s3_k1', C.yellow, K.numero], ['s3_k2', C.blue, K.companero], ['s3_k3', C.coral, K.leer]]) {
+      G(k + 'k_u').style.stroke = c; drawP(k + 'k_u', eOut(pr(t, t0 + .15, .4)));
+    }
+  }
+});
+
+// 4 · FEEDBACK QUE GUÍA ---------------------------------------------
+const STEP = [{ x: 430, top: 1340 }, { x: 600, top: 1250 }, { x: 770, top: 1160 }];
+ESC.push({
+  id: 's4_feedback', cola: .45,
+  frase: 'Mariana Morales defiende un feedback que diga qué va bien y qué paso dar después.',
+  claves: { autora: 'Mariana', feedback: 'feedback', bien: 'va bien', paso: 'paso' },
+  html: () =>
+    O('s4_name', 540, 262, `<span style="display:inline-flex;align-items:center;gap:16px"><svg width="46" height="40" viewBox="0 0 46 40"><path d="M23 8 Q12 2 3 5 V35 Q12 32 23 37 Q34 32 43 35 V5 Q34 2 23 8 Z M23 8 V37" fill="${C.cream}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/></svg><span style="font-family:Lora;font-size:44px">Mariana Morales</span></span>`, 'pill') +
+    kw('s4_kw', 540, 432, 'Feedback', C.yellow, 124) +
+    O('s4_bub', 540, 770, `<div class="bubble" style="width:760px;height:290px;position:relative">
+        <svg style="position:absolute;left:90px;bottom:-62px" width="90" height="70" viewBox="0 0 90 70"><path d="M6 0 L80 0 L14 62 Z" fill="${C.cream}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/><path d="M2 -4 L84 -4" stroke="${C.cream}" stroke-width="10"/></svg>
+      </div>`) +
+    O('s4_r1', 540, 705, `<div class="row" style="width:600px"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="31" fill="${C.mint}" stroke="${C.dark}" stroke-width="5"/><path id="s4_c1" class="dp" pathLength="1" d="M20 37 L31 48 L52 24" stroke="${C.dark}" stroke-width="8"/></svg>Qué va bien</div>`) +
+    O('s4_r2', 540, 835, `<div class="row" style="width:600px"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="31" fill="${C.blue}" stroke="${C.dark}" stroke-width="5"/><path id="s4_c2" class="dp" pathLength="1" d="M18 36 H52 M40 23 L53 36 L40 49" stroke="${C.dark}" stroke-width="8"/></svg>Qué paso dar</div>`) +
+    STEP.map((s, i) => O('s4_st' + i, s.x, (s.top + 1430) / 2, `<div style="width:170px;height:${1430 - s.top}px;background:${[C.gold, C.mint, C.blue][i]};border:6px solid ${C.dark};border-radius:14px;box-sizing:border-box;box-shadow:0 6px 0 ${C.dark}"></div>`)).join('') +
+    O('s4_star', 770, 1095, star(C.yellow, 1.3)) +
+    O('s4_piz', 0, 0, piz('s4_p', 220)),
+  draw(t, D, K) {
+    S('s4_name', E(t, Math.max(.05, K.autora - .05), 'down', .55), bob(t, 4, .5));
+    S('s4_kw', E(t, K.feedback, 'pop', .7), sway(t, 1.5, .5), pulse(t, K.feedback + 1.4, .08, .5));
+    G('s4_kwk_u').style.stroke = t > K.feedback + 1.4 ? C.coral : C.yellow;
+    drawP('s4_kwk_u', eOut(pr(t, K.feedback + .25, .5)));
+    G('s4_kw').querySelector('.kw').style.color = t > K.feedback + 1.4 ? C.cream : C.yellow;
+    S('s4_bub', E(t, K.feedback + .25, 'zoom', .55), breathe(t, .01, .5));
+    S('s4_r1', E(t, K.bien - .1, 'left', .55), pulse(t, K.bien + .5, .07));
+    drawP('s4_c1', eOut(pr(t, K.bien + .2, .4)));
+    S('s4_r2', E(t, K.paso - .1, 'left', .55), pulse(t, K.paso + .5, .07));
+    drawP('s4_c2', eOut(pr(t, K.paso + .2, .4)));
+    for (let i = 0; i < 3; i++) S('s4_st' + i, E(t, K.bien + .2 + i * .18, 'up', .5));
+    S('s4_star', E(t, K.paso + .4, 'pop', .6), sway(t, 14, .7), breathe(t, .08, 1.2));
+    // Pizarrín entra andando y sube los escalones
+    const feet = 140 * 220 / 300; // distancia del centro de Pizarrín a sus pies
+    let px, py, walking = false;
+    const tw0 = .25, tw1 = 1.4, j1 = K.paso, j2 = K.paso + 1.0;
+    if (t < tw1) { const p = eOut(pr(t, tw0, tw1 - tw0)); px = lerp(-200, 220, p); py = 1430; walking = t > tw0; }
+    else { px = 220; py = 1430; }
+    const jump = (t0, a, b) => { const p = pr(t, t0, .55); if (p > 0) { px = lerp(a.x, b.x, eInOut(p)); py = lerp(a.y, b.y, eInOut(p)) - 150 * Math.sin(Math.PI * p); } };
+    jump(j1, { x: 220, y: 1430 }, { x: STEP[0].x, y: STEP[0].top });
+    jump(j2, { x: STEP[0].x, y: STEP[0].top }, { x: STEP[1].x, y: STEP[1].top });
+    const air = (pr(t, j1, .55) > 0 && pr(t, j1, .55) < 1) || (pr(t, j2, .55) > 0 && pr(t, j2, .55) < 1);
+    S('s4_piz', { x: px, y: py - feet }, walkBob(t, walking && t < tw1), walking ? {} : bob(t, 3, 1));
+    setPiz('s4_p', t, { ...walk(t, walking && t < tw1), look: t > K.feedback ? [6, -8] : [8, 0],
+      armL: air ? 40 : 0, armR: air ? -40 : (t > K.bien && t < K.paso ? -70 + 12 * Math.sin(TAU * 2 * t) : 0), ph: 1.3 });
+  }
+});
+
+// 5 · LA BALANZA -----------------------------------------------------
+const PIV = { x: 540, y: 640 }, ARM = 260;
+ESC.push({
+  id: 's5_frase', cola: .4,
+  frase: 'Una frase concreta vale más que un número suelto.',
+  claves: { frase: 'frase concreta', vale: 'vale más', numero: 'número suelto' },
+  html: () => {
+    const pan = `<svg width="220" height="240" viewBox="0 0 220 240"><path d="M110 8 L18 210 M110 8 L202 210" stroke="${C.dark}" stroke-width="5"/>
+      <path d="M4 208 H216 Q206 240 110 240 Q14 240 4 208 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/><circle cx="110" cy="8" r="8" fill="${C.dark}"/></svg>`;
+    return O('s5_title', 540, 268, '¿Qué pesa más?', 'title') +
+      O('s5_post', 540, 845, `<svg width="200" height="420" viewBox="0 0 200 420"><rect x="88" y="0" width="24" height="380" fill="${C.goldDark}" stroke="${C.dark}" stroke-width="6"/><path d="M30 414 L60 372 H140 L170 414 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/></svg>`) +
+      O('s5_panL', 0, 0, pan) + O('s5_panR', 0, 0, pan) +
+      O('s5_beam', PIV.x, PIV.y, `<svg width="${2 * ARM + 40}" height="40" viewBox="${-ARM - 20} -20 ${2 * ARM + 40} 40"><rect x="${-ARM - 14}" y="-11" width="${2 * ARM + 28}" height="22" rx="11" fill="${C.gold}" stroke="${C.dark}" stroke-width="6"/><circle cx="0" cy="0" r="18" fill="${C.coral}" stroke="${C.dark}" stroke-width="6"/></svg>`) +
+      O('s5_bub', 0, 0, `<div class="bubble" style="padding:16px 22px;font-family:Poppins;font-weight:700;font-size:25px;color:${C.dark};white-space:nowrap;border-radius:24px;box-shadow:0 6px 0 ${C.dark}">Revisa el final</div>`) +
+      O('s5_num', 0, 0, `<svg width="116" height="116" viewBox="0 0 116 116"><circle cx="58" cy="58" r="52" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/><text x="58" y="80" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">7</text></svg>`) +
+      O('s5_gt', 540, 525, `<div style="font-family:Lora;font-weight:700;font-size:120px;color:${C.yellow};text-shadow:0 7px 0 ${C.dark};line-height:1">&gt;</div>`) +
+      kw('s5_k1', 540, 1160, 'Frase concreta', C.mint, 80) +
+      O('s5_k2', 540, 1262, 'vale más que', 'pill', `background:${C.yellow}`) +
+      kw('s5_k3', 540, 1362, 'Un número suelto', C.coral, 66);
+  },
+  draw(t, D, K) {
+    S('s5_title', E(t, .05, 'down', .5));
+    S('s5_post', E(t, .1, 'up', .5)); S('s5_beam', E(t, .15, 'zoom', .5));
+    const tB = K.frase + .45, t7 = K.numero + .45;
+    const step = (t0, amt) => { const tau = t - t0; return tau <= 0 ? 0 : amt * (1 - Math.exp(-4 * tau) * Math.cos(9 * tau)); };
+    const a = step(tB, -10) + step(K.vale + .1, -5) + step(t7, 2.5) + step(t7 + .35, -2.5) + .6 * Math.sin(TAU * .5 * t);
+    const r = a * Math.PI / 180;
+    const L = { x: PIV.x - ARM * Math.cos(r), y: PIV.y - ARM * Math.sin(r) };
+    const R = { x: PIV.x + ARM * Math.cos(r), y: PIV.y + ARM * Math.sin(r) };
+    const sw = { r: .8 * Math.sin(TAU * .7 * t) };
+    const appear = E(t, .15, 'zoom', .5);
+    S('s5_beam', appear, { r: a });
+    S('s5_panL', { x: L.x, y: L.y - 8 + 120 }, { o: appear.o }, sw);
+    S('s5_panR', { x: R.x, y: R.y - 8 + 120 }, { o: appear.o }, sw);
+    // El bocadillo cae en el platillo izquierdo; el número, en el derecho
+    S('s5_bub', { x: L.x, y: L.y + 212 - 42 }, E(t, K.frase - .05, 'drop', .55), pulse(t, K.vale + .1, .1));
+    S('s5_num', { x: R.x, y: R.y + 212 - 56 }, E(t, K.numero - .05, 'drop', .55), sway(t, 6, 1.1));
+    S('s5_gt', E(t, K.vale, 'pop', .6), breathe(t, .06, 1.3));
+    S('s5_k1', E(t, K.frase, 'pop', .6), sway(t, 1.2, .6));
+    drawP('s5_k1k_u', eOut(pr(t, K.frase + .2, .45))); G('s5_k1k_u').style.stroke = C.mint;
+    S('s5_k2', E(t, K.vale, 'up', .5), bob(t, 4, .8));
+    S('s5_k3', E(t, K.numero, 'pop', .6), shake(t, K.numero + .6, 4, .5));
+    drawP('s5_k3k_u', eOut(pr(t, K.numero + .2, .45))); G('s5_k3k_u').style.stroke = C.coral;
+  }
+});
+
+// 6 · RETO DE LA SEMANA ---------------------------------------------
+ESC.push({
+  id: 's6_reto', cola: .6,
+  frase: 'Esta semana prueba esto: devuelve un trabajo con un solo comentario, sin nota. Y mira qué pasa.',
+  claves: { prueba: 'prueba', trabajo: 'trabajo', comentario: 'comentario', sinnota: 'sin nota', mira: 'mira' },
+  html: () => {
+    const miniSheet = `<svg width="62" height="76" viewBox="0 0 62 76"><rect x="4" y="4" width="54" height="68" rx="8" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/><rect x="4" y="4" width="54" height="15" rx="6" fill="${C.gold}" stroke="${C.dark}" stroke-width="5"/><path d="M14 34 H46 M14 46 H42 M14 58 H36" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/></svg>`;
+    const miniBub = `<svg width="72" height="72" viewBox="-4 -4 104 100">${bubbleIcon(0, 0, 1)}</svg>`;
+    const miniGrade = `<svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="${C.cream}" stroke="${C.red}" stroke-width="6"/><text x="36" y="49" text-anchor="middle" font-family="Lora" font-weight="700" font-size="38" fill="${C.red}">5</text>
+      <path id="s6_cross" class="dp" pathLength="1" d="M8 64 L64 8" stroke="${C.coral}" stroke-width="10"/></svg>`;
+    const row = (i, icon, txt) => O('s6_r' + i, 520, 640 + i * 118, `<div class="row" style="width:640px;justify-content:space-between"><span style="display:flex;align-items:center;gap:22px"><span style="width:76px;display:flex;justify-content:center">${icon}</span>${txt}</span>${checkBox('s6_ck' + i)}</div>`);
+    return O('s6_title', 540, 268, 'Reto de la semana', 'title') +
+      kw('s6_kw', 540, 420, 'Prueba esto', C.yellow, 100) +
+      O('s6_card', 520, 758, `<div class="bubble" style="width:760px;height:400px;border-radius:36px"></div>`) +
+      row(0, miniSheet, 'Un trabajo') + row(1, miniBub, 'Un solo comentario') + row(2, miniGrade, 'Sin nota') +
+      O('s6_piz', 0, 0, piz('s6_p', 230)) +
+      O('s6_lupa', 0, 0, `<svg width="120" height="120" viewBox="0 0 120 120"><line x1="74" y1="74" x2="110" y2="110" stroke="${C.dark}" stroke-width="16" stroke-linecap="round"/><line x1="74" y1="74" x2="108" y2="108" stroke="${C.gold}" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="48" r="38" fill="${C.blue}" fill-opacity=".55" stroke="${C.dark}" stroke-width="8"/><path d="M30 38 Q36 26 50 24" fill="none" stroke="${C.cream}" stroke-width="6" stroke-linecap="round"/></svg>`) +
+      kw('s6_k2', 370, 1250, '¿Qué pasa?', C.blue, 84) +
+      [0, 1, 2].map(i => O('s6_sp' + i, [230, 600, 880][i], [1110, 1080, 1060][i], star([C.yellow, C.mint, C.coral][i], .8))).join('');
+  },
+  draw(t, D, K) {
+    S('s6_title', E(t, .05, 'down', .5), pulse(t, 3.2, .05, .5));
+    S('s6_kw', E(t, K.prueba, 'pop', .7), sway(t, 1.3, .5));
+    drawP('s6_kwk_u', eOut(pr(t, K.prueba + .2, .45))); G('s6_kwk_u').style.stroke = C.yellow;
+    S('s6_card', E(t, Math.min(K.trabajo - .7, K.prueba + 1.1), 'zoom', .55));
+    const rows = [K.trabajo, K.comentario, K.sinnota];
+    rows.forEach((t0, i) => { S('s6_r' + i, E(t, t0 - .15, 'left', .55), pulse(t, t0 + .45, .06)); drawP('s6_ck' + i, eOut(pr(t, t0 + .3, .35))); });
+    drawP('s6_cross', eOut(pr(t, K.sinnota + .1, .35)));
+    // Pizarrín
+    const fx = 790, ground = 1400, feet = 140 * 230 / 300;
+    const p = eOut(pr(t, .3, 1.2)), walking = t > .3 && t < 1.5;
+    const wow = t > K.mira ? 1 : 0;
+    S('s6_piz', { x: lerp(1260, fx, p), y: ground - feet }, walkBob(t, walking), walking ? {} : bob(t, 4, .9),
+      ...rows.map(r => hop(t, r + .35, 28, .35)), hop(t, K.mira, 45, .45));
+    setPiz('s6_p', t, { ...walk(t, walking), look: t > K.mira ? [-6, 4] : [-9, -6], wow, mouth: 1,
+      armR: t > K.mira ? -35 : 0, armL: t > K.sinnota && t < K.mira ? 60 + 10 * Math.sin(TAU * 2 * t) : 0, ph: 2.1 });
+    S('s6_lupa', { x: 875, y: 1240 }, E(t, K.mira + .05, 'pop', .55),
+      { r: t > K.mira ? 14 * Math.sin(TAU * 1.1 * (t - K.mira)) : 0 }, { x: t > K.mira ? -14 * Math.sin(TAU * .9 * (t - K.mira)) : 0 });
+    S('s6_k2', E(t, K.mira + .15, 'pop', .6), sway(t, 2.5, .8));
+    drawP('s6_k2k_u', eOut(pr(t, K.mira + .35, .45))); G('s6_k2k_u').style.stroke = C.blue;
+    [0, 1, 2].forEach(i => S('s6_sp' + i, E(t, K.mira + .5 + i * .2, 'pop', .5), { r: 90 * t }, breathe(t, .15, 1.5, i)));
+  }
+});
+
+// 7 · CRÉDITO --------------------------------------------------------
+ESC.push({
+  id: 's7_credito', cola: 1.6,
+  frase: 'Me inspiro en Mariana Morales, «La evaluación formativa». Aplicación a primaria: idea propia.',
+  claves: { autora: 'Mariana', libro: '«La', aplicacion: 'Aplicación', idea: 'idea propia' },
+  html: () => {
+    const closed = `<svg width="300" height="300" viewBox="0 0 300 300"><rect x="40" y="20" width="220" height="260" rx="16" fill="${C.coral}" stroke="${C.dark}" stroke-width="7"/><rect x="40" y="20" width="36" height="260" rx="12" fill="${C.gold}" stroke="${C.dark}" stroke-width="7"/><rect x="104" y="80" width="126" height="54" rx="10" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/><path d="M118 100 H214 M118 116 H190" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/></svg>`;
+    const open = `<svg width="460" height="300" viewBox="0 0 460 300"><path d="M230 52 Q140 18 26 34 V262 Q140 246 230 278 Q320 246 434 262 V34 Q320 18 230 52 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M230 44 Q146 10 42 24 V248 Q146 236 230 266 Z" fill="${C.cream}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M230 44 Q314 10 418 24 V248 Q314 236 230 266 Z" fill="${C.cream}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+      ${[80, 112, 144, 176, 208].map((y, i) => `<path d="M72 ${y} Q140 ${y - 12} 204 ${y + 6}" stroke="${C.line}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M256 ${y + 6} Q320 ${y - 12} ${i === 4 ? 340 : 388} ${y}" stroke="${C.line}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}</svg>`;
+    return O('s7_closed', 540, 610, closed) + O('s7_open', 540, 610, open) +
+      [0, 1, 2, 3].map(i => O('s7_sp' + i, [300, 790, 250, 830][i], [460, 450, 760, 770][i], star([C.yellow, C.mint, C.blue, C.coral][i], .9))).join('') +
+      O('s7_piz', 540, 1000, piz('s7_p', 230)) +
+      O('s7_bulb', 735, 880, `<svg width="110" height="140" viewBox="0 0 110 140"><g id="s7_rays" stroke="${C.yellow}" stroke-width="7" stroke-linecap="round"><path d="M55 4 V-14 M10 20 L-4 8 M100 20 L114 8 M2 62 H-16 M108 62 H126"/></g>
+        <path d="M55 12 C24 12 10 36 14 60 C17 78 32 86 36 100 H74 C78 86 93 78 96 60 C100 36 86 12 55 12 Z" fill="${C.yellow}" stroke="${C.dark}" stroke-width="6"/>
+        <rect x="36" y="100" width="38" height="24" rx="6" fill="${C.line}" stroke="${C.dark}" stroke-width="5"/><path d="M44 86 Q55 70 66 86" fill="none" stroke="${C.dark}" stroke-width="4"/></svg>`) +
+      O('s7_card', 520, 1318, `<div class="credit">
+        <span class="ln" id="s7_l1">Me inspiro en <span id="s7_h1" style="color:${C.gold}">Mariana Morales</span>,</span>
+        <span class="ln" id="s7_l2"><span id="s7_h2" style="font-family:Lora;font-weight:700;color:${C.yellow}">«La evaluación formativa»</span>.</span>
+        <span class="ln" id="s7_l3">Aplicación a primaria: ${hl('s7_h3', 'idea propia')}.</span></div>`);
+  },
+  draw(t, D, K) {
+    // Libro: aparece cerrado y se abre al decir el título
+    const flip = pr(t, K.libro - .1, .5);
+    S('s7_closed', E(t, .1, 'zoom', .55), { sx: flip < .5 ? 1 - 2 * eInOut(flip) : .001 }, bob(t, 5, .6));
+    S('s7_open', { o: flip >= .5 ? 1 : 0, sx: flip >= .5 ? Math.max(.001, eBack((flip - .5) * 2)) : .001 }, bob(t, 5, .6));
+    [0, 1, 2, 3].forEach(i => S('s7_sp' + i, E(t, K.libro + .25 + i * .12, 'pop', .5), { r: 70 * t + i * 20 }, breathe(t, .14, 1.4, i)));
+    // Pizarrín saluda
+    S('s7_piz', E(t, .2, 'drop', .8), bob(t, 4, .8), hop(t, K.idea, 40, .45));
+    setPiz('s7_p', t, { look: t < K.libro ? [0, -9] : t > K.idea ? [7, -7] : [-3, -5],
+      armL: t > K.idea ? 95 + 12 * Math.sin(TAU * 2.2 * t) : 0,
+      armR: -110 + 22 * Math.sin(TAU * 2 * t), mouth: 1.1, ph: .4 });
+    S('s7_bulb', E(t, K.idea, 'pop', .7), sway(t, 6, .8), pulse(t, K.idea + 1, .08, .6));
+    G('s7_rays').setAttribute('opacity', t > K.idea ? .5 + .5 * Math.abs(Math.sin(TAU * 1.2 * t)) : 0);
+    // Línea de crédito (único texto de la escena)
+    S('s7_card', E(t, .25, 'up', .5));
+    S('s7_l1', E(t, .3, 'up', .45));
+    S('s7_l2', E(t, Math.max(.6, K.libro - .3), 'up', .45));
+    S('s7_l3', E(t, Math.max(.9, K.aplicacion - .3), 'up', .45));
+    S('s7_h1', pulse(t, K.autora, .06, .5)); G('s7_h1').style.display = 'inline-block';
+    S('s7_h2', pulse(t, K.libro, .06, .5)); G('s7_h2').style.display = 'inline-block';
+    HL('s7_h3', t, K.idea, C.mint, .14);
+  }
+});
+
+// ---------------------------------------------------------------------
+//  Fondo y marca
+// ---------------------------------------------------------------------
+const BG = [[110, 120, 150], [900, 110, 62], [985, 430, 95], [70, 1480, 110], [940, 1760, 250], [150, 860, 46], [560, 1650, 70]];
+function buildBG() {
+  return BG.map((c, i) => `<div class="o" id="bg${i}" style="left:${c[0]}px;top:${c[1]}px"><div class="c" style="width:${2 * c[2]}px;height:${2 * c[2]}px;border-radius:50%;background:rgba(241,234,214,.055)"></div></div>`).join('');
+}
+function drawBG(t) { BG.forEach((c, i) => S('bg' + i, { x: 22 * Math.sin(TAU * .07 * t + i * 1.7), y: 18 * Math.cos(TAU * .06 * t + i), s: 1 + .05 * Math.sin(TAU * .1 * t + i) })); }
+
+// ---------------------------------------------------------------------
+//  Tiempos, montaje y render
+// ---------------------------------------------------------------------
+const LEAD = .15; // la voz arranca casi en el segundo cero
+function calcTimes() {
+  let acc = 0;
+  for (const sc of ESC) {
+    sc.D = Number(window.DURACIONES[sc.id]);
+    sc.T0 = acc; acc += sc.D; sc.K = {};
+    for (const k in sc.claves) {
+      const ov = (window.CLAVES[sc.id] || {})[k];
+      if (typeof ov === 'number') { sc.K[k] = ov; continue; }
+      const i = Math.max(0, sc.frase.indexOf(sc.claves[k]));
+      sc.K[k] = LEAD + (i / sc.frase.length) * (sc.D - LEAD - sc.cola);
+    }
+  }
+  window.DURACION_TOTAL = acc;
+  window.TABLA_TIEMPOS = ESC.map(sc => ({ escena: sc.id, inicio: +sc.T0.toFixed(2), dur: sc.D,
+    claves: Object.fromEntries(Object.entries(sc.K).map(([k, v]) => [k, +(sc.T0 + v).toFixed(2)])) }));
+}
+function build() {
+  const st = document.getElementById('stage');
+  st.innerHTML = buildBG() +
+    ESC.map(sc => `<div class="scene" id="sc_${sc.id}">${sc.html()}</div>`).join('') +
+    O('nv', 977, 1620, 'NV', 'nv');
+}
+function renderAt(t) {
+  drawBG(t);
+  ESC.forEach((sc, i) => {
+    const tl = t - sc.T0, last = i === ESC.length - 1, el = G('sc_' + sc.id);
+    const vis = tl >= 0 && (last || tl < sc.D + .15);
+    if (!vis) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    let st = {};
+    if (!last && tl > sc.D - .15) { const p = eInOut(pr(tl, sc.D - .15, .3)); st = { o: 1 - p, x: -90 * p, s: 1 - .03 * p }; }
+    S('sc_' + sc.id, st);
+    sc.draw(tl, sc.D, sc.K);
+  });
+}
+calcTimes(); build(); renderAt(0);
+window.renderAt = renderAt;
+
+// Vista previa en el navegador: ?play reproduce en tiempo real, ?t=12.3 congela un instante
+const q = new URLSearchParams(location.search);
+if (q.has('t')) renderAt(parseFloat(q.get('t')));
+if (q.has('play')) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DURACION_TOTAL); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>
