@@ -23,6 +23,7 @@ async function openPage(browser) {
   page.on('pageerror', e => { console.error('Error en la página:', e.message); process.exitCode = 1; });
   await page.goto(URL);
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.listo);
   const ok = await page.evaluate(() => ['Lora', 'Poppins'].every(f => document.fonts.check(`700 40px ${f}`)));
   if (!ok) throw new Error('No se han cargado las tipografías Lora/Poppins (carpeta fonts/).');
   return page;
