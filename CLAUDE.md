@@ -1,0 +1,78 @@
+# Vídeos de «La pizarra de Nico» — estándar de calidad
+
+Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más ayuda a aprender?», diciembre 2026:
+«está de putísima madre»). Todo reel animado nuevo debe alcanzar este nivel. **Plantilla de referencia:
+`reel_feedback/`**: copia la carpeta, cambia el guion, las escenas y las tomas de voz, y reutiliza todo lo demás.
+
+## Formato
+- 1080×1920, 30 fps, MP4 (H.264 crf 18, yuv420p, +faststart) con audio AAC 192k a 48 kHz. Duración: 45–50 s.
+- Se monta con código: una página HTML + SVG + JS en la que cada fotograma es una función pura del tiempo
+  (`window.renderAt(t)`), capturada fotograma a fotograma con Playwright (`capturar.js`, 4 workers, espera
+  `document.fonts.ready` y `window.listo` con las imágenes cargadas) y unida con ffmpeg (`montar.sh`).
+- Entrega siempre el MP4, el HTML y los scripts dentro de la carpeta del proyecto. Haz commit y push a la rama de
+  trabajo, y envía el MP4 al chat (SendUserFile) para que lo vea en el móvil.
+
+## Estilo de marca (idéntico en todos los reels)
+- Fondo verde oscuro `#2D3E36`. Paleta: dorado `#C4A470`, crema `#F1EAD6`, coral `#E5836F`, amarillo `#F0CD5A`,
+  menta `#8FCFAE` y azul `#8DBBD6`. Contornos `#1B261F` y rojo de nota `#D9453B`.
+- Tipografías: Lora para títulos y palabras clave, Poppins para los textos. Se incluyen en `fonts/` con su licencia OFL.
+- La portada es el primer fotograma: la pregunta del gancho en una tarjeta crema redondeada, y la voz empieza en el
+  segundo 0. Arriba va la etiqueta «LA PIZARRA DE NICO».
+- La marca «NV», en un círculo dorado abajo a la derecha (977, 1620), está siempre visible por encima de todo (z-index 100).
+- Zonas seguras: nada importante en el 8,5 % superior, a la derecha del 87 % ni por debajo del 78 %.
+- Texto en pantalla corto, de tamaño pequeño o mediano, sin párrafos ni subtítulos grandes.
+- La mascota **Pizarrín** (una pizarra con ojos, brazos y piernas, dibujada en SVG) aparece en todas las escenas: mira,
+  salta, camina y saluda.
+
+## Personajes y aula (versión 3: la aprobada)
+- Fondo: foto del aula generada con Gemini (`personaje/aula.jpg`), con tres planos: `aula` (general), `pizarra`
+  (acercado, para escribir con tiza) y `cerca` (desenfocado, para primeros planos). Lleva una franja verde oscura
+  arriba para que el texto se lea, y deriva lenta para que nunca esté quieta.
+- El maestro es **el avatar 3D de Nico** (hecho con Gemini, con su consentimiento): poses saludo, explica, libro,
+  bienvenida, entrega, escribe, agachado y sorpresa. Flota suavemente y «habla» siguiendo la envolvente de la voz.
+- Alumnos de 4.º de primaria en el mismo estilo 3D: niño de camiseta coral y niña de coleta con camiseta azul. Cada uno
+  tiene 4 poses (triste sentado leyendo, mirando de lado, contento leyendo y saludando).
+- Los recortes salen de las hojas de Gemini con fondo blanco (`personaje/recortar2.py`, GrabCut + relleno desde el
+  borde). Llevan el contorno oscuro horneado, como pegatinas. Si el personaje viste de blanco, hay que usar un umbral
+  más estricto para no comerse la ropa.
+- Para animar personajes nuevos: pídele a Nico hojas de Gemini con 4 poses en cuadrícula 2×2 sobre fondo blanco.
+
+## Dinamismo (lo que lo hace viral)
+- Nunca una pantalla quieta más de 2 s. Cada frase entra animada (deslizar, rebote, zoom, caída o sello).
+- La palabra clave aparece grande y resaltada **en el instante exacto en que se dice**, con un subrayado que se
+  dibuja, flechas, cambios de color y objetos que se mueven.
+- Transiciones variadas entre escenas: corte seco, barrido lateral con desenfoque y zoom.
+- Cámara viva: acercamiento lento del 3 % por escena, con golpes de zoom o temblor en sellos, pops y dings.
+- Gancho: algo impactante en el primer cuarto de segundo (el sello rojo con la nota).
+- Los personajes cambian de pose en el momento justo, con un pequeño rebote (`poseOn`).
+- Efectos de sonido sintetizados con numpy (`sfx.py`: whoosh, swish, pop, stamp, paper, scribble, chalk, ding,
+  sparkle, boing, fall), sincronizados con los eventos que exporta la captura (`eventos.json`).
+- Ritmo: 0,68 s entre frases y 0,38 s entre los trozos de una misma frase. Cada escena entra 0,25 s antes de su frase
+  y quedan 1,8 s de imagen al final.
+
+## Voz de Nico
+- La voz es siempre la grabación de Nico. **Si repite una frase porque se trabó, la buena es la última toma antes de
+  pasar a la siguiente.**
+- Para identificar las tomas sin transcripción (HuggingFace está bloqueado): `silencedetect` + agrupar por parecido
+  con MFCC/DTW (librosa), y quedarse con la última toma de cada grupo.
+- `preparar_voz.py` recorta cada toma a voz (−40 dB), iguala el nivel de cada frase (−21 dB) y monta `voz.wav`.
+  Después escribe en `tiempos.js` las duraciones de las escenas, los tramos con voz (`VOZ`) y la envolvente (`VOZ_ENV`).
+- Las palabras clave se colocan por sílabas dentro de los tramos con voz. Si alguna cae fuera de su sitio, pon el
+  segundo exacto en `CLAVES`.
+- Mezcla: voz con loudnorm a −15 LUFS. La música va por debajo con ducking (sidechain, `MUSICA_VOL=0.16`) y los
+  efectos a `SFX_VOL=0.55`, con un limitador al final.
+- Música: original y generada con código (`musica.py`), suave, sin nada descargado ni con derechos.
+
+## Reglas de contenido
+- Ningún dato de alumnos ni de ningún centro.
+- Nada de personas reales dibujadas, salvo el avatar del propio Nico.
+- Nunca la palabra «IA» en el vídeo.
+- Si el guion cita a un autor, el crédito final lleva solo la línea de crédito
+  («Me inspiro en …, «obra». Aplicación a primaria: idea propia.»).
+
+## Control de calidad antes de entregar
+- `node capturar.js --solo t1,t2,…` para ver instantes concretos. Revisa después la hoja de contactos de todo el vídeo
+  a 2 fps (`ffmpeg -vf fps=2,scale=150:-1,tile=…`).
+- Comprueba con ffprobe la duración, la resolución, los fps y los códecs. Comprueba también que la voz suena desde el
+  segundo 0, que la música queda claramente por debajo, que el pico de volumen no pasa de −1 dB, que ninguna imagen
+  está quieta 2 s o más y que la marca NV es visible en todos los fotogramas.
