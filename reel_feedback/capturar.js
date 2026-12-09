@@ -45,6 +45,7 @@ async function openPage(browser) {
     jobs = Array.from({ length: n }, (_, i) => ({ t: i / FPS, file: path.join(OUT, `f_${String(i).padStart(5, '0')}.jpg`) }));
     fs.writeFileSync(path.join(__dirname, 'duracion.txt'), total.toFixed(3));
     fs.writeFileSync(path.join(__dirname, 'tiempos_calculados.json'), JSON.stringify(tabla, null, 2));
+    fs.writeFileSync(path.join(__dirname, 'eventos.json'), JSON.stringify(await first.evaluate(() => window.EVENTOS), null, 1));
     console.log(`Duración total: ${total.toFixed(2)} s · ${n} fotogramas a ${FPS} fps`);
   }
 

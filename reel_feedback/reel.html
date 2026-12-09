@@ -385,6 +385,7 @@ const pen = () => `<svg width="70" height="250" viewBox="0 0 70 250"><g transfor
 //  ESCENAS — una por frase del guion
 // =====================================================================
 const ESC = [];
+const HOOK = .25;   // instante en que cae el sello rojo de la portada
 const KID_A = { skin: SKIN.a, shirt: C.coral, hair: '#7A5232', style: 'corto' };
 const KID_B = { skin: SKIN.b, shirt: C.blue, hair: '#2B1D14', style: 'coleta' };
 
@@ -409,12 +410,13 @@ ESC.push({
     HL('s1_hn', t, K.nota, C.coral, .22);
     HL('s1_ha', t, K.aprender, C.red, .12);
     setMaestro('s1_m', t);
-    S('s1_sheet', { r: 8 }, bob(t, 10, .6), shake(t, K.nota + .4, 10, .6));
-    A('s1_sh_g', 222, 128, pulse(t, K.nota + .4, .35, .55));
+    S('s1_sheet', { r: 8 }, bob(t, 10, .6), shake(t, HOOK + .3, 12, .5), shake(t, K.nota + .4, 10, .6));
+    A('s1_sh_g', 222, 128, E(t, HOOK, 'stamp', .35), pulse(t, K.nota + .4, .3, .55));
     arrowAt('s1_arr', t, K.nota + .05, .45);
     setPiz('s1_p', t, { look: t > K.nota + .1 && t < K.aprender ? [-7, -8] : t >= K.aprender ? [5, -9] : [-4, -4],
-      armR: t > K.aprender ? -95 - 10 * Math.sin(TAU * 1.5 * t) : 0, mouth: t > K.aprender ? -.6 : 1, ph: .8 });
-    S('s1_piz', bob(t, 4, .9), hop(t, K.aprender, 35, .4));
+      armR: t > K.aprender ? -95 - 10 * Math.sin(TAU * 1.5 * t) : 0, mouth: t > K.aprender ? -.6 : 1, ph: .8,
+      wow: t > HOOK + .3 && t < HOOK + 1 ? 1 : 0 });
+    S('s1_piz', bob(t, 4, .9), hop(t, HOOK + .3, 45, .35), hop(t, K.aprender, 35, .4));
     S('s1_q', E(t, K.aprender + .1, 'pop', .6), sway(t, 12, .9));
   }
 });
@@ -822,6 +824,33 @@ ESC.push({
   }
 });
 
+
+// =====================================================================
+//  Transición de entrada de cada escena y efectos de sonido (con su golpe de cámara)
+//  trans: 'cut' corte seco · 'whip' barrido lateral · 'zoom' acercamiento
+//  sfx: [instante desde el inicio de la escena, tipo, duración]
+// =====================================================================
+const EXTRA = {
+  s1_gancho: { trans: 'cut', sfx: K => [[HOOK, 'stamp'], [K.nota, 'pop'], [K.nota + .05, 'swish'], [K.aprender + .1, 'pop']] },
+  s2_dos_trabajos: { trans: 'whip', sfx: K => {
+    const cut = K.ahora + .3, w0 = cut + .25, w1 = Math.max(K.comentario + .4, w0 + 1.4);
+    return [[0, 'whoosh'], [.45, 'swish'], [1.0, 'paper'], [K.nota, 'stamp'], [cut - .1, 'whoosh'],
+            [w0, 'scribble', w1 - w0], [K.comentario, 'pop'], [w1, 'ding']]; } },
+  s3_comparan: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.numero, 'pop'], [K.mira + .05, 'swish'], [K.companero, 'pop'], [K.leer, 'pop'], [K.leer + .12, 'paper']] },
+  s4_feedback: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.autora, 'pop'], [K.feedback - .1, 'chalk', .55], [K.bien - .1, 'pop'], [K.bien + .2, 'ding'],
+    [K.paso - .1, 'pop'], [K.paso + .2, 'ding'], [K.paso, 'boing'], [K.paso + .5, 'boing']] },
+  s5_frase: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.frase, 'pop'], [K.frase + .25, 'sparkle'], [K.vale, 'pop'], [K.numero, 'pop'], [K.numero + .9, 'fall']] },
+  s5b_ejemplo: { trans: 'cut', sfx: K => [[0, 'whoosh'], [K.ejemplo, 'pop'], [K.ejemplo + .35, 'pop'], [K.bien, 'ding'], [K.ahora - .15, 'pop'],
+    [K.resta + .1, 'scribble', .5], [K.resta + .2, 'swish']] },
+  s6_reto: { trans: 'whip', sfx: K => [[0, 'whoosh'], [.1, 'chalk', .6], [K.prueba, 'pop'],
+    ...[K.trabajo, K.comentario, K.sinnota].flatMap(t0 => [[t0 - .35, 'chalk', .5], [t0 + .25, 'ding']]), [K.sinnota + .15, 'chalk', .3],
+    [K.mira, 'boing'], [K.mira + .1, 'pop'], [K.mira + .45, 'sparkle']] },
+  s6b_guardalo: { trans: 'zoom', sfx: K => [[0, 'whoosh'], ...[K.guarda, K.lunes, K.cuentame].flatMap(t0 => [[Math.max(.05, t0 - .1), 'pop'], [t0 + .4, 'ding']])] },
+  s7_credito: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.libro - .1, 'swish'], [K.libro + .25, 'sparkle'], [K.idea, 'pop'], [K.idea + .1, 'ding']] },
+};
+ESC.forEach(sc => Object.assign(sc, EXTRA[sc.id] || { trans: 'cut', sfx: () => [] }));
+const PUNCH = { stamp: [.05, 14], pop: [.028, 0], ding: [.012, 0], boing: [.015, 0] };  // [zoom, temblor] de cámara
+
 // =====================================================================
 //  Tiempos, montaje y render
 // =====================================================================
@@ -847,6 +876,9 @@ function calcTimes() {
     }
   }
   window.DURACION_TOTAL = acc;
+  for (const sc of ESC) sc.EV = sc.sfx(sc.K, sc.D).map(([t, tipo, dur = 0]) => ({ t, tipo, dur }));
+  window.EVENTOS = ESC.flatMap(sc => sc.EV.map(e => ({ t: +(sc.T0 + e.t).toFixed(3), tipo: e.tipo, dur: +e.dur.toFixed(3) })))
+    .filter(e => e.t >= 0 && e.t < acc).sort((a, b) => a.t - b.t);
   window.TABLA_TIEMPOS = ESC.map(sc => ({ escena: sc.id, inicio: +sc.T0.toFixed(2), dur: sc.D,
     claves: Object.fromEntries(Object.entries(sc.K).map(([k, v]) => [k, +(sc.T0 + v).toFixed(2)])) }));
 }
@@ -854,17 +886,43 @@ function build() {
   document.getElementById('stage').innerHTML =
     ESC.map(sc => `<div class="scene" id="sc_${sc.id}">${sc.html()}</div>`).join('') +
     O('nv', 977, 1620, 'NV', 'nv');
+  document.getElementById('nv').style.zIndex = 100;   // la marca NV siempre por encima
 }
+// Cámara: acercamiento lento durante la escena + golpe (zoom y temblor) en cada efecto
+function camara(sc, tl) {
+  let z = 1 + .03 * eInOut(cl(tl / sc.D)), x = 0, y = 0;
+  for (const e of sc.EV) {
+    const k = PUNCH[e.tipo], tau = tl - e.t; if (!k || tau < 0 || tau > .8) continue;
+    z += k[0] * Math.exp(-9 * tau) * Math.sin(Math.min(Math.PI / 2, tau * 40));
+    x += k[1] * Math.exp(-9 * tau) * Math.sin(70 * tau); y += k[1] * .7 * Math.exp(-9 * tau) * Math.cos(55 * tau);
+  }
+  return { s: z, x, y };
+}
+const OV = .16; // solape de las transiciones
 function renderAt(t) {
   GT = t;
   ESC.forEach((sc, i) => {
     const tl = t - sc.T0, last = i === ESC.length - 1, el = G('sc_' + sc.id);
-    const vis = tl >= 0 && (last || tl < sc.D + .15);
+    const next = ESC[i + 1], inOv = sc.trans === 'cut' ? 0 : OV, outOv = next && next.trans !== 'cut' ? OV : 0;
+    const vis = tl >= -inOv && (last || tl < sc.D + outOv);
     if (!vis) { el.style.display = 'none'; return; }
     el.style.display = 'block';
-    let st = {};
-    if (!last && tl > sc.D - .15) { const p = eInOut(pr(tl, sc.D - .15, .3)); st = { o: 1 - p, x: -90 * p, s: 1 - .03 * p }; }
-    S('sc_' + sc.id, st);
+    let st = {}, blur = 0;
+    // Entrada
+    if (tl < OV && sc.trans !== 'cut') {
+      const p = eOut(pr(tl, -OV, 2 * OV));
+      if (sc.trans === 'whip') { st = { x: 1080 * (1 - p) }; blur = 16 * Math.sin(Math.PI * p); }
+      if (sc.trans === 'zoom') st = { s: .82 + .18 * p, o: cl(p * 1.6) };
+    }
+    // Salida (según cómo entra la siguiente)
+    if (next && tl > sc.D - OV && next.trans !== 'cut') {
+      const p = eInOut(pr(tl, sc.D - OV, 2 * OV));
+      if (next.trans === 'whip') { st = { x: -1080 * p }; blur = 16 * Math.sin(Math.PI * p); }
+      if (next.trans === 'zoom') st = { s: 1 + .45 * p, o: 1 - p };
+    }
+    S('sc_' + sc.id, st, camara(sc, tl));
+    el.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
+    el.style.zIndex = i;
     sc.draw(tl, sc.D, sc.K);
   });
 }
