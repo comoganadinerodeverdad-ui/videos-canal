@@ -36,3 +36,9 @@ Volumen de la música: variable `MUSICA_VOL` al principio de `montar.sh` (0.16 p
 - `node capturar.js --solo 0,5,12.5` guarda esos instantes en `previas/`.
 
 Requisitos: Node con Playwright y Chromium, Python 3 con numpy y ffmpeg.
+
+## Aula y personajes de Gemini (versión 3)
+- `personaje/aula.jpg`: fondo del aula. `aula(id, { vista })` la usa en tres planos: `aula` (general), `pizarra` (acercado, para escribir con tiza) y `cerca` (desenfocado, primeros planos). Una franja verde oscura arriba mantiene legible el texto.
+- `personaje/recortar2.py`: recorta las hojas `maestro_poses3.png`, `nina_poses.png` y `nino_poses.png` (4 poses cada una) y escribe `personaje/poses.js` con sus proporciones.
+- `pj(id, pose, x, pies, alto)` coloca un recorte y `poseOn(t, desde, hasta)` cambia de pose con un pequeño rebote.
+- `sfx.py`: efectos de sonido sintetizados a partir de `eventos.json` (los genera la captura).

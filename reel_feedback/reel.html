@@ -53,6 +53,7 @@
         font-size: 36px; color: #1B261F; box-sizing: border-box; box-shadow: 0 4px 0 #1B261F; }
 </style>
 <script src="tiempos.js"></script>
+<script src="personaje/poses.js"></script>
 </head>
 <body>
 <div id="stage"></div>
@@ -161,56 +162,41 @@ function arrowAt(id, t, t0, d = .6) {
 }
 
 // ---------- Aula (fondo) ----------------------------------------------
-function aula(id, { pizarra = true, ventana = true, corcho = true } = {}) {
-  const d = C.dark;
-  let s = `<rect width="1080" height="1920" fill="${C.bg}"/>
-    <rect y="1186" width="1080" height="380" fill="${C.wall2}"/>
-    ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${30 + i * 180}" y="1230" width="140" height="290" rx="10" fill="none" stroke="#24322B" stroke-width="5"/>`).join('')}
-    <rect y="1176" width="1080" height="16" fill="${C.goldDark}" stroke="${d}" stroke-width="4"/>
-    <rect y="1560" width="1080" height="360" fill="${C.floor}"/>
-    <rect y="1552" width="1080" height="14" fill="${C.woodDark}" stroke="${d}" stroke-width="4"/>
-    <path d="M0 1650 H1080 M0 1750 H1080 M0 1860 H1080 M180 1566 V1650 M520 1650 V1750 M860 1566 V1650 M300 1750 V1860 M700 1750 V1860" stroke="#3F3322" stroke-width="5"/>`;
-  if (corcho) s += `<rect x="36" y="880" width="250" height="230" rx="12" fill="#B8874F" stroke="${d}" stroke-width="6"/>
-    <rect x="60" y="904" width="86" height="64" rx="4" fill="${C.mint}" stroke="${d}" stroke-width="4" transform="rotate(-6 103 936)"/>
-    <rect x="164" y="900" width="92" height="76" rx="4" fill="${C.cream}" stroke="${d}" stroke-width="4" transform="rotate(5 210 938)"/>
-    <path d="M180 924 h56 M180 942 h40" stroke="${C.line}" stroke-width="5" stroke-linecap="round" transform="rotate(5 210 938)"/>
-    <rect x="70" y="996" width="100" height="84" rx="4" fill="${C.yellow}" stroke="${d}" stroke-width="4" transform="rotate(4 120 1038)"/>
-    <circle cx="120" cy="1030" r="20" fill="${C.coral}" stroke="${d}" stroke-width="4"/>
-    <rect x="186" y="1000" width="80" height="74" rx="4" fill="${C.blue}" stroke="${d}" stroke-width="4" transform="rotate(-5 226 1037)"/>
-    ${[[103, 908], [210, 904], [120, 1000], [226, 1004]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="${C.coral}" stroke="${d}" stroke-width="3"/>`).join('')}`;
-  if (ventana) s += `<rect x="806" y="866" width="250" height="300" rx="10" fill="${C.gold}" stroke="${d}" stroke-width="6"/>
-    <rect x="824" y="884" width="214" height="264" rx="4" fill="${C.blue}" stroke="${d}" stroke-width="4"/>
-    <g id="${id}_nube"><path d="M850 980 q0 -26 28 -26 q8 -22 34 -16 q20 -14 36 8 q26 2 24 34 z" fill="${C.cream}" opacity=".95"/></g>
-    <circle cx="1000" cy="930" r="24" fill="${C.yellow}" opacity=".9"/>
-    <path d="M931 884 V1148 M824 1016 H1038" stroke="${C.gold}" stroke-width="12"/><path d="M931 884 V1148 M824 1016 H1038" stroke="${d}" stroke-width="3" opacity=".5"/>
-    <path d="M836 1148 q18 -60 40 -10 q10 -50 34 0 q14 -40 30 0" fill="${C.mint}" stroke="${d}" stroke-width="4"/>`;
-  if (pizarra) s += `<rect x="96" y="356" width="888" height="480" rx="16" fill="${C.gold}" stroke="${d}" stroke-width="7"/>
-    <rect x="120" y="380" width="840" height="432" rx="6" fill="${C.board}" stroke="${d}" stroke-width="4"/>
-    <ellipse cx="300" cy="470" rx="140" ry="40" fill="${C.cream}" opacity=".035"/><ellipse cx="760" cy="720" rx="180" ry="50" fill="${C.cream}" opacity=".03"/>
-    <rect x="150" y="830" width="780" height="20" rx="5" fill="${C.goldDark}" stroke="${d}" stroke-width="4"/>
-    <rect x="240" y="820" width="44" height="12" rx="5" fill="${C.cream}" stroke="${d}" stroke-width="3"/>
-    <rect x="300" y="820" width="34" height="12" rx="5" fill="${C.yellow}" stroke="${d}" stroke-width="3"/>
-    <rect x="780" y="816" width="70" height="18" rx="4" fill="${C.coral}" stroke="${d}" stroke-width="3"/>`;
-  // Reloj (sus agujas se mueven)
-  s += `<g transform="translate(104 262)"><circle r="46" fill="${C.cream}" stroke="${d}" stroke-width="6"/>
-    ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<line x1="0" y1="-36" x2="0" y2="-30" stroke="${d}" stroke-width="4" transform="rotate(${i * 30})"/>`).join('')}
-    <line id="${id}_hh" x1="0" y1="4" x2="0" y2="-20" stroke="${d}" stroke-width="6" stroke-linecap="round"/>
-    <line id="${id}_hm" x1="0" y1="6" x2="0" y2="-32" stroke="${C.coral}" stroke-width="4" stroke-linecap="round"/>
-    <circle r="5" fill="${d}"/></g>`;
-  return svgFull(s);
+// vista: 'aula' (plano general) · 'pizarra' (acercado a la pizarra) · 'cerca' (primer plano, fondo desenfocado)
+const VISTA = {                       // escala de la foto (756x1344), desplazamiento y franja oscura superior
+  aula:    { k: 1080 / 756, x: 0, y: 0, a: 430, b: 700 },
+  pizarra: { k: 2.83, x: -528, y: -1096, a: 300, b: 390 },
+  cerca:   { k: 2.2, x: -292, y: -980, a: 540, b: 820, blur: 5 },
+};
+function aula(id, { pizarra = true, vista } = {}) {
+  const v = VISTA[vista || (pizarra ? 'pizarra' : 'aula')], g = 'rgba(45,62,54,';
+  return `<div id="${id}_bg" style="position:absolute;left:${v.x}px;top:${v.y}px;width:${756 * v.k}px;height:${1344 * v.k}px;transform-origin:${540 - v.x}px ${960 - v.y}px">
+      <img src="personaje/aula.jpg" style="width:100%;height:100%;display:block;${v.blur ? `filter:blur(${v.blur}px) brightness(.9)` : ''}"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, ${g}.95) 0px, ${g}.9) ${v.a}px, ${g}.08) ${v.b}px, rgba(27,38,31,.18) 1920px)"></div>`;
 }
+// La foto respira: deriva lenta para que el fondo nunca esté quieto
 function drawAula(id, t, tg) {
-  const m = G(id + '_hm'), h = G(id + '_hh');
-  if (m) m.setAttribute('transform', `rotate(${(tg * 36) % 360})`);
-  if (h) h.setAttribute('transform', `rotate(${120 + tg * 3})`);
-  const n = G(id + '_nube'); if (n) n.setAttribute('transform', `translate(${(tg * 9) % 60 - 20} 0)`);
+  S(id + '_bg', { x: 10 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.015 + .012 * Math.sin(TAU * .05 * tg) });
 }
 
+// ---------- Personajes recortados (alumnos y poses nuevas) -------------
+function pj(id, name, x, feetY, h) {
+  return O(id + '_sh', x, feetY, `<div style="width:${h * POSES2[name] * .75}px;height:${h * .05}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
+    O(id, x, feetY, `<img src="personaje/${name}.png" style="height:${h}px;width:${h * POSES2[name]}px">`, 'cb');
+}
+// Respira (se estira un poco desde los pies) y se balancea
+function setPj(id, t, ph = 0, ...extra) {
+  S(id, { sy: 1 + .014 * Math.sin(TAU * .7 * t + ph), r: .8 * Math.sin(TAU * .35 * t + ph) }, ...extra);
+  const q = M(...extra); S(id + '_sh', { x: q.x, o: q.o * .9 });
+}
+// Cambio de pose: la nueva entra con un pequeño rebote
+const poseOn = (t, t0, t1 = 1e9) => ({ o: t >= t0 && t < t1 ? 1 : 0, ...(t >= t0 ? { s: 1 + .07 * Math.exp(-7 * (t - t0)) * Math.cos(18 * (t - t0)) } : {}) });
+
 // ---------- Maestro (tu personaje) -------------------------------------
-const POSE = { saludo: .522, explica: .508, libro: .549, bienvenida: .665 }; // ancho/alto
+const POSE = { saludo: .522, explica: .508, libro: .549, bienvenida: .665 }; // ancho/alto (las poses nuevas, en POSES2)
 function maestro(id, pose, x, feetY, h = 800) {
   return O(id + '_sh', x, feetY, `<div style="width:${h * .42}px;height:${h * .055}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
-    O(id, x, feetY, `<img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${h * POSE[pose]}px">`, 'cb');
+    O(id, x, feetY, `<img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${h * (POSE[pose] || POSES2['maestro_' + pose])}px">`, 'cb');
 }
 // Flota suavemente, se balancea y "habla" con la voz
 function setMaestro(id, t, ...extra) {
@@ -394,14 +380,15 @@ ESC.push({
   id: 's1_gancho', cola: .4,
   frase: '¿Y si la nota no es lo que más ayuda a aprender?',
   claves: { nota: 'nota', aprender: 'ayuda a aprender' },
-  html: () => aula('s1_a') +
-    maestro('s1_m', 'saludo', 285, 1545, 790) +
-    O('s1_sheet', 690, 1010, sheet('s1_sh', { grade: 5, w: 230 })) +
-    pizShadow('s1_ps', 800, 1545, 220) + O('s1_piz', 800, 1545 - PIZ_FEET(220), piz('s1_p', 220)) +
-    O('s1_q', 930, 1180, `<div style="font-family:Lora;font-weight:700;font-size:130px;color:${C.yellow};text-shadow:0 7px 0 ${C.dark}">?</div>`) +
+  html: () => aula('s1_a', { vista: 'aula' }) +
+    maestro('s1_m', 'saludo', 270, 1545, 790) +
+    pj('s1_boy', 'nino_triste', 770, 1565, 440) +
+    O('s1_sheet', 700, 890, sheet('s1_sh', { grade: 5, w: 200 })) +
+    pizShadow('s1_ps', 540, 1580, 160) + O('s1_piz', 540, 1580 - PIZ_FEET(160), piz('s1_p', 160)) +
+    O('s1_q', 900, 1050, `<div style="font-family:Lora;font-weight:700;font-size:130px;color:${C.yellow};text-shadow:0 7px 0 ${C.dark}">?</div>`) +
     O('s1_label', 540, 214, 'LA PIZARRA DE NICO', 'label') +
     O('s1_card', 528, 462, `¿Y si la ${hl('s1_hn', 'nota')} no es<br>lo que más <span style="white-space:nowrap">${hl('s1_ha', 'ayuda a aprender')}?</span>`, 'card') +
-    svgFull(arrow('s1_arr', 470, 640, 560, 760, 610, 870, C.coral)),
+    svgFull(arrow('s1_arr', 430, 650, 500, 760, 580, 830, C.coral)),
   draw(t, D, K) {
     drawAula('s1_a', t, GT);
     // Portada: todo visible desde el fotograma 0
@@ -410,6 +397,7 @@ ESC.push({
     HL('s1_hn', t, K.nota, C.coral, .22);
     HL('s1_ha', t, K.aprender, C.red, .12);
     setMaestro('s1_m', t);
+    setPj('s1_boy', t, 0, shake(t, HOOK + .3, 5, .5), hop(t, K.nota + .3, 14, .35));
     S('s1_sheet', { r: 8 }, bob(t, 10, .6), shake(t, HOOK + .3, 12, .5), shake(t, K.nota + .4, 10, .6));
     A('s1_sh_g', 222, 128, E(t, HOOK, 'stamp', .35), pulse(t, K.nota + .4, .3, .55));
     arrowAt('s1_arr', t, K.nota + .05, .45);
@@ -428,10 +416,10 @@ ESC.push({
   claves: { nota: 'nota', ahora: 'Ahora', comentario: 'comentario' },
   html: () =>
     // Parte A: el maestro devuelve el trabajo con nota
-    `<div class="part" id="s2_pa">` + aula('s2_a', { pizarra: false, corcho: true, ventana: false }) +
-      O('s2_kid', 300, 905, child('s2_k', { ...KID_A, w: 380 })) +
-      O('s2_desk', 300, 1235, pupitre('s2_d', { ...KID_A, grade: 6, w: 440 })) +
-      maestro('s2_m', 'explica', 790, 1545, 800) +
+    `<div class="part" id="s2_pa">` + aula('s2_a', { vista: 'aula' }) +
+      maestro('s2_m', 'entrega', 320, 1545, 790) +
+      pj('s2_boy', 'nino_mira', 800, 1545, 620) + pj('s2_boy2', 'nino_triste', 800, 1560, 450) +
+      O('s2_land', 610, 1000, sheet('s2_ls', { grade: 6, w: 170 })) +
       O('s2_fly', 0, 0, sheet('s2_fs', { w: 120 })) +
       kw('s2_k1', 540, 410, 'Con nota', C.coral, 104) +
     `</div>` +
@@ -467,16 +455,15 @@ ESC.push({
     S('s2_pb', { o: pb, s: 1.12 - .12 * eOut(pb) });
     if (t < cut + .3) {
       drawAula('s2_a', t, GT);
-      S('s2_kid', E(t, .05, 'up', .5), bob(t, 3, .5));
-      S('s2_desk', E(t, .05, 'up', .5));
-      setMaestro('s2_m', t, E(t, .1, 'right', .6));
-      // La hoja vuela de la mano del maestro al pupitre
+      setMaestro('s2_m', t, E(t, .1, 'left', .6));
+      const sad = K.nota + .35;
+      setPj('s2_boy', t, 0, E(t, .05, 'right', .5), poseOn(t, 0, sad));
+      setPj('s2_boy2', t, 1, poseOn(t, sad));
+      // La hoja sale de la mano del maestro y queda flotando junto al alumno
       const fp = pr(t, .45, .55), fe = eInOut(fp);
-      S('s2_fly', { x: lerp(600, 300, fe), y: lerp(930, 1240, fe) - 220 * Math.sin(Math.PI * fp), r: 360 * fe, o: fp > 0 && fp < 1 ? 1 : 0, s: 1 - .4 * fe });
-      A('s2_d_paper', 220, 48, { o: t > 1.0 ? 1 : 0 }, pulse(t, 1.0, .1, .3));
-      A('s2_d_g', 270, 36, E(t, K.nota, 'stamp', .4), pulse(t, K.nota + .8, .15));
-      const lookP = t > .5 && t < 1.1 ? [8, -4] : t >= 1.1 ? [3, 9] : [6, -2];
-      setChild('s2_k', t, { look: lookP, smile: t > K.nota + .2 ? -.2 : .5, brow: t > K.nota + .2 ? 6 : 0, ph: .5, tilt: t > 1.1 ? -3 : 0 });
+      S('s2_fly', { x: lerp(510, 610, fe), y: lerp(1090, 1000, fe) - 260 * Math.sin(Math.PI * fp), r: 360 * fe, o: fp > 0 && fp < 1 ? 1 : 0, s: 1 + .4 * fe });
+      S('s2_land', { o: t > 1.0 ? 1 : 0, r: -6 }, pulse(t, 1.0, .1, .3), bob(t, 6, .6), shake(t, K.nota + .3, 8, .5));
+      A('s2_ls_g', 222, 128, E(t, K.nota, 'stamp', .4), pulse(t, K.nota + .8, .15));
       KW('s2_k1', t, K.nota, C.coral, sway(t, 1.5, .6));
     }
     if (t > cut - .2) {
@@ -516,40 +503,28 @@ ESC.push({
   id: 's3_comparan', cola: .4,
   frase: 'Con el número, el alumno mira el del compañero y deja de leer.',
   claves: { numero: 'número', mira: 'mira', companero: 'compañero', leer: 'deja de leer' },
-  html: () => aula('s3_a', { pizarra: false }) +
-    O('s3_ka', 290, 905, child('s3_a_k', { ...KID_A, w: 370 })) +
-    O('s3_kb', 755, 905, child('s3_b_k', { ...KID_B, w: 370 })) +
-    O('s3_da', 290, 1235, pupitre('s3_a_d', { ...KID_A, grade: 6, w: 430 })) +
-    O('s3_db', 755, 1235, pupitre('s3_b_d', { ...KID_B, grade: 8, w: 430 })) +
-    svgFull(arrow('s3_arr', 335, 700, 540, 560, 760, 1160, C.yellow, 8)) +
+  html: () => aula('s3_a', { vista: 'aula' }) +
+    pj('s3_ka', 'nino_mira', 270, 1545, 640) + pj('s3_ka2', 'nino_triste', 270, 1560, 470) +
+    pj('s3_kb', 'nina_feliz', 775, 1545, 640) +
+    O('s3_sa', 290, 790, sheet('s3_sa_s', { grade: 6, w: 150 })) +
+    O('s3_sb', 760, 790, sheet('s3_sb_s', { grade: 8, w: 150 })) +
+    svgFull(arrow('s3_arr', 350, 1000, 520, 780, 680, 820, C.yellow, 8)) +
     pizShadow('s3_ps', 525, 1548, 170) + O('s3_piz', 525, 1548 - PIZ_FEET(170), piz('s3_p', 170)) +
     kw('s3_k1', 540, 420, 'El número', C.yellow, 100) +
     kw('s3_k2', 540, 420, 'Compañero', C.blue, 100) +
     kw('s3_k3', 540, 420, 'Deja de leer', C.coral, 94),
   draw(t, D, K) {
     drawAula('s3_a', t, GT);
-    S('s3_ka', E(t, .05, 'left', .55), bob(t, 3, .5));
-    S('s3_da', E(t, .05, 'left', .55));
-    S('s3_kb', E(t, .2, 'right', .55), bob(t, 3, .5, 2));
-    S('s3_db', E(t, .2, 'right', .55));
-    // Las notas brillan al decir "número"
-    for (const k of ['s3_a_d', 's3_b_d']) {
-      const p = pr(t, K.numero, .9); G(k + '_glow').setAttribute('opacity', (p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0));
-      A(k + '_g', 270, 36, pulse(t, K.numero + (k === 's3_b_d' ? .12 : 0), .3, .5), k === 's3_b_d' ? pulse(t, K.companero, .35, .5) : {});
-    }
-    // Mira la nota del compañero (gira la cabeza y los ojos)
-    const m = eOut(pr(t, K.mira, .3));
     const quit = eOut(pr(t, K.leer, .35));
-    setChild('s3_a_k', t, { look: [14 * m * (1 - quit) - 8 * quit, 12 * m * (1 - quit) + 6 * quit], tilt: 9 * m * (1 - quit) - 4 * quit,
-      smile: lerp(.5, -.5, cl(pr(t, K.companero, .3) + quit)), frown: .6 * quit, brow: 0, ph: .3 });
-    const mb = eOut(pr(t, K.mira + .3, .3));
-    setChild('s3_b_k', t, { look: [-12 * mb, 10 * mb], tilt: -5 * mb, smile: .9, brow: 6 * mb, ph: 1.4 });
+    setPj('s3_ka', t, 0, E(t, .05, 'left', .55), poseOn(t, 0, K.leer + .1), hop(t, K.mira, 12, .3));
+    setPj('s3_ka2', t, 1, poseOn(t, K.leer + .1));
+    setPj('s3_kb', t, 2, E(t, .2, 'right', .55), hop(t, K.companero + .1, 16, .35));
+    // Las notas flotan sobre cada alumno y brillan al decir "número"
+    S('s3_sa', E(t, .3, 'pop', .5), { r: -6 }, bob(t, 6, .6), { x: -80 * quit, y: 500 * quit * quit, r: -40 * quit, o: 1 - quit * .9 });
+    S('s3_sb', E(t, .45, 'pop', .5), { r: 6 }, bob(t, 6, .6, 1.5), pulse(t, K.companero, .15, .5));
+    A('s3_sa_s_g', 222, 128, pulse(t, K.numero, .3, .5));
+    A('s3_sb_s_g', 222, 128, pulse(t, K.numero + .12, .3, .5), pulse(t, K.companero, .35, .5));
     arrowAt('s3_arr', t, K.mira + .05, .55);
-    // Deja de leer: aparta la hoja y le da la vuelta
-    A('s3_a_d_paper', 220, 48, { x: -60 * quit, r: -12 * quit });
-    const flip = pr(t, K.leer + .1, .35);
-    A('s3_a_d_pf', 220, 48, { sy: flip < .5 ? 1 - 2 * flip : .001 });
-    A('s3_a_d_pb', 220, 48, { sy: flip >= .5 ? 2 * flip - 1 : .001, o: flip >= .5 ? 1 : 0 });
     setPiz('s3_p', t, { look: [t > K.mira ? 8 : -6, -8], mouth: t > K.leer ? -.7 : 1, ph: 2.2 });
     S('s3_piz', bob(t, 3, .9), shake(t, K.leer + .3, 10, .6), E(t, .4, 'up', .5));
     S('s3_ps', { o: pr(t, .4, .3) });
@@ -570,7 +545,7 @@ ESC.push({
       <path id="s4_cs1" class="dp" pathLength="1" d="M190 470 l26 -26 M196 500 l30 -10" stroke="${C.cream}" stroke-width="6" opacity=".7"/>
       <path id="s4_cs2" class="dp" pathLength="1" d="M890 470 l-26 -26 M884 500 l-30 -10" stroke="${C.cream}" stroke-width="6" opacity=".7"/>`) +
     O('s4_name', 540, 262, `<span style="display:inline-flex;align-items:center;gap:16px"><svg width="46" height="40" viewBox="0 0 46 40"><path d="M23 8 Q12 2 3 5 V35 Q12 32 23 37 Q34 32 43 35 V5 Q34 2 23 8 Z M23 8 V37" fill="${C.cream}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/></svg><span style="font-family:Lora;font-size:44px">Mariana Morales</span></span>`, 'pill') +
-    maestro('s4_m', 'libro', 270, 1545, 790) +
+    maestro('s4_m', 'escribe', 270, 1545, 790) +
     O('s4_bub', 730, 1010, `<div class="bubble" style="width:430px;height:250px;position:relative">
         <svg style="position:absolute;left:-58px;top:150px" width="70" height="60" viewBox="0 0 70 60"><path d="M66 4 L4 40 L66 54 Z" fill="${C.cream}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/><path d="M68 0 V58" stroke="${C.cream}" stroke-width="10"/></svg></div>`) +
     O('s4_r1', 730, 950, `<div class="row" style="width:360px"><svg width="62" height="62" viewBox="0 0 72 72"><circle cx="36" cy="36" r="31" fill="${C.mint}" stroke="${C.dark}" stroke-width="5"/><path id="s4_c1" class="dp" pathLength="1" d="M20 37 L31 48 L52 24" stroke="${C.dark}" stroke-width="8"/></svg>Qué va bien</div>`) +
@@ -610,27 +585,23 @@ ESC.push({
   id: 's5_frase', cola: .4,
   frase: 'Una frase concreta vale más que un número suelto.',
   claves: { frase: 'frase concreta', vale: 'vale más', numero: 'número suelto' },
-  html: () => aula('s5_a', { pizarra: false, corcho: false }) +
-    O('s5_kid', 540, 1020, child('s5_k', { ...KID_A, w: 620 })) +
-    O('s5_sheet', 540, 1330, sheet('s5_sh', { comment: true, w: 330 })) +
-    O('s5_hl', 400, 1346, `<svg width="80" height="70" viewBox="0 0 80 70"><ellipse cx="40" cy="35" rx="34" ry="26" fill="${SKIN.a[0]}" stroke="${C.dark}" stroke-width="6"/></svg>`) +
-    O('s5_hr', 680, 1346, `<svg width="80" height="70" viewBox="0 0 80 70"><ellipse cx="40" cy="35" rx="34" ry="26" fill="${SKIN.a[0]}" stroke="${C.dark}" stroke-width="6"/></svg>`) +
+  html: () => aula('s5_a', { vista: 'cerca' }) +
+    pj('s5_kid', 'nina_mira', 540, 1720, 1000) + pj('s5_kid2', 'nina_feliz', 540, 1720, 1000) +
+    O('s5_sheet', 810, 1210, sheet('s5_sh', { comment: true, w: 230 })) +
     [0, 1, 2, 3].map(i => O('s5_sp' + i, [300, 790, 250, 830][i], [700, 690, 930, 940][i], sparkle([C.yellow, C.mint, C.blue, C.yellow][i], 1.1))).join('') +
-    O('s5_num', 880, 1150, gradeBadge(7, 104)) +
+    O('s5_num', 250, 1120, gradeBadge(7, 104)) +
     pizShadow('s5_ps', 160, 1548, 170) + O('s5_piz', 160, 1548 - PIZ_FEET(170), piz('s5_p', 170)) +
     kw('s5_k1', 540, 300, 'Frase concreta', C.mint, 80) +
     O('s5_k2', 540, 400, 'vale más que', 'pill', `background:${C.yellow}`) +
     kw('s5_k3', 540, 500, 'Un número suelto', C.coral, 64),
   draw(t, D, K) {
     drawAula('s5_a', t, GT);
-    S('s5_kid', E(t, .02, 'up', .5), bob(t, 4, .45));
-    S('s5_sheet', E(t, .15, 'up', .5), { r: -3 }, bob(t, 5, .45, .4), pulse(t, K.frase, .06, .5));
-    S('s5_hl', E(t, .15, 'up', .5), bob(t, 5, .45, .4)); S('s5_hr', E(t, .15, 'up', .5), bob(t, 5, .45, .4));
+    const joyT = K.frase + .1;
+    setPj('s5_kid', t, 0, E(t, .02, 'up', .5), poseOn(t, 0, joyT));
+    setPj('s5_kid2', t, 1, poseOn(t, joyT), hop(t, K.vale, 18, .4));
+    S('s5_sheet', E(t, .15, 'pop', .5), { r: 8 }, bob(t, 7, .5, .4), pulse(t, K.frase, .1, .5));
     G('s5_sh_cr').setAttribute('width', 270);
     A('s5_sh_bub', 246, 136, pulse(t, K.frase, .25, .5));
-    // Lee el comentario y se le ilumina la cara
-    const joy = eOut(pr(t, K.frase + .1, .5));
-    setChild('s5_k', t, { look: [0, 14 - 6 * joy], smile: lerp(.2, 1, joy), open: t > K.vale && t < K.vale + 1.2 ? 1 : 0, brow: 10 * joy, tilt: 4 * Math.sin(TAU * .5 * t) * joy, ph: .6 });
     [0, 1, 2, 3].forEach(i => S('s5_sp' + i, E(t, K.frase + .25 + i * .12, 'pop', .5), { r: 60 * t + i * 30 }, breathe(t, .2, 1.6, i)));
     // El número suelto: pequeño, tambaleante, y acaba cayendo
     S('s5_num', E(t, K.numero - .1, 'pop', .5), sway(t, 14, 1.3), { y: 380 * Math.pow(pr(t, K.numero + .9, .8), 2), o: 1 - pr(t, K.numero + 1.2, .5) });
@@ -648,7 +619,7 @@ ESC.push({
   id: 's5b_ejemplo', cola: .4,
   frase: 'Por ejemplo: Has planteado bien el problema. Ahora revisa la resta del final.',
   claves: { ejemplo: 'Por ejemplo', bien: 'bien', ahora: 'Ahora', resta: 'resta' },
-  html: () => aula('s5b_a', { pizarra: false, corcho: false }) +
+  html: () => aula('s5b_a', { vista: 'aula' }) +
     O('s5b_exam', 650, 1090, `<svg width="440" height="420" viewBox="0 0 640 610">
         <rect x="8" y="8" width="624" height="594" rx="26" fill="${C.cream}" stroke="${C.dark}" stroke-width="10"/>
         <path d="M8 36 Q8 8 36 8 H604 Q632 8 632 36 V84 H8 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="10" stroke-linejoin="round"/>
@@ -664,7 +635,7 @@ ESC.push({
     O('s5b_l1', 530, 580, `<div class="row" style="width:700px;font-size:37px"><svg width="62" height="62" viewBox="0 0 72 72"><circle cx="36" cy="36" r="31" fill="${C.mint}" stroke="${C.dark}" stroke-width="5"/><path id="s5b_c1" class="dp" pathLength="1" d="M20 37 L31 48 L52 24" stroke="${C.dark}" stroke-width="8"/></svg><span>Has planteado ${hl('s5b_hb', 'bien')} el problema.</span></div>`) +
     O('s5b_l2', 530, 700, `<div class="row" style="width:700px;font-size:37px"><svg width="62" height="62" viewBox="0 0 72 72"><circle cx="36" cy="36" r="31" fill="${C.blue}" stroke="${C.dark}" stroke-width="5"/><path id="s5b_c2" class="dp" pathLength="1" d="M18 36 H52 M40 23 L53 36 L40 49" stroke="${C.dark}" stroke-width="8"/></svg><span>Ahora ${hl('s5b_hr', 'revisa la resta')} del final.</span></div>`) +
     svgFull(arrow('s5b_arr', 640, 760, 760, 880, 735, 1150, C.coral, 8)) +
-    maestro('s5b_m', 'explica', 215, 1545, 720) +
+    maestro('s5b_m', 'agachado', 240, 1545, 560) +
     pizShadow('s5b_ps', 820, 1548, 160) + O('s5b_piz', 820, 1548 - PIZ_FEET(160), piz('s5b_p', 160)) +
     kw('s5b_k', 540, 300, 'Por ejemplo', C.yellow, 96),
   draw(t, D, K) {
@@ -700,7 +671,7 @@ ESC.push({
       O('s6_r' + i, 170, y, `<div class="chalkrow">${chalkBox('s6_ck' + i)}<span id="s6_rt${i}">${txt}</span></div>`, '', 'transform:translate(0,-50%)')).join('') +
     O('s6_g', 470, 756, `<svg width="80" height="80" viewBox="0 0 116 116"><circle cx="58" cy="58" r="44" fill="none" stroke="${C.coral}" stroke-width="9" opacity=".95"/><text x="58" y="80" text-anchor="middle" font-family="Lora" font-weight="700" font-size="60" fill="${C.coral}">5</text>
       <path id="s6_cross" class="dp" pathLength="1" d="M10 106 L106 10" stroke="${C.cream}" stroke-width="11"/></svg>`) +
-    maestro('s6_m', 'explica', 800, 1545, 800) +
+    maestro('s6_m', 'explica', 800, 1545, 800) + maestro('s6_m2', 'sorpresa', 770, 1545, 700) +
     pizShadow('s6_ps', 0, 0, 200) + O('s6_piz', 0, 0, piz('s6_p', 200)) +
     O('s6_lupa', 0, 0, `<svg width="120" height="120" viewBox="0 0 120 120"><line x1="74" y1="74" x2="110" y2="110" stroke="${C.dark}" stroke-width="16" stroke-linecap="round"/><line x1="74" y1="74" x2="108" y2="108" stroke="${C.gold}" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="48" r="38" fill="${C.blue}" fill-opacity=".55" stroke="${C.dark}" stroke-width="8"/><path d="M30 38 Q36 26 50 24" fill="none" stroke="${C.cream}" stroke-width="6" stroke-linecap="round"/></svg>`) +
     kw('s6_k1', 540, 262, 'Prueba esto', C.yellow, 92) +
@@ -719,7 +690,8 @@ ESC.push({
     });
     S('s6_g', E(t, K.sinnota - .1, 'pop', .5), shake(t, K.sinnota + .4, 8, .5));
     drawP('s6_cross', eOut(pr(t, K.sinnota + .15, .3)));
-    setMaestro('s6_m', t, E(t, .05, 'right', .6), ...rows.map(r => pulse(t, r - .1, .025, .35)));
+    setMaestro('s6_m', t, E(t, .05, 'right', .6), ...rows.map(r => pulse(t, r - .1, .025, .35)), poseOn(t, 0, K.mira));
+    setMaestro('s6_m2', t, poseOn(t, K.mira));
     // Pizarrín entra andando y saca la lupa al final
     const w = 200, feet = PIZ_FEET(w);
     const p = eOut(pr(t, .3, 1.2)), walking = t > .3 && t < 1.5;
@@ -740,7 +712,7 @@ ESC.push({
   id: 's6b_guardalo', cola: .4,
   frase: 'Guárdalo para probarlo el lunes y cuéntame qué tal.',
   claves: { guarda: 'Guárdalo', lunes: 'lunes', cuentame: 'cuéntame' },
-  html: () => aula('s6b_a', { pizarra: false }) +
+  html: () => aula('s6b_a', { vista: 'aula' }) +
     O('s6b_i0', 270, 570, `<svg width="190" height="190" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="24" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/>
       <path id="s6b_bm" d="M32 20 H68 V82 L50 68 L32 82 Z" fill="${C.cream}" stroke="${C.dark}" stroke-width="5" stroke-linejoin="round"/></svg>`) +
     O('s6b_i1', 540, 570, `<svg width="190" height="190" viewBox="0 0 100 100"><rect x="4" y="10" width="92" height="86" rx="14" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/>
@@ -750,7 +722,8 @@ ESC.push({
     O('s6b_i2', 810, 570, `<svg width="190" height="190" viewBox="-4 -4 108 100">${bubbleIcon(0, 0, 1)}</svg>`) +
     [0, 1, 2].map(i => O('s6b_ck' + i, [270, 540, 810][i] + 70, 650, `<svg width="58" height="58" viewBox="0 0 72 72"><circle cx="36" cy="36" r="31" fill="${C.mint}" stroke="${C.dark}" stroke-width="5"/><path id="s6b_c${i}" class="dp" pathLength="1" d="M20 37 L31 48 L52 24" stroke="${C.dark}" stroke-width="8"/></svg>`)).join('') +
     maestro('s6b_m', 'saludo', 300, 1545, 760) +
-    pizShadow('s6b_ps', 780, 1548, 210) + O('s6b_piz', 780, 1548 - PIZ_FEET(210), piz('s6b_p', 210)) +
+    pj('s6b_na', 'nina_saluda', 640, 1545, 520) + pj('s6b_no', 'nino_saluda', 850, 1545, 500) +
+    pizShadow('s6b_ps', 745, 1600, 150) + O('s6b_piz', 745, 1600 - PIZ_FEET(150), piz('s6b_p', 150)) +
     kw('s6b_k1', 540, 330, 'Guárdalo', C.yellow, 110) +
     kw('s6b_k2', 540, 330, '¿Qué tal?', C.mint, 110),
   draw(t, D, K) {
@@ -765,6 +738,8 @@ ESC.push({
     KW('s6b_k1', t, K.guarda, C.yellow, X(t, K.cuentame - .2, .2));
     KW('s6b_k2', t, K.cuentame, C.mint, sway(t, 2, .7));
     setMaestro('s6b_m', t, E(t, .05, 'left', .6));
+    setPj('s6b_na', t, 0, E(t, .2, 'up', .5), sway(t, 3, 1.1), hop(t, K.cuentame, 22, .4));
+    setPj('s6b_no', t, 1, E(t, .35, 'up', .5), sway(t, 3, 1.1, 1), hop(t, K.cuentame + .12, 22, .4));
     setPiz('s6b_p', t, { look: [-6, -9], armR: -100 + 18 * Math.sin(TAU * 2 * t), armL: t > K.cuentame ? 95 + 12 * Math.sin(TAU * 2.2 * t) : 0, mouth: 1.1, ph: 1.1 });
     S('s6b_piz', E(t, .15, 'up', .5), bob(t, 4, .9), hop(t, K.lunes, 35, .4), hop(t, K.cuentame + .2, 35, .4));
     S('s6b_ps', { o: pr(t, .15, .3) });

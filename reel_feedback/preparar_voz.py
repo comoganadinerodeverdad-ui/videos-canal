@@ -33,8 +33,8 @@ TOMAS = [
     ('s7_credito',      [(ORIGINAL, 95.20, 99.75)]),
 ]
 NIVEL_DB = -21         # volumen medio (con voz) al que se iguala cada frase
-PAUSA_INTERNA = 0.45   # entre los dos trozos de una misma frase
-PAUSA = 0.85           # entre frases
+PAUSA_INTERNA = 0.38   # entre los dos trozos de una misma frase
+PAUSA = 0.68           # entre frases
 ADELANTO = 0.25        # la escena nueva entra este tiempo antes de que empiece su frase
 FINAL = 1.8            # imagen tras la última palabra
 UMBRAL_DB = -40        # por debajo, se considera silencio
