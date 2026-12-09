@@ -1,0 +1,23 @@
+Crea un reel vertical de 1080x1920, 30 fps, MP4 (H.264 + AAC), de 45 a 50 segundos, para la cuenta educativa "La pizarra de Nico". Monta el vídeo con código: una página HTML animada con JavaScript, capturas fotograma a fotograma con Playwright y unión con ffmpeg. El audio es mi grabación de voz (voz_mariana_morales.mp3), que está adjunta. La música es suave, original y generada con código (sin descargar nada con derechos), con volumen bajo para que la voz se entienda siempre.
+
+ESTILO (idéntico a mis otros reels):
+- Fondo verde oscuro #2D3E36. Colores: dorado #C4A470, crema #F1EAD6, coral #E5836F, amarillo #F0CD5A, menta #8FCFAE, azul #8DBBD6. Contornos oscuros #1B261F.
+- Tipografías: Lora (títulos) y Poppins (textos).
+- MUY DINÁMICO: cada frase entra con animación (deslizar, rebote o zoom), la palabra clave aparece resaltada y en grande en el momento exacto en que se dice, con flechas, subrayados que se dibujan, cambios de color y objetos que se mueven. Nunca una pantalla quieta más de dos segundos.
+- Texto en pantalla corto y de tamaño pequeño o mediano, sin párrafos ni subtítulos grandes.
+- Ilustraciones en cada escena, dibujadas en SVG: una hoja con nota roja, una hoja con un comentario, dos alumnos comparando, un bocadillo de comentario. La mascota "Pizarrín" (una pizarra con ojos y piernas) aparece en varias escenas.
+- Primer fotograma = portada: la pregunta del gancho en una tarjeta crema redondeada, bien legible, con la voz ya empezando desde el segundo cero.
+- Marca "NV" en un círculo dorado abajo a la derecha, siempre visible.
+- Zonas seguras: nada importante en el 8,5 % superior, a la derecha del 87 % ni desde el 78 % inferior.
+
+GUION (la voz va en este orden; una escena por frase):
+1. ¿Y si la nota no es lo que más ayuda a aprender?
+2. Devuelve un trabajo con nota. Ahora devuelve otro solo con un comentario.
+3. Con el número, el alumno mira el del compañero y deja de leer.
+4. Mariana Morales defiende un feedback que diga qué va bien y qué paso dar después.
+5. Una frase concreta vale más que un número suelto.
+6. Esta semana prueba esto: devuelve un trabajo con un solo comentario, sin nota. Y mira qué pasa.
+7. Me inspiro en Mariana Morales, «La evaluación formativa». Aplicación a primaria: idea propia.
+(El texto en pantalla de la última escena es solo esa línea de crédito.)
+
+REGLAS: no incluyas datos de alumnos ni de ningún centro; nada de personas reales dibujadas; no pongas la palabra "IA" en el vídeo. Entrégame el MP4 final y también el HTML y los scripts, guardados en la carpeta del proyecto.
