@@ -4,8 +4,20 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 «está de putísima madre»). Todo reel animado nuevo debe alcanzar este nivel. **Plantilla de referencia:
 `reel_feedback/`**: copia la carpeta, cambia el guion, las escenas y las tomas de voz, y reutiliza todo lo demás.
 
+## Cómo trabajamos (reglas fijas de Nico para todos los vídeos)
+- Nico manda **el guion y el enlace a su voz grabada**. Con eso se monta el reel completo, **siempre con el mismo nivel
+  de detalle que el reel de referencia**: mismas escenas trabajadas, personajes 3D, sincronía de palabras clave,
+  efectos de sonido, cámara viva, transiciones y control de calidad. Nunca una versión más simple.
+- **La voz es su grabación tal cual. No se cambia ni una palabra del guion**, ni en el audio ni en el texto en pantalla.
+  Solo se quitan las tomas repetidas (se queda la última) y los silencios largos.
+- Vertical 1080×1920, **unos 45 s**, H.264 + AAC.
+- Primer fotograma: tarjeta con el gancho, que hace de portada. Marca NV pequeña abajo a la derecha.
+- Mucho movimiento, ilustraciones o personajes 3D de dibujos, poco texto en pantalla y música propia suave por
+  debajo de la voz.
+- Final: tarjeta de crédito «Me inspiro en …» (ver Reglas de contenido).
+
 ## Formato
-- 1080×1920, 30 fps, MP4 (H.264 crf 18, yuv420p, +faststart) con audio AAC 192k a 48 kHz. Duración: 45–50 s.
+- 1080×1920, 30 fps, MP4 (H.264 crf 18, yuv420p, +faststart) con audio AAC 192k a 48 kHz. Duración: unos 45 s.
 - Se monta con código: una página HTML + SVG + JS en la que cada fotograma es una función pura del tiempo
   (`window.renderAt(t)`), capturada fotograma a fotograma con Playwright (`capturar.js`, 4 workers, espera
   `document.fonts.ready` y `window.listo` con las imágenes cargadas) y unida con ffmpeg (`montar.sh`).
