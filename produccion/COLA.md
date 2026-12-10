@@ -3,14 +3,18 @@
 Nico solo envía su audio. Todo lo demás se coordina aquí, en la rama `entregas`.
 
 ## Para Claude Code
-1. Lee este archivo y `CLAUDE.md`. Busca en "Pendientes" la pieza con estado `esperando audio` o `lista para montar`.
+**Atajo de audio:** Nico puede mandar el audio al asistente de publicación en vez de a ti. Entonces lo encontrarás en
+`produccion/cola/<fecha>/audio.mp3` (rama `entregas`, haz `git fetch origin entregas`) y la pieza tendrá estado `audio recibido`.
+Si Nico solo te dice "haz el vídeo", usa ese audio. Si te manda el audio directamente a ti, usa el que te envíe.
+
+1. Lee este archivo y `CLAUDE.md`. Busca en "Pendientes" la pieza con estado `esperando audio`, `audio recibido` o `lista para montar`.
 2. Con el guion de la pieza (`produccion/cola/<fecha>/guion.md`) y el audio que te envíe Nico, monta el reel con el estándar de `CLAUDE.md`.
 3. Sube el resultado SOLO a la rama `entregas` (nunca a `main`):
    `entregas/<fecha de publicación>/reel.mp4`, más `caption.txt` (descripción ya escrita) y el HTML/scripts.
 4. Cambia el estado de la pieza a `entregado` y enseña el mp4 a Nico en el chat. Si Nico pide cambios, rehaz y vuelve a subir.
 5. **Cuando Nico diga "ok" en tu chat, cambia el estado a `aprobado` y haz push a `entregas`.** Eso es la señal para el asistente de
    publicación: él lo recoge, lo programa en las tres plataformas y lo sube a la web. Nico no tiene que hacer nada más.
-   Estados: `esperando audio` → `entregado` (Nico lo está viendo) → `aprobado` → `publicado` (lo marca el asistente).
+   Estados: `esperando audio` → `audio recibido` → `entregado` (Nico lo está viendo) → `aprobado` → `publicado` (lo marca el asistente).
 
 ## Material extra de Nico (opcional)
 Si Nico generó clips o imágenes con otra herramienta (Google Flow, Antigravity, Blender), el asistente de publicación los deja en
