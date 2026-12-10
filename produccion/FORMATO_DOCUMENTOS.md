@@ -20,3 +20,22 @@ Referencia: los PDF de `docs/materiales/` (Lengua retos 1-5, Conocimiento del Me
 ## Entrega
 - Guardar en `docs/materiales/<area>-<tipo><n>-<nombre>.pdf`, enlazar en el visor de actividades de la web (flechas + botón de descarga).
 - Solo se crean tras el «ok» de Nico; entran en el lote web del lunes o jueves.
+
+## Estructura exacta de los PDF ya publicados en la web (obligatoria)
+Cada RETO es un PDF de 7 hojas A4: 4 para el alumnado + 3 «Guía del maestro» del mismo reto.
+**Hojas del alumno (una por paso):**
+- Banda superior verde oscuro (#2D3E36) con etiqueta coral «Reto N · Tipo · Hoja X de 4: <paso>», título del reto en grande (serif) e ilustración
+  del tema + Pizarrín (la mascota) a la derecha. Línea coral bajo la banda.
+- «Nombre: ____ Fecha: ____».
+- Hoja 1: recuadro «El reto» (situación real), «En qué consiste», «En qué nos vamos a fijar» (✓), «Necesitas:» (chips: bolígrafo, lápiz, compañero)
+  y el paso 1 con cajas grandes con título («¿Qué voy a contar?», «¿En qué orden?», «¿Qué le voy a preguntar?»).
+- Hoja 2: el borrador (renglones a toda la hoja). Hoja 3: ficha de revisión con un compañero (tabla «Mira y marca / Sí / A mejorar / Lo que dice mi compañero»)
+  + «Lo que voy a cambiar». Hoja 4: versión final (renglones) + panel oscuro «Antes de entregar» con casillas.
+- Pie: «La pizarra de Nico · @la.pizarra.de.nico · Criterio: Decreto 66/2022 (Cantabria), BOC n.º 135» y círculo NV.
+**Hojas del maestro (3):** «Guía del maestro · 1 de 3: Preparación» (de qué va, duración, agrupamiento, impresión, material, preparación previa numerada, normas
+de revisión), «2 de 3: Paso a paso» (cada paso con minutos y sesión; Tú / El alumnado / Ojo), «3 de 3: Qué observar y cómo ayudar» (tabla por pieza con
+«Nivel 3 (lo consigue) se ve así» y «Necesita ayuda si…», ejemplo de buen texto y «Si algo no sale»).
+**Guía general del criterio (2 hojas):** portada con las 6 piezas, «Cuenta el reto / Deja trabajar / Observa», lista de los retos con las piezas que trabaja cada uno, y
+**rúbrica de 4 niveles** (1 Empiezo, 2 Avanzo, 3 Lo consigo, 4 Brillo) con una fila por pieza y las actividades en las que se observa.
+**Conocimiento del medio:** mismo esquema (5 experimentos + guía general).
+Nombres de archivo: `docs/materiales/<area>-reto<n>-<nombre>.pdf`, `<area>-exp<n>-<nombre>.pdf`, `<area>-<criterio>-guia-general.pdf`.
