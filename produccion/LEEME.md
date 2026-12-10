@@ -1,6 +1,6 @@
 # Producción de vídeos — La pizarra de Nico
 
-Para Claude Code: lee `PENDIENTE.md`, haz las piezas de la lista y deja cada resultado en `produccion/hechos/<fecha de publicación>/`.
+Para Claude Code: lee `PENDIENTE.md`, haz las piezas de la lista y deja cada resultado en `entregas/<fecha de publicación>/ (rama `entregas`, nunca main)`.
 
 ## Estilo (todas las piezas)
 - Vertical 1080x1920, 45 s aprox., h264+aac.
