@@ -21,8 +21,11 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - Se monta con código: una página HTML + SVG + JS en la que cada fotograma es una función pura del tiempo
   (`window.renderAt(t)`), capturada fotograma a fotograma con Playwright (`capturar.js`, 4 workers, espera
   `document.fonts.ready` y `window.listo` con las imágenes cargadas) y unida con ffmpeg (`montar.sh`).
-- Entrega siempre el MP4, el HTML y los scripts dentro de la carpeta del proyecto. Haz commit y push a la rama de
-  trabajo, y envía el MP4 al chat (SendUserFile) para que lo vea en el móvil.
+- Entrega siempre el MP4, el HTML y los scripts dentro de la carpeta del proyecto, y envía el MP4 al chat
+  (SendUserFile) para que lo vea en el móvil.
+- **Guárdalo todo siempre** (permiso permanente de Nico): haz commit y push de todo el trabajo a la rama de trabajo
+  **y también a `main`**, para que las próximas sesiones lo tengan. Lo generado (frames/, previas/, wav temporales)
+  sigue fuera por `.gitignore`.
 
 ## Estilo de marca (idéntico en todos los reels)
 - Fondo verde oscuro `#2D3E36`. Paleta: dorado `#C4A470`, crema `#F1EAD6`, coral `#E5836F`, amarillo `#F0CD5A`,
