@@ -10,7 +10,7 @@
 body{background:var(--bg);color:var(--cream);font-family:Poppins,sans-serif;line-height:1.5;overflow:hidden}
 h1,h2,h3{font-family:Lora,serif;margin:0}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style>#back{display:none;position:fixed;left:14px;bottom:16px;z-index:50;background:#C4A470;color:#1B261F;border:3px solid #1B261F;border-radius:999px;padding:10px 18px;font:700 15px Poppins,sans-serif;cursor:pointer;box-shadow:0 3px 0 #1B261F}body.sub #back{display:block}</style></head><body>
 <style>
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:linear-gradient(var(--dark),rgba(36,50,41,.0))}
 .brand{display:flex;align-items:center;gap:10px;font-family:Lora,serif;font-weight:700;font-size:18px}
@@ -110,6 +110,7 @@ body.sub header{background:var(--dark)}.brand{color:var(--cream)}.room:not(#piza
 <p class="sub">Sígueme</p><a class="btn alt" href="https://www.instagram.com/la.pizarra.de.nico/">Instagram</a><a class="btn alt" href="https://www.tiktok.com/@la.pizarra.de.nico">TikTok</a><a class="btn alt" href="https://www.youtube.com/@lapizarradenico">YouTube</a></div>
 <div class="scene"><svg viewBox="0 0 600 420"><rect x="80" y="50" width="440" height="270" rx="26" fill="#1B261F" stroke="#C4A470" stroke-width="8"/><rect x="104" y="74" width="392" height="222" rx="14" fill="#2F4A3C"/><path d="M270 130l90 55-90 55z" fill="#F0CD5A" stroke="#1B261F" stroke-width="6" stroke-linejoin="round"/><rect x="250" y="320" width="100" height="24" fill="#C4A470" stroke="#1B261F" stroke-width="5"/><rect x="200" y="344" width="200" height="16" rx="8" fill="#C4A470" stroke="#1B261F" stroke-width="5"/></svg></div></section>
 </main>
+<button id="back" aria-label="Volver a la pizarra">← Pizarra</button>
 <script>
 (function(){
 var m=document.getElementById('aula'),rooms=[].slice.call(m.querySelectorAll('.room')),btns=[].slice.call(document.querySelectorAll('#nav button')),piz=document.getElementById('piz');
@@ -118,6 +119,7 @@ function go(i){i=Math.max(0,Math.min(rooms.length-1,i));rooms.forEach(function(r
 var h=(location.hash||'').slice(1),st=rooms.map(function(r){return r.id}).indexOf(h);go(st>0?st:0);
 document.getElementById('ent').addEventListener('click',function(){var x=document.getElementById('areas');x.hidden=!x.hidden});
 
+document.getElementById('back').addEventListener('click',function(){go(0)});
 btns.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)})});
 [].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.go)})});
 
