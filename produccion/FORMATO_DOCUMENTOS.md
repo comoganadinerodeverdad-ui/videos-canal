@@ -39,3 +39,10 @@ de revisión), «2 de 3: Paso a paso» (cada paso con minutos y sesión; Tú / E
 **rúbrica de 4 niveles** (1 Empiezo, 2 Avanzo, 3 Lo consigo, 4 Brillo) con una fila por pieza y las actividades en las que se observa.
 **Conocimiento del medio:** mismo esquema (5 experimentos + guía general).
 Nombres de archivo: `docs/materiales/<area>-reto<n>-<nombre>.pdf`, `<area>-exp<n>-<nombre>.pdf`, `<area>-<criterio>-guia-general.pdf`.
+
+## Reels con material en la web
+- Cuando un reel se pueda reforzar con documentos (ficha, guía o rúbrica), proponerlos igual que en un carrusel y añadir al guion una frase corta de
+  remate, sin dígitos y antes del crédito, por ejemplo: «Lo tienes para descargar en mi web, enlace en mi perfil.», «Lo puedes ver en la web, enlace en
+  la descripción.» o «Está en la web, enlace en mi perfil.» Variar la frase entre reels.
+- La descripción (caption) de ese reel incluye el texto `lapizarradenico.netlify.app` y la misma idea. Si no hay material para la web, no se pone la frase.
+- El documento se crea solo tras el «ok» de Nico y entra en el lote web del lunes o jueves; el reel se programa igualmente en su fecha.
