@@ -92,3 +92,12 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - Comprueba con ffprobe la duración, la resolución, los fps y los códecs. Comprueba también que la voz suena desde el
   segundo 0, que la música queda claramente por debajo, que el pico de volumen no pasa de −1 dB, que ninguna imagen
   está quieta 2 s o más y que la marca NV es visible en todos los fotogramas.
+
+## Flujo con el asistente de publicación (LEER SIEMPRE AL EMPEZAR)
+Nico solo te manda el **audio**. El guion y todo lo demás ya están en la cola.
+1. Lee `produccion/COLA.md` en la rama `entregas` (https://github.com/comoganadinerodeverdad-ui/videos-canal/blob/entregas/produccion/COLA.md).
+   Si no puedes abrirla, haz `git fetch origin entregas` y léela de ahí.
+2. Coge la pieza con estado `esperando audio` y su guion (`produccion/cola/<fecha>/guion.md`). Si Nico no dice cuál, es la más antigua.
+3. Monta el reel con este estándar y súbelo SOLO a la rama `entregas`: `entregas/<fecha de publicación>/reel.mp4`
+   (más `caption.txt` y el audio). Cambia el estado a `entregado`. Nunca push a `main`.
+4. Enséñale el mp4 a Nico en el chat. El asistente de publicación lo recoge desde `entregas` y lo programa; Nico no tiene que reenviarlo.
