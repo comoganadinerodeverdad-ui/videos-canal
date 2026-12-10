@@ -9,6 +9,11 @@ Nico solo envía su audio. Todo lo demás se coordina aquí, en la rama `entrega
    `entregas/<fecha de publicación>/reel.mp4`, más `caption.txt` (descripción ya escrita) y el HTML/scripts.
 4. Cambia el estado de la pieza a `entregado` y avisa a Nico en el chat con el mp4.
 
+## Material extra de Nico (opcional)
+Si Nico generó clips o imágenes con otra herramienta (Google Flow, Antigravity, Blender), el asistente de publicación los deja en
+`produccion/cola/<fecha>/clips/` de la rama `entregas`. Úsalos en el montaje si encajan con el guion (clips de 8 s verticales 9:16);
+si hay duda, prima el estándar de `CLAUDE.md`.
+
 ## Para el asistente de publicación
 - Recoge `entregado`, programa IG, TikTok y YouTube en la fecha indicada, añade la pieza a la web y cambia el estado a `publicado`.
 
