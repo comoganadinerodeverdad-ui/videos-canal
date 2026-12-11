@@ -59,4 +59,4 @@ En YouTube además va el enlace completo con https:// para que sea clicable. Val
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
 | 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | programado (publica la tarea de Claude en mar 15-dic 08:00 Madrid; el asistente de recogida NO debe volver a programarlo) |
-| 2026-12-17 | Reel «Cómo funciona mi web» (idea propia, sin autor) | esperando audio (guion aprobado 11-dic 12:15; publicar SOLO cuando la web con la app instalable esté publicada: lote del lunes 14). El miércoles 16 queda libre para CARRUSEL |
+| 2026-12-17 | Reel «Cómo funciona mi web» (idea propia, sin autor) | audio recibido (audio.mp3 + audio_tomas.md + capturas/ de la web; última toma de cada parte; publicar SOLO con la web con app instalable ya publicada: lote del lunes 14) |
