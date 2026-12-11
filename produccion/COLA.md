@@ -52,6 +52,9 @@ Otro fondo vertical (576×1024, sin personas): escritorio de madera junto a una 
 ## Carruseles: ahora los hace Code (11-dic 19:05)
 Lee `produccion/carruseles/LEEME.md` (formato, estructura de 10 diapositivas, ejemplos reales de Lengua y Conocimiento del medio, plantilla `gen2.py`, logo NV y qué entregar). Estados: `esperando carrusel` → `entregado` → `aprobado` → `programado`/`publicado`. Los carruseles caen en lunes, miércoles y viernes. La spec de cada uno está en `produccion/cola/<fecha>/carrusel.md`.
 
+## Web nueva (v2): encargo de Nico (11-dic 19:27)
+Lee `produccion/web_v2/ENCARGO.md`: analiza https://fichasadaptadas.com/ y reforma nuestra web (portada con promesa, entrada por curso, ficha de muestra, cifras, miniaturas, novedades, buscador, «Cómo funciona») y prepara el selector de fichas adaptadas por tipo de alumno. Todo gratis; entrega en `entregas` (`produccion/web_v2/`), nunca a `main`.
+
 ## Blender: AL MENOS 2 escenas 3D por reel (regla de Nico, 11-dic, reforzada)
 Nico tiene días de sobra: en CADA reel haz AL MENOS DOS escenas con Blender (módulo `bpy`, sin tarjeta gráfica), repartidas a lo largo del vídeo (no las dos juntas), con un objeto o metáfora de lo que dice la voz (un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave...). Pueden ser más de dos si encaja. Nunca menos de dos. El resto del reel sigue con tu sistema de personajes 3D y cámara viva.
 - Ejemplo y guía: `produccion/assets/blender/` (escena_libro_cine.py y LEEME.md). Ya hay una escena de prueba aprobada por Nico: `produccion/cola/2026-12-15/clips/escena3d_libro_entrada_cine.mp4` (libro + entrada de cine); úsala en el reel del cine hacia las frases 3 y 4 («Pues con los libros lo hacemos» / «A la salida del cine nadie examina»), o haz una mejor con más tiempo de render.
