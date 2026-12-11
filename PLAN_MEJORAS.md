@@ -26,6 +26,23 @@ Textos exactos para copiar en Gemini: ver el final de este archivo.
 - Leer en vidIQ las estadísticas de los reels publicados (Instagram/TikTok): segundo en que se va la gente, qué gancho
   funcionó mejor y cuáles se guardan más. Ajustar gancho y ritmo con esos datos.
 
+## 4. Ideas de Nico para probar (11-dic, a partir de un carrusel de trucos «virales» que vio)
+Se adaptan a reel y a la marca de Nico (verde, tiza, Pizarrín y su avatar). No se copia el estilo, los textos ni la
+estética de ninguna cuenta: se toma solo la mecánica. Usar una por reel, cuando el guion lo pida, y anotar cuál funcionó.
+
+| Idea | Cómo la uso en un reel | Cuándo encaja |
+|---|---|---|
+| Caminar entre pantallas | Pizarrín (o el avatar) cruza de una escena a la siguiente andando: la transición la hace él | Presentaciones y vídeos de «quién soy» |
+| Objeto viajero | Una tiza, una estrella o una nota recorre una línea de tiza a través de las escenas y llega al mensaje final | Cierres con una idea principal |
+| Sigue la línea | Líneas de tiza de colores que unen los pasos; cada paso se enciende cuando la voz lo dice | Guiones de paso a paso |
+| Descubrir poco a poco | Un sobre o una caja que se abre un poco en cada escena, y dentro está la idea final. Buena escena de Blender | Ganchos con misterio («te cuento el truco al final») |
+| Zoom hasta el detalle | La cámara se acerca escena a escena a un cuaderno o a una ficha hasta que se lee el detalle clave | Mostrar una ficha o un truco concreto |
+| Revelar lo borroso | La palabra o la imagen clave empieza pixelada o borrosa y se aclara justo cuando la voz la dice | Palabra clave del gancho; retiene hasta el final |
+| Historia con giro | El gancho es una situación graciosa inventada («Pablo, no has hecho los deberes…») y luego «tranquilo, no existe ningún Pablo» y llega la idea. Siempre ficticia, sin datos de alumnos | Solo si el guion de Nico la trae: el guion no se cambia |
+
+También se puede valorar, si Nico quiere, sacar de cada reel un **carrusel** de 6 a 9 imágenes con los mismos dibujos
+y la misma marca (la portada con el gancho, un paso por imagen y la tarjeta final). Pendiente de su sí.
+
 ## Textos para Gemini (listos para copiar)
 PETICIÓN 1 — Que tu personaje hable
 Usa exactamente este personaje (adjunto la imagen). Hazme una hoja 2×2 sobre fondo blanco liso, mismo estilo 3D de dibujos, con SOLO LA CABEZA de frente, idéntica en tamaño, ángulo y posición en las 4 casillas: 1) boca cerrada sonriendo, 2) boca entreabierta hablando, 3) boca muy abierta (como diciendo «a»), 4) ojos cerrados (parpadeo). Sin cuerpo, sin sombras en el suelo, sin texto.
