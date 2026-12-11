@@ -28,6 +28,12 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 ## Para el asistente de publicación
 - Recoge solo las piezas `aprobado`, programa IG, TikTok y YouTube en la fecha indicada, añade la pieza a la web y cambia el estado a `publicado`.
 
+## Blender: una o dos escenas 3D por reel (regla de Nico, 11-dic)
+Nico tiene días de sobra, así que en CADA reel haz una o dos escenas con Blender (módulo `bpy`, sin tarjeta gráfica) cuando un objeto o una metáfora lo pida (un libro que se abre, una entrada, un reloj, un cartel...). El resto del reel sigue con tu sistema de personajes 3D y cámara viva.
+- Ejemplo y guía: `produccion/assets/blender/` (escena_libro_cine.py y LEEME.md). Ya hay una escena de prueba aprobada por Nico: `produccion/cola/2026-12-15/clips/escena3d_libro_entrada_cine.mp4` (libro + entrada de cine); úsala en el reel del cine hacia las frases 3 y 4 («Pues con los libros lo hacemos» / «A la salida del cine nadie examina»), o haz una mejor con más tiempo de render.
+- Mismo fondo y paleta de la marca para que encaje; sin texto dentro de la escena; la marca NV y el texto en pantalla los pones tú encima.
+- Renderiza en tandas de menos de 9 minutos y une con ffmpeg. Sin cambiar ni una palabra del guion y sin push a main.
+
 ## Marca NV (regla de Nico, 11-dic)
 La marca de abajo a la derecha es SIEMPRE el símbolo real de su perfil: `produccion/assets/logo_nv.png` (NV con letra con serifa, verde oscuro, sobre círculo dorado, 512 px, fondo transparente).
 Úsalo como imagen (no dibujes «NV» con texto): unos 110 px de diámetro, centrado en (977, 1620), por encima de todo (z-index 100), en todos los fotogramas. Esto sustituye al círculo con «NV» dibujado de CLAUDE.md.
