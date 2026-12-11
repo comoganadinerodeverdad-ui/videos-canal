@@ -58,4 +58,4 @@ En YouTube además va el enlace completo con https:// para que sea clicable. Val
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
-| 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | entregado (entregas/2026-12-15/reel.mp4 + caption.txt + audio.mp3 + proyecto/) |
+| 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | aprobado por Nico (11-dic 12:09). Publicar mar 15-dic 08:00 Madrid en IG+TikTok+YT (flag IA ON) SOLO si las fichas Lengua 7.2 ya están en la web (puerta documentos-primero); si no, esperar al lote aprobado del lunes 14 |
