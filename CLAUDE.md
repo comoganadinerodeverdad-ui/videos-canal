@@ -103,8 +103,9 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
   (`render_tandas.sh`, `timeout 530`, que salta las tandas ya hechas). Mientras renderizas, no captures a la vez: si se
   corta una tanda, vuelve a renderizar los fotogramas que falten.
   Orientación: 65 % de resolución, 32 muestras y unos 26 s por fotograma.
-- Plantilla técnica: `reel_2026-12-15/blender/`. Está el guion `escena_libro_cine_v2.py`
-  (`<salida> <pct> <muestras> <f0> <f1>`) y la guía `produccion/assets/blender/`.
+- Plantilla técnica: `reel_feedback/blender/` (`comun.py`, `render_tandas.sh` con tandas de 14 y rango de fotogramas,
+  ejemplos `escena_fichas.py` y `escena_movil.py`, y `LEEME.md`). Lanza el render en cuanto esté el guion, sin esperar al
+  audio, y renderiza solo los fotogramas que se ven. Guía general: `produccion/assets/blender/`.
 - Montaje: PNG → webm escalado a 1080×1920 (lanczos), VP9 con todos los fotogramas clave (`-g 1 -crf 26 -b:v 0 -an`).
   En el HTML va un `<video class="v3d">` que se sitúa con `setVideo(id, segundos)` dentro de `renderAt`.
   - `window.esperaFrame()` espera a los `seeked` y dos rAF. `capturar.js` lo llama tras cada `renderAt`.
@@ -125,7 +126,9 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - Mezcla: voz con loudnorm a −15 LUFS. La música va por debajo con ducking (sidechain, `MUSICA_VOL=0.16`) y los
   efectos a `SFX_VOL=0.55`, con un limitador al final (`alimiter=limit=0.82:level=disabled`: sin `level=disabled` el
   limitador sube la ganancia y el pico se queda en −0,1 dB).
-- Música: original y generada con código (`musica.py`), suave, sin nada descargado ni con derechos.
+- Música: original y generada con código (`musica.py`), suave, sin nada descargado ni con derechos. **Distinta en cada
+  reel:** 6 estilos (calma, luz, tarde, paseo, lectura y alegre) con el mismo instrumento. `montar.sh` elige uno a partir
+  del nombre de la carpeta, o se fija con `MUSICA_ESTILO=lectura ./montar.sh` según el tema del guion.
 
 ## Reglas de contenido
 - Ningún dato de alumnos ni de ningún centro.

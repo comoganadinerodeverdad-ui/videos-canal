@@ -11,13 +11,14 @@ cd "$(dirname "$0")"
 FPS=30
 MUSICA_VOL=0.16   # volumen de la música bajo la voz (0.10 = más baja, 0.22 = más alta)
 SFX_VOL=0.55      # volumen de los efectos de sonido (0 = sin efectos)
+# MUSICA_ESTILO=lectura ./montar.sh  -> elige el estilo (calma, luz, tarde, paseo, lectura, alegre); si no, sale del nombre de la carpeta
 
 echo "1/3 · Capturando fotogramas…"
 node capturar.js --fps "$FPS" --workers "${WORKERS:-4}"
 DUR=$(cat duracion.txt)
 
 echo "2/3 · Generando música original (${DUR} s)…"
-python3 musica.py "$DUR" musica.wav
+python3 musica.py "$DUR" musica.wav "${MUSICA_ESTILO:-$(basename "$PWD")}"
 python3 sfx.py "$DUR" eventos.json sfx.wav
 
 VIDEO=(-framerate "$FPS" -i frames/f_%05d.jpg)

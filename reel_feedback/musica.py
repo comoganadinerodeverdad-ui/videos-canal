@@ -1,6 +1,10 @@
 """Música de fondo original, generada por código (sin muestras ni descargas).
 
-    python3 musica.py <duración_en_segundos> musica.wav
+    python3 musica.py <duración_en_segundos> musica.wav [estilo]
+
+estilo: calma (la de siempre), luz, tarde, paseo, lectura o alegre. Si se pasa otro texto (montar.sh pasa el
+nombre de la carpeta del reel), se elige un estilo a partir de él: así cada reel suena distinto sin tocar nada.
+Siempre el mismo instrumento suave (la identidad sonora del canal); cambian acordes, tonalidad, tempo y arpegio.
 
 Piano eléctrico suave en arpegios + colchón de acordes + bajo redondo, a 78 bpm,
 progresión Fa maj7 - La m7 - Re m7 - Do maj7. Normalizada a -1 dBFS: el volumen
@@ -14,18 +18,24 @@ SR = 44100
 dur = float(sys.argv[1]) if len(sys.argv) > 1 else 48.0
 out = sys.argv[2] if len(sys.argv) > 2 else 'musica.wav'
 
-rng = np.random.default_rng(11)
-BPM = 78
+ESTILOS = {   # nombre: (bpm, acordes en MIDI, semilla)
+    'calma':   (78, [[53, 57, 60, 64], [57, 60, 64, 67], [50, 53, 57, 60], [48, 52, 55, 59]], 11),  # Fa maj7 - La m7 - Re m7 - Do maj7
+    'luz':     (84, [[48, 52, 55, 59], [52, 55, 59, 62], [57, 60, 64, 67], [53, 57, 60, 64]], 23),  # Do maj7 - Mi m7 - La m7 - Fa maj7
+    'tarde':   (72, [[50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 59], [53, 57, 60, 64]], 37),  # Re m7 - Sol m7 - Do maj7 - Fa maj7
+    'paseo':   (88, [[55, 59, 62, 66], [59, 62, 66, 69], [52, 55, 59, 62], [48, 52, 55, 59]], 41),  # Sol maj7 - Si m7 - Mi m7 - Do maj7
+    'lectura': (70, [[51, 55, 58, 62], [55, 58, 62, 65], [48, 51, 55, 58], [56, 60, 63, 67]], 53),  # Mi♭ maj7 - Sol m7 - Do m7 - La♭ maj7
+    'alegre':  (92, [[53, 57, 60, 64], [55, 59, 62, 64], [52, 55, 59, 62], [57, 60, 64, 67]], 67),  # Fa maj7 - Sol 6 - Mi m7 - La m7
+}
+arg = sys.argv[3] if len(sys.argv) > 3 else 'calma'
+nombre = arg if arg in ESTILOS else list(ESTILOS)[sum(arg.encode()) % len(ESTILOS)]
+BPM, CHORDS, SEMILLA = ESTILOS[nombre]
+print('música:', nombre, BPM, 'bpm')
+rng = np.random.default_rng(SEMILLA)
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 N = int((dur + 3) * SR)
 L = np.zeros(N)
 R = np.zeros(N)
-
-CHORDS = [[53, 57, 60, 64],   # Fa maj7
-          [57, 60, 64, 67],   # La m7
-          [50, 53, 57, 60],   # Re m7
-          [48, 52, 55, 59]]   # Do maj7
 
 
 def hz(m):

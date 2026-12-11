@@ -16,7 +16,7 @@ Siempre en una hoja 2×2 sobre fondo blanco liso, mismo estilo 3D, sin texto, ad
 
 Textos exactos para copiar en Gemini: ver el final de este archivo.
 
-## 2. Mejoras que hago yo sin que Nico haga nada
+## 2. Mejoras que hago yo sin que Nico haga nada (hechas el 11-dic, en la plantilla `reel_feedback/`)
 - **Escenas de Blender:** más cortas y centradas en el momento clave, para llegar a 3 por reel (mínimo siguen siendo 2,
   repartidas). Renderizar solo los fotogramas que se ven y tandas de 14 fotogramas para no pasar de 9 minutos.
 - **Música:** una melodía y un ritmo distintos en cada reel (semilla, tonalidad y tempo en `musica.py`), siempre suave y propia.
