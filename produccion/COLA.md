@@ -28,6 +28,9 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 ## Para el asistente de publicación
 - Recoge solo las piezas `aprobado`, programa IG, TikTok y YouTube en la fecha indicada, añade la pieza a la web y cambia el estado a `publicado`.
 
+## Caras del avatar de Nico (11-dic 18:34)
+Nico ha enviado una hoja de 4 expresiones de la cabeza del avatar (cuadrícula 2×2, fondo blanco) en `produccion/assets/avatar/caras_expresiones.jpg`: arriba-izquierda sonrisa cerrada, arriba-derecha boca abierta, abajo-izquierda boca muy abierta y alegre, abajo-derecha ojos cerrados (parpadeo). Úsalas para que el maestro «hable» (alterna cerrada/abierta siguiendo la envolvente de la voz) y parpadee, recortándolas como el resto de poses (`personaje/recortar2.py`). Es un dibujo 3D, sin datos de nadie.
+
 ## Blender: AL MENOS 2 escenas 3D por reel (regla de Nico, 11-dic, reforzada)
 Nico tiene días de sobra: en CADA reel haz AL MENOS DOS escenas con Blender (módulo `bpy`, sin tarjeta gráfica), repartidas a lo largo del vídeo (no las dos juntas), con un objeto o metáfora de lo que dice la voz (un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave...). Pueden ser más de dos si encaja. Nunca menos de dos. El resto del reel sigue con tu sistema de personajes 3D y cámara viva.
 - Ejemplo y guía: `produccion/assets/blender/` (escena_libro_cine.py y LEEME.md). Ya hay una escena de prueba aprobada por Nico: `produccion/cola/2026-12-15/clips/escena3d_libro_entrada_cine.mp4` (libro + entrada de cine); úsala en el reel del cine hacia las frases 3 y 4 («Pues con los libros lo hacemos» / «A la salida del cine nadie examina»), o haz una mejor con más tiempo de render.
