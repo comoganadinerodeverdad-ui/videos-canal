@@ -28,8 +28,8 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 ## Para el asistente de publicación
 - Recoge solo las piezas `aprobado`, programa IG, TikTok y YouTube en la fecha indicada, añade la pieza a la web y cambia el estado a `publicado`.
 
-## Blender: una o dos escenas 3D por reel (regla de Nico, 11-dic)
-Nico tiene días de sobra, así que en CADA reel haz una o dos escenas con Blender (módulo `bpy`, sin tarjeta gráfica) cuando un objeto o una metáfora lo pida (un libro que se abre, una entrada, un reloj, un cartel...). El resto del reel sigue con tu sistema de personajes 3D y cámara viva.
+## Blender: AL MENOS 2 escenas 3D por reel (regla de Nico, 11-dic, reforzada)
+Nico tiene días de sobra: en CADA reel haz AL MENOS DOS escenas con Blender (módulo `bpy`, sin tarjeta gráfica), repartidas a lo largo del vídeo (no las dos juntas), con un objeto o metáfora de lo que dice la voz (un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave...). Pueden ser más de dos si encaja. Nunca menos de dos. El resto del reel sigue con tu sistema de personajes 3D y cámara viva.
 - Ejemplo y guía: `produccion/assets/blender/` (escena_libro_cine.py y LEEME.md). Ya hay una escena de prueba aprobada por Nico: `produccion/cola/2026-12-15/clips/escena3d_libro_entrada_cine.mp4` (libro + entrada de cine); úsala en el reel del cine hacia las frases 3 y 4 («Pues con los libros lo hacemos» / «A la salida del cine nadie examina»), o haz una mejor con más tiempo de render.
 - Mismo fondo y paleta de la marca para que encaje; sin texto dentro de la escena; la marca NV y el texto en pantalla los pones tú encima.
 - Renderiza en tandas de menos de 9 minutos y une con ffmpeg. Sin cambiar ni una palabra del guion y sin push a main.
@@ -58,4 +58,4 @@ En YouTube además va el enlace completo con https:// para que sea clicable. Val
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
-| 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | aprobado por Nico (11-dic 12:09). Publicar mar 15-dic 08:00 Madrid en IG+TikTok+YT (flag IA ON) SOLO si las fichas Lengua 7.2 ya están en la web (puerta documentos-primero); si no, esperar al lote aprobado del lunes 14 |
+| 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | programado (publica la tarea de Claude en mar 15-dic 08:00 Madrid; el asistente de recogida NO debe volver a programarlo) |
