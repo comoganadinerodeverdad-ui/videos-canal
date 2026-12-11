@@ -58,4 +58,4 @@ En YouTube además va el enlace completo con https:// para que sea clicable. Val
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
-| 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | audio recibido (audio.mp3 + audio_tomas.md; última toma de cada parte) |
+| 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | entregado (entregas/2026-12-15/reel.mp4 + caption.txt + audio.mp3 + proyecto/) |
