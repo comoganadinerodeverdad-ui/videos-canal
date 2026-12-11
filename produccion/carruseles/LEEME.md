@@ -24,6 +24,15 @@ Referencias reales: `ejemplos/lengua/` (Lengua 6.º, criterio 5.1; 10 diapositiv
 10. **Cierre:** pregunta para comentarios («¿Qué parte del criterio no estabas evaluando?») + «Criterio: Decreto 66/2022 (Cantabria)».
 Puedes adaptar el orden si el criterio lo pide, pero siempre: gancho → texto literal → desmontar → clave → cómo trabajarlo → actividades → pregunta de cierre.
 
+## Herramientas: usa TODAS las que tengas para que quede lo mejor posible (orden de Nico, 11-dic 19:18)
+Calidad máxima, al nivel del carrusel de Lengua (ilustrado, colorido, con iconos y personajes). No te limites a la plantilla HTML.
+- **Canva** (conector, si lo tienes en tu chat): pruébalo primero para el diseño y las ilustraciones; el de Lengua se hizo así. Exporta en JPG. Si no tienes el conector de Canva en tu sesión, dilo en tu mensaje a Nico y sigue con el resto.
+- **HTML/SVG + Playwright** (`herramientas/gen2.py`) para maquetar, tablas, iconos y todo lo que quieras controlar al píxel.
+- **Blender (`bpy`)**: renderiza objetos 3D (un libro, un lápiz, una regla, un reloj, la tableta sin logotipo...) y úsalos como ilustración en alguna diapositiva (al menos una, cuando encaje).
+- **Personajes y fondos de Nico**: avatar de Nico, niño y niña, aula, rincón de lectura, pasillo, patio y escritorio (`produccion/assets/`); Pizarrín (`herramientas/mascot.png`).
+- Cualquier otra herramienta o skill que tengas y mejore el resultado (imágenes, iconos, composición). Nunca texto «IA» en las diapositivas, ni logotipos de marcas, ni datos de nadie.
+Antes de entregar, mira una hoja de contactos de las 10 diapositivas y compara con `ejemplos/lengua/`: tiene que verse igual de trabajado o más.
+
 ## Qué recibes de la cola (`produccion/cola/<fecha>/carrusel.md`)
 Lo escribe el análisis nocturno y Nico elige A/B/C: área, curso, criterio, texto literal verificado, enfoque, las seis piezas, gancho de portada, 2 actividades (una principal y dos más) y las fichas PDF (que hace el asistente: guía general + retos, formato en `FORMATO_DOCUMENTOS.md`). **No cambies el texto del criterio ni las ideas aprobadas por Nico.**
 
