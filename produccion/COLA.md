@@ -28,6 +28,11 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 ## Para el asistente de publicación
 - Recoge solo las piezas `aprobado`, programa IG, TikTok y YouTube en la fecha indicada, añade la pieza a la web y cambia el estado a `publicado`.
 
+## Descripciones (regla de Nico, 11-dic)
+El enlace de la web va en un BLOQUE APARTE, bien visible, entre líneas separadoras y en mayúsculas, así:
+`━━━━━━━━━━━━━━━` / `👉 FICHAS PARA DESCARGAR, GRATIS 👈` / `🌐 lapizarradenico.netlify.app` / `(enlace también en mi perfil)` / `━━━━━━━━━━━━━━━`.
+En YouTube además va el enlace completo con https:// para que sea clicable. Vale para reels, carruseles y Shorts. Solo si hay material en la web.
+
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
