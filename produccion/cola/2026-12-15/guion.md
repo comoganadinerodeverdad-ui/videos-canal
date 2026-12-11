@@ -37,7 +37,7 @@ Personajes generados: activar la etiqueta de IA al publicar (sin texto «IA» en
 - Hashtags: #lectura #animaciónalalectura #primaria #maestros #familias. Hora: 08:00 Madrid.
 - Respaldo: envíos por alcance (https://buffer.com/resources/instagram-algorithms/).
 
-## Fichas para la web (por crear; formato en produccion/FORMATO_DOCUMENTOS.md)
+## Fichas para la web (creadas en fichas/, pendientes de que Nico las revise)
 Lengua, tercer ciclo, criterio 7.2 (copiar el texto literal del Decreto 66/2022). Guía general de 2 hojas.
 - Reto 1, «Mis cuatro tarjetas de lector»: responde las cuatro preguntas y elige una para el corro.
   Se observa que comparte su experiencia con ejemplos del libro. 4 hojas de alumno + 3 del maestro.
