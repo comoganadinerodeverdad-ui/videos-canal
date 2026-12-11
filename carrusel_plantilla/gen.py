@@ -106,7 +106,8 @@ S.append(f'''{titulo('Qué miras', 'en cada pieza', 14, 36)}<div class=sub2>Ejem
 Ms = C['mas']
 mm = ''.join(f'''<div class="papel ma" style="background-color:{['#F1EAD6', '#8FCFAE'][i]}"><h4>{e(q['t'])}</h4><p>{e(q['d'])}</p></div>''' for i, q in enumerate(Ms['actividades']))
 S.append(f'''{titulo('Dos actividades más', 'para evaluar este criterio', 14, 34)}<div class=mas>{mm}
-<div class="papel ma" style="background-color:#F0CD5A"><h4>{e(Ms['web_t'])}</h4><p>{e(Ms['web_d'])}</p>{IC('movil', 92, 'position:absolute;right:6px;bottom:-4px')}</div></div>''')
+<div class="papel ma" style="background-color:#F0CD5A;padding-right:150px"><h4>{e(Ms['web_t'])}</h4><p>{e(Ms['web_d'])}</p></div></div>
+{IMG('nina_tableta.png', 'right:34px;top:404px;height:196px;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))')}''')
 
 # 10 · CIERRE
 Z = C['cierre']
