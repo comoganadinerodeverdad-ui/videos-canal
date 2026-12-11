@@ -32,6 +32,9 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 La marca de abajo a la derecha es SIEMPRE el símbolo real de su perfil: `produccion/assets/logo_nv.png` (NV con letra con serifa, verde oscuro, sobre círculo dorado, 512 px, fondo transparente).
 Úsalo como imagen (no dibujes «NV» con texto): unos 110 px de diámetro, centrado en (977, 1620), por encima de todo (z-index 100), en todos los fotogramas. Esto sustituye al círculo con «NV» dibujado de CLAUDE.md.
 
+## Pendiente para el lote de la web del lunes 14-dic (Google Search Console)
+Copiar a `docs/` de main los tres archivos de la rama `carruseles`, carpeta `pendiente_web/`: `robots.txt`, `sitemap.xml` y `google8ba84f0d10ce6472.html` (contenido exacto: `google-site-verification: google8ba84f0d10ce6472.html`, sin tocarlo). Tras publicar, decir a Nico que pulse «Verificar» en Search Console (método Archivo HTML) y luego «Solicitar indexación». No borrar nunca ese archivo.
+
 ## Documentos primero, vídeo después (regla de Nico, 11-dic)
 Siempre que un reel o carrusel lleve documentos importantes (fichas, guías, análisis de criterio u otro material clave), esos documentos se suben a la web ANTES de publicar la pieza. Nada se publica en redes diciendo «lo puedes ver en la web» si todavía no está en la web.
 - Asistente de publicación: antes de programar o publicar una pieza con documentos, comprueba que ya están en la web publicada; si no, no programa, avisa a Nico y reintenta.
