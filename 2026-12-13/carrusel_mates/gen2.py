@@ -3,7 +3,7 @@ M=base64.b64encode(open('mascot.png','rb').read()).decode()
 def mascot(l,t,w,extra=''): return f'<img src="data:image/png;base64,{M}" style="position:absolute;left:{l}px;top:{t}px;width:{w}px;{extra}">'
 STAR='<svg class=star viewBox="0 0 40 40" style="right:16px;top:30px"><path d="M20 2 L25 15 L39 16 L28 25 L32 38 L20 30 L8 38 L12 25 L1 16 L15 15Z" fill="#F0CD5A" stroke="#1B261F" stroke-width="2.5" stroke-linejoin="round"/></svg>'
 def spark(x,y,s=14): return f'<svg style="position:absolute;left:{x}px;top:{y}px;width:{s}px" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0Z" fill="#F1EAD6"/></svg>'
-NV='<div class=nv>NV</div>'
+NV='<div class=nv></div>'
 def foot(t,w=None,arrow=False):
     return f'<div class=foot><span>{t}</span></div>'
 def title2(a,b,top=44): return f'<div class=t2 style="top:{top}px">{a}<br><i>{b}</i></div>'
@@ -110,7 +110,7 @@ css='''*{box-sizing:border-box;margin:0}html,body{background:#111}
 .chip{position:absolute;width:210px;height:55px;border:3px solid #1B261F;border-radius:18px;text-align:center;line-height:49px;font-weight:700;font-size:19px}
 .desl{position:absolute;left:50px;top:622px;width:260px;height:40px;background:#F1EAD6;border:3px solid #1B261F;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 40px}.desl b{font-weight:800;font-size:18px}
 .foot{position:absolute;left:36px;bottom:14px}.foot span{display:inline-block;background:#C4A470;border:3px solid #1B261F;border-radius:999px;font-weight:700;font-size:16px;padding:7px 24px;height:40px;line-height:24px}
-.nv{position:absolute;right:20px;bottom:14px;width:42px;height:42px;border-radius:50%;background:#3b4d43;border:2.5px solid #C4A470;color:#C4A470;font-family:Lora,serif;font-weight:700;font-size:17px;text-align:center;line-height:37px}
+.nv{position:absolute;right:20px;bottom:14px;width:64px;height:64px;border-radius:50%;background:url(LOGO_NV_URI) center/cover no-repeat}
 .star{position:absolute;width:44px;z-index:4}
 .t2{position:absolute;left:0;right:0;text-align:center;font-family:Lora,serif;font-weight:700;font-size:27px;line-height:1.3;color:#F1EAD6}.t2 i{font-style:normal;color:#C4A470}
 .rw{position:absolute;left:35px;width:470px;height:98px;background:#F1EAD6;border:3px solid #1B261F;border-radius:22px;display:flex;overflow:hidden}
@@ -134,4 +134,6 @@ circs=[(-60,-50,150),(440,560,180),(420,100,70),(10,420,120)]
 for i,b in enumerate(S):
     cs=''.join(f'<div class=c style="left:{x}px;top:{y}px;width:{w}px;height:{w}px"></div>' for x,y,w in circs)
     out+=f'<div class=s id=s{i}>{cs}{b}{NV}</div>'
+LOGO=base64.b64encode(open('../../2026-12-11/logo_nv.png','rb').read()).decode()   # símbolo NV del perfil de Nico
+out=out.replace('LOGO_NV_URI','data:image/png;base64,'+LOGO)
 open('slides2.html','w',encoding='utf-8').write(out)
