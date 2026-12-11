@@ -28,6 +28,10 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 ## Para el asistente de publicación
 - Recoge solo las piezas `aprobado`, programa IG, TikTok y YouTube en la fecha indicada, añade la pieza a la web y cambia el estado a `publicado`.
 
+## Marca NV (regla de Nico, 11-dic)
+La marca de abajo a la derecha es SIEMPRE el símbolo real de su perfil: `produccion/assets/logo_nv.png` (NV con letra con serifa, verde oscuro, sobre círculo dorado, 512 px, fondo transparente).
+Úsalo como imagen (no dibujes «NV» con texto): unos 110 px de diámetro, centrado en (977, 1620), por encima de todo (z-index 100), en todos los fotogramas. Esto sustituye al círculo con «NV» dibujado de CLAUDE.md.
+
 ## Descripciones (regla de Nico, 11-dic)
 El enlace de la web va en un BLOQUE APARTE, bien visible, entre líneas separadoras y en mayúsculas, así:
 `━━━━━━━━━━━━━━━` / `👉 FICHAS PARA DESCARGAR, GRATIS 👈` / `🌐 lapizarradenico.netlify.app` / `(enlace también en mi perfil)` / `━━━━━━━━━━━━━━━`.
