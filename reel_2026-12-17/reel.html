@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La pizarra de Nico · Cómo funciona mi web</title>
+<style>
+  @font-face { font-family: Lora; src: url(fonts/Lora.ttf); font-weight: 400 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-ExtraBold.ttf); font-weight: 800; }
+
+  html, body { margin: 0; padding: 0; background: #2D3E36; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #2D3E36; }
+  .scene { position: absolute; inset: 0; display: none; transform-origin: 50% 45%; }
+  .part { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  /* .o = punto de anclaje; .c = contenido centrado en él; .cb = contenido apoyado en él (pies) */
+  .o { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+  .c { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+  .cb { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); }
+  .cb img { display: block; }
+  svg { display: block; overflow: visible; }
+  .ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+  .title { font-family: Lora; font-weight: 700; font-size: 60px; color: #F1EAD6; text-transform: uppercase;
+           letter-spacing: 1px; white-space: nowrap; text-align: center; text-shadow: 0 5px 0 #1B261F; }
+  .label { font-family: Poppins; font-weight: 700; font-size: 29px; color: #C4A470; letter-spacing: 5px;
+           white-space: nowrap; padding-bottom: 12px; border-bottom: 3px solid #C4A470; }
+  .card { width: 790px; box-sizing: border-box; padding: 42px 50px 48px; background: #F1EAD6;
+          border: 6px solid #1B261F; border-radius: 40px; box-shadow: 0 12px 0 #1B261F;
+          font-family: Lora; font-weight: 700; font-size: 72px; line-height: 1.16; color: #1B261F; text-align: center; }
+  .pill { font-family: Poppins; font-weight: 700; font-size: 34px; color: #1B261F; background: #C4A470;
+          border: 5px solid #1B261F; border-radius: 999px; padding: 10px 34px; box-shadow: 0 7px 0 #1B261F; white-space: nowrap; }
+  .kw { font-family: Lora; font-weight: 700; text-transform: uppercase; white-space: nowrap; position: relative;
+        text-shadow: 0 6px 0 #1B261F; letter-spacing: 1px; display: inline-block; }
+  .chalk { font-family: Lora; font-weight: 700; color: #F1EAD6; white-space: nowrap; opacity: .94;
+           text-shadow: 0 0 3px rgba(241, 234, 214, .45); }
+  .chalkrow { font-family: Poppins; font-weight: 600; font-size: 42px; color: #F1EAD6; white-space: nowrap; opacity: .94;
+              display: flex; align-items: center; gap: 22px; text-shadow: 0 0 3px rgba(241, 234, 214, .4); }
+  .hl { display: inline-block; position: relative; transform-origin: 50% 60%; }
+  .u { position: absolute; left: -3%; width: 106%; bottom: -10px; height: 18px; }
+  .u path, .dp { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .u path { stroke-width: 5; }
+  .bubble { background: #F1EAD6; border: 6px solid #1B261F; border-radius: 34px; box-shadow: 0 10px 0 #1B261F; }
+  .row { display: flex; align-items: center; gap: 20px; font-family: Poppins; font-weight: 700; font-size: 40px;
+         color: #1B261F; white-space: nowrap; }
+  .credit { width: 830px; box-sizing: border-box; background: rgba(27, 38, 31, .94); border: 4px solid #C4A470;
+            border-radius: 30px; padding: 26px 30px 30px; font-family: Poppins; font-weight: 600; font-size: 34px;
+            line-height: 1.45; color: #F1EAD6; text-align: center; box-shadow: 0 10px 0 #1B261F; }
+  .credit .ln { display: block; }
+  /* Marca NV: el logo real del perfil (110 px), siempre por encima de todo */
+  video.v3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; display: block; }
+  .nv img { display: block; width: 110px; height: 110px; filter: drop-shadow(0 4px 0 #1B261F); }
+  /* Enlace de la web: tarjeta crema grande con Lora */
+  .web { width: 830px; box-sizing: border-box; padding: 22px 26px 34px; background: #F1EAD6; border: 6px solid #1B261F;
+         border-radius: 40px; box-shadow: 0 12px 0 #1B261F; text-align: center; font-family: Lora; font-weight: 700;
+         color: #1B261F; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .web .url { font-size: 54px; white-space: nowrap; position: relative; display: inline-block; }
+</style>
+<script src="tiempos.js"></script>
+<script src="personaje/poses.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// =====================================================================
+//  Paleta del canal (+ tonos de piel y madera para el aula)
+// =====================================================================
+const C = { bg:'#2D3E36', gold:'#C4A470', cream:'#F1EAD6', coral:'#E5836F', yellow:'#F0CD5A',
+            mint:'#8FCFAE', blue:'#8DBBD6', dark:'#1B261F', red:'#D9453B', line:'#B8B09A',
+            board:'#22302A', boardIn:'#3C5A4B', goldDark:'#A98A57', wall2:'#283830',
+            wood:'#8A6B42', woodDark:'#6E5434', floor:'#4E3F2A', iris:'#5A3A22' };
+const SKIN = { a: ['#F3CBA6', '#D9A57E'], b: ['#B27650', '#8B5536'] };
+
+// =====================================================================
+//  Utilidades de animación: cada fotograma es función pura del tiempo
+// =====================================================================
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const pr = (t, t0, d) => cl((t - t0) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const eEl = p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -9 * p) * Math.sin((p * 9 - .75) * (2 * Math.PI / 3)) + 1;
+const eBounce = p => { const n = 7.5625, d = 2.75;
+  if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
+  if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+const TAU = Math.PI * 2;
+const cache = {};
+const G = id => cache[id] || (cache[id] = document.getElementById(id));
+
+function M(...a) {
+  const q = { x: 0, y: 0, s: 1, sx: 1, sy: 1, r: 0, o: 1 };
+  for (const z of a) { if (!z) continue;
+    q.x += z.x || 0; q.y += z.y || 0; q.r += z.r || 0;
+    q.s *= z.s ?? 1; q.sx *= z.sx ?? 1; q.sy *= z.sy ?? 1; q.o *= z.o ?? 1; }
+  return q;
+}
+function S(id, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.style.transform = `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px) rotate(${q.r.toFixed(2)}deg) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)},${Math.max(1e-4, q.s * q.sy).toFixed(4)})`;
+  e.style.opacity = cl(q.o).toFixed(3);
+}
+function A(id, cx, cy, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.setAttribute('transform', `translate(${(q.x + cx).toFixed(2)} ${(q.y + cy).toFixed(2)}) rotate(${q.r.toFixed(2)}) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)} ${Math.max(1e-4, q.s * q.sy).toFixed(4)}) translate(${-cx} ${-cy})`);
+  e.setAttribute('opacity', cl(q.o).toFixed(3));
+}
+function E(t, t0, k = 'up', d = .55) {
+  if (t < t0) return { o: 0 };
+  const p = pr(t, t0, d), fo = cl((t - t0) / (d * .3));
+  switch (k) {
+    case 'up':    return { y: (1 - eBack(p)) * 170, o: fo };
+    case 'down':  return { y: -(1 - eBack(p)) * 170, o: fo };
+    case 'left':  return { x: -(1 - eBack(p)) * 850, r: -(1 - eOut(p)) * 10, o: fo };
+    case 'right': return { x: (1 - eBack(p)) * 850, r: (1 - eOut(p)) * 10, o: fo };
+    case 'pop':   return { s: Math.max(.001, eEl(p)), o: fo };
+    case 'zoom':  return { s: .2 + .8 * eBack(p), o: fo };
+    case 'drop':  return { y: -(1 - eBounce(p)) * 750, o: fo };
+    case 'stamp': return { s: 1 + (1 - eOut(p)) * 2.2, r: -(1 - eOut(p)) * 25, o: fo };
+    case 'fade':  return { o: eOut(p) };
+  }
+}
+function X(t, t0, d = .3) { if (t < t0) return {}; const p = eInOut(pr(t, t0, d)); return { s: 1 - .6 * p, o: 1 - p, y: -30 * p }; }
+const bob = (t, a = 8, f = .5, ph = 0) => ({ y: a * Math.sin(TAU * f * t + ph) });
+const sway = (t, a = 2, f = .4, ph = 0) => ({ r: a * Math.sin(TAU * f * t + ph) });
+const breathe = (t, a = .025, f = .45, ph = 0) => ({ s: 1 + a * Math.sin(TAU * f * t + ph) });
+const pulse = (t, t0, a = .2, d = .45) => { const p = pr(t, t0, d); return { s: 1 + a * Math.sin(Math.PI * p) }; };
+const shake = (t, t0, a = 6, d = .45) => { const p = pr(t, t0, d); return { r: (p > 0 && p < 1) ? a * Math.sin(p * Math.PI * 6) * (1 - p) : 0 }; };
+const hop = (t, t0, h = 40, d = .4) => { const p = pr(t, t0, d); return { y: -h * Math.sin(Math.PI * p) }; };
+function drawP(id, p) { const e = G(id); if (e) { e.style.strokeDashoffset = (1 - cl(p)).toFixed(4); e.style.opacity = p > .001 ? 1 : 0; } }
+function reveal(id, p) { const e = G(id); if (e) e.firstElementChild.style.clipPath = `inset(-20% ${(100 - 100 * cl(p)).toFixed(2)}% -20% -5%)`; }
+function HL(id, t, t0, col, amt = .18) {
+  const e = G(id); if (!e) return;
+  e.style.color = t >= t0 ? col : '';
+  S(id, pulse(t, t0, amt, .5));
+  const u = G(id + '_u'); if (u) { u.style.stroke = col; drawP(id + '_u', eOut(pr(t, t0 + .08, .45))); }
+}
+// Palabra clave grande: entra con rebote y se subraya
+function KW(id, t, t0, col, ...extra) {
+  S(id, E(t, t0, 'pop', .65), ...extra);
+  const u = G(id + 'k_u'); if (u) { u.style.stroke = col; drawP(id + 'k_u', eOut(pr(t, t0 + .2, .45))); }
+}
+// Voz: envolvente (0-1) en el instante global t, para que el maestro "hable"
+let GT = 0;
+function voz(t = GT) { const s = window.VOZ_ENV || ''; const i = Math.floor(t * 30); return i >= 0 && i < s.length ? (+s[i]) / 9 : 0; }
+
+// =====================================================================
+//  Constructores
+// =====================================================================
+const O = (id, x, y, inner, cls = '', style = '') =>
+  `<div class="o" id="${id}" style="left:${x}px;top:${y}px"><div class="${cls.includes('cb') ? '' : 'c '}${cls}" style="${style}">${inner}</div></div>`;
+const U = id => `<svg class="u" viewBox="0 0 100 14" preserveAspectRatio="none"><path id="${id}_u" pathLength="1" d="M2 9 Q 26 3 50 8 T 98 6"/></svg>`;
+const hl = (id, txt) => `<span class="hl" id="${id}">${txt}${U(id)}</span>`;
+const kw = (id, x, y, txt, col, size) => O(id, x, y, `<span class="kw" style="color:${col};font-size:${size}px">${txt}${U(id + 'k')}</span>`);
+const svgFull = inner => `<svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920">${inner}</svg>`;
+
+function arrow(id, x0, y0, cx, cy, x1, y1, col, w = 9) {
+  const ang = Math.atan2(y1 - cy, x1 - cx) * 180 / Math.PI;
+  return `<path id="${id}" class="dp" pathLength="1" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" stroke="${col}" stroke-width="${w}"/>
+    <g id="${id}_h" opacity="0"><path d="M${x1 - 26} ${y1 - 17} L${x1} ${y1} L${x1 - 26} ${y1 + 17}" transform="rotate(${ang} ${x1} ${y1})"
+      fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function arrowAt(id, t, t0, d = .6) {
+  const p = eInOut(pr(t, t0, d)); drawP(id, p);
+  const h = G(id + '_h'); if (h) h.setAttribute('opacity', p > .9 ? 1 : 0);
+}
+
+// ---------- Aula (fondo) ----------------------------------------------
+// vista: 'aula' (plano general) · 'pizarra' (acercado a la pizarra) · 'cerca' (primer plano, fondo desenfocado)
+const VISTA = {                       // escala de la foto (756x1344), desplazamiento y franja oscura superior
+  aula:    { k: 1080 / 756, x: 0, y: 0, a: 430, b: 700 },
+  pizarra: { k: 2.83, x: -528, y: -1096, a: 300, b: 390 },
+  cerca:   { k: 2.2, x: -292, y: -980, a: 540, b: 820, blur: 5 },
+};
+function aula(id, { pizarra = true, vista } = {}) {
+  const v = VISTA[vista || (pizarra ? 'pizarra' : 'aula')], g = 'rgba(45,62,54,';
+  return `<div id="${id}_bg" style="position:absolute;left:${v.x}px;top:${v.y}px;width:${756 * v.k}px;height:${1344 * v.k}px;transform-origin:${540 - v.x}px ${960 - v.y}px">
+      <img src="personaje/aula.jpg" style="width:100%;height:100%;display:block;${v.blur ? `filter:blur(${v.blur}px) brightness(.9)` : ''}"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, ${g}.95) 0px, ${g}.9) ${v.a}px, ${g}.08) ${v.b}px, rgba(27,38,31,.18) 1920px)"></div>`;
+}
+// La foto respira: deriva lenta para que el fondo nunca esté quieto
+function drawAula(id, t, tg) {
+  S(id + '_bg', { x: 10 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.015 + .012 * Math.sin(TAU * .05 * tg) });
+}
+
+// ---------- Personajes recortados (alumnos y poses nuevas) -------------
+function pj(id, name, x, feetY, h) {
+  return O(id + '_sh', x, feetY, `<div style="width:${h * POSES2[name] * .75}px;height:${h * .05}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
+    O(id, x, feetY, `<img src="personaje/${name}.png" style="height:${h}px;width:${h * POSES2[name]}px">`, 'cb');
+}
+// Respira (se estira un poco desde los pies) y se balancea
+function setPj(id, t, ph = 0, ...extra) {
+  S(id, { sy: 1 + .014 * Math.sin(TAU * .7 * t + ph), r: .8 * Math.sin(TAU * .35 * t + ph) }, ...extra);
+  const q = M(...extra); S(id + '_sh', { x: q.x, o: q.o * .9 });
+}
+// Cambio de pose: la nueva entra con un pequeño rebote
+const poseOn = (t, t0, t1 = 1e9) => ({ o: t >= t0 && t < t1 ? 1 : 0, ...(t >= t0 ? { s: 1 + .07 * Math.exp(-7 * (t - t0)) * Math.cos(18 * (t - t0)) } : {}) });
+
+// ---------- Maestro (tu personaje) -------------------------------------
+const POSE = { saludo: .522, explica: .508, libro: .549, bienvenida: .665 }; // ancho/alto (las poses nuevas, en POSES2)
+function maestro(id, pose, x, feetY, h = 800) {
+  return O(id + '_sh', x, feetY, `<div style="width:${h * .42}px;height:${h * .055}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
+    O(id, x, feetY, `<img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${h * (POSE[pose] || POSES2['maestro_' + pose])}px">`, 'cb');
+}
+// Flota suavemente, se balancea y "habla" con la voz
+function setMaestro(id, t, ...extra) {
+  const v = voz();
+  const fl = 10 * Math.sin(TAU * .55 * t);
+  S(id, { y: -14 + fl - 7 * v, sy: 1 + .012 * v, r: 1.2 * Math.sin(TAU * .4 * t) }, ...extra);
+  const q = M(...extra);
+  S(id + '_sh', { x: q.x, o: q.o * .9, sx: 1 - .1 * (fl + 10) / 20 });
+}
+
+// ---------- Mascota Pizarrín --------------------------------------------
+function piz(id, w = 240) {
+  const h = w * 320 / 300, d = C.dark;
+  return `<svg width="${w}" height="${h}" viewBox="-40 -10 300 320">
+    <g id="${id}_legL"><line x1="78" y1="200" x2="74" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="64" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_legR"><line x1="142" y1="200" x2="146" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="156" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armL"><path d="M16 120 Q-6 142 -16 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="-17" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armR"><path d="M204 120 Q226 142 236 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="237" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <rect x="10" y="20" width="200" height="186" rx="18" fill="${C.gold}" stroke="${d}" stroke-width="7"/>
+    <rect x="27" y="37" width="166" height="152" rx="9" fill="${C.boardIn}" stroke="${d}" stroke-width="4"/>
+    <path d="M42 60 q8 -9 16 0 t16 0" fill="none" stroke="${C.cream}" stroke-opacity=".45" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M150 172 h26 M156 164 v16" fill="none" stroke="${C.cream}" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round"/>
+    <g id="${id}_eL"><ellipse cx="80" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pL" cx="80" cy="101" r="9.5" fill="${d}"/></g>
+    <g id="${id}_eR"><ellipse cx="140" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pR" cx="140" cy="101" r="9.5" fill="${d}"/></g>
+    <circle cx="60" cy="140" r="9" fill="${C.coral}" opacity=".65"/><circle cx="160" cy="140" r="9" fill="${C.coral}" opacity=".65"/>
+    <path id="${id}_m" d="M92 144 Q110 160 128 144" fill="none" stroke="${C.cream}" stroke-width="5.5" stroke-linecap="round"/>
+    <ellipse id="${id}_mo" cx="110" cy="150" rx="9" ry="11" fill="${d}" stroke="${C.cream}" stroke-width="4" opacity="0"/>
+    <rect x="28" y="200" width="164" height="11" rx="4" fill="${C.goldDark}" stroke="${d}" stroke-width="3.5"/>
+  </svg>`;
+}
+const PIZ_FEET = w => 140 * w / 300; // del centro de Pizarrín a sus pies
+function blinkV(t, ph = 0) { const c = ((t + ph) % 2.9); const dd = Math.abs(c - 2.75); return dd < .1 ? .12 + .88 * dd / .1 : 1; }
+function setPiz(id, t, o = {}) {
+  const { look = [0, 0], blink = blinkV(t, o.ph || 0), legL = 0, legR = 0, armL = 0, armR = 0, mouth = 1, wow = 0 } = o;
+  for (const s of ['L', 'R']) {
+    const cx = s === 'L' ? 80 : 140;
+    A(id + '_e' + s, cx, 98, { sy: blink });
+    const p = G(id + '_p' + s); p.setAttribute('transform', `translate(${look[0]} ${look[1]})`); p.setAttribute('r', 9.5 * (1 + .35 * wow));
+  }
+  A(id + '_legL', 78, 200, { r: legL }); A(id + '_legR', 142, 200, { r: legR });
+  A(id + '_armL', 16, 120, { r: armL }); A(id + '_armR', 204, 120, { r: armR });
+  G(id + '_m').setAttribute('d', `M92 144 Q110 ${144 + 16 * mouth} 128 144`);
+  G(id + '_m').setAttribute('opacity', wow > .5 ? 0 : 1); G(id + '_mo').setAttribute('opacity', wow > .5 ? 1 : 0);
+}
+const walk = (t, on) => on ? { legL: 22 * Math.sin(TAU * 2.4 * t), legR: -22 * Math.sin(TAU * 2.4 * t) } : {};
+const walkBob = (t, on) => on ? { y: -7 * Math.abs(Math.sin(TAU * 2.4 * t)) } : {};
+const pizShadow = (id, x, y, w) => O(id, x, y, `<div style="width:${w * .6}px;height:${w * .08}px;border-radius:50%;background:rgba(27,38,31,.4)"></div>`);
+
+// ---------- Alumnos (dibujados, genéricos) ------------------------------
+// style: 'corto' | 'coleta' | 'rizos'
+function child(id, { skin, shirt, hair, style, w = 380 }) {
+  const [sk, skD] = skin, d = C.dark, h = w * 560 / 400;
+  const back = style === 'coleta'
+    ? `<path d="M262 120 C350 96 376 214 334 296 C320 250 300 216 276 198 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+       <circle cx="288" cy="140" r="15" fill="${C.coral}" stroke="${d}" stroke-width="5"/>`
+    : style === 'rizos'
+    ? `<g fill="${hair}" stroke="${d}" stroke-width="6">${[[118, 150, 46], [150, 104, 50], [206, 86, 54], [262, 104, 50], [292, 154, 44], [100, 206, 34], [302, 210, 32]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
+    : '';
+  const front = style === 'corto'
+    ? `<path d="M104 214 C92 122 148 78 206 80 C274 82 314 128 298 214 C290 180 272 158 252 150 C240 172 196 172 178 148 C160 170 128 172 110 192 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+       <path d="M200 82 C214 60 236 58 246 70 C230 70 220 76 214 90 Z" fill="${hair}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/>`
+    : style === 'coleta'
+    ? `<path d="M104 220 C96 118 156 78 204 80 C266 82 308 124 298 220 C286 170 248 134 200 130 C160 138 124 170 104 220 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>`
+    : `<g fill="${hair}" stroke="${d}" stroke-width="5">${[[140, 128, 30], [178, 112, 32], [222, 112, 32], [262, 130, 30]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+  const eye = (s, cx) => `<g id="${id}_e${s}"><ellipse cx="${cx}" cy="214" rx="21" ry="23" fill="#FFFFFF" stroke="${d}" stroke-width="4"/>
+      <g id="${id}_i${s}"><circle cx="${cx}" cy="217" r="13" fill="${C.iris}"/><circle cx="${cx}" cy="217" r="7" fill="${d}"/><circle cx="${cx - 5}" cy="211" r="4.5" fill="#fff"/></g></g>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 400 560">
+    <path d="M176 290 L176 378 Q200 392 224 378 L224 290 Z" fill="${skD}" stroke="${d}" stroke-width="5"/>
+    <g id="${id}_body"><path d="M58 560 C56 434 96 386 176 372 Q200 398 224 372 C304 386 344 434 342 560 Z" fill="${shirt}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M176 372 L200 412 L224 372" fill="none" stroke="${d}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M120 470 Q128 520 120 560 M280 470 Q272 520 280 560" fill="none" stroke="${d}" stroke-width="4" opacity=".5"/></g>
+    <g id="${id}_head">
+      ${back}
+      <ellipse cx="106" cy="224" rx="19" ry="27" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <ellipse cx="294" cy="224" rx="19" ry="27" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <path d="M200 96 C270 96 298 150 296 216 C294 290 252 330 200 330 C148 330 106 290 104 216 C102 150 130 96 200 96 Z" fill="${sk}" stroke="${d}" stroke-width="6"/>
+      ${front}
+      <g id="${id}_brL"><path d="M146 172 Q168 160 190 170" fill="none" stroke="${d}" stroke-width="8" stroke-linecap="round"/></g>
+      <g id="${id}_brR"><path d="M210 170 Q232 160 254 172" fill="none" stroke="${d}" stroke-width="8" stroke-linecap="round"/></g>
+      ${eye('L', 168)}${eye('R', 232)}
+      <path d="M200 232 Q190 256 206 258" fill="none" stroke="${skD}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="140" cy="262" r="14" fill="${C.coral}" opacity=".45"/><circle cx="260" cy="262" r="14" fill="${C.coral}" opacity=".45"/>
+      <path id="${id}_m" d="M178 282 Q200 300 222 282" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round"/>
+      <path id="${id}_mo" d="M174 278 Q200 318 226 278 Z" fill="${d}" stroke="${d}" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+    </g>
+  </svg>`;
+}
+// look=[dx,dy] (píxeles del iris), tilt (grados), smile (-1 triste … 1 contento), open (boca abierta), brow (subir cejas), frown (ceño)
+function setChild(id, t, { look = [0, 0], tilt = 0, smile = .6, open = 0, brow = 0, frown = 0, ph = 0 } = {}) {
+  A(id + '_head', 200, 340, { r: tilt });
+  for (const [s, cx] of [['L', 168], ['R', 232]]) {
+    A(id + '_e' + s, cx, 214, { sy: blinkV(t, ph) });
+    G(id + '_i' + s).setAttribute('transform', `translate(${look[0]} ${look[1]})`);
+  }
+  A(id + '_brL', 168, 168, { y: -brow, r: frown * 12 });
+  A(id + '_brR', 232, 168, { y: -brow, r: -frown * 12 });
+  G(id + '_m').setAttribute('d', `M178 ${284 - 4 * smile} Q200 ${284 + 18 * smile} 222 ${284 - 4 * smile}`);
+  G(id + '_m').setAttribute('opacity', open > .5 ? 0 : 1);
+  G(id + '_mo').setAttribute('opacity', open > .5 ? 1 : 0);
+}
+// Pupitre visto de frente, con una hoja encima (en perspectiva) y las manos del alumno
+function pupitre(id, { skin, shirt, grade = null, w = 440 }) {
+  const d = C.dark, [sk] = skin, h = w * 250 / 440;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 440 250">
+    <rect x="34" y="90" width="22" height="160" fill="${C.woodDark}" stroke="${d}" stroke-width="5"/>
+    <rect x="384" y="90" width="22" height="160" fill="${C.woodDark}" stroke="${d}" stroke-width="5"/>
+    <rect x="14" y="86" width="412" height="60" rx="6" fill="${C.wood}" stroke="${d}" stroke-width="6"/>
+    <path d="M40 0 H400 L430 90 H10 Z" fill="${C.gold}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+    <g id="${id}_paper"><g id="${id}_pf">
+      <path d="M150 14 H290 L304 80 H136 Z" fill="${C.cream}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/>
+      <g id="${id}_lines">${[34, 48, 62].map((y, i) => `<path d="M${156 - i * 2} ${y} H${[240, 270, 255][i]}" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>
+      ${grade !== null ? `<g id="${id}_g"><ellipse id="${id}_glow" cx="270" cy="36" rx="34" ry="22" fill="${C.yellow}" opacity="0"/>
+        <ellipse cx="270" cy="36" rx="22" ry="16" fill="${C.cream}" stroke="${C.red}" stroke-width="4.5"/>
+        <text x="270" y="45" text-anchor="middle" font-family="Lora" font-weight="700" font-size="26" fill="${C.red}" transform="scale(1 .8)" style="transform-box:fill-box;transform-origin:center">${grade}</text></g>` : ''}
+    </g>
+    <path id="${id}_pb" d="M150 14 H290 L304 80 H136 Z" fill="#DCD3BC" stroke="${d}" stroke-width="4" stroke-linejoin="round" opacity="0"/></g>
+    <g id="${id}_hands">
+      <path d="M90 -30 Q96 30 128 58" fill="none" stroke="${d}" stroke-width="46" stroke-linecap="round"/>
+      <path d="M90 -30 Q96 30 128 58" fill="none" stroke="${shirt}" stroke-width="36" stroke-linecap="round"/>
+      <ellipse cx="136" cy="62" rx="24" ry="17" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <path d="M350 -30 Q344 30 312 58" fill="none" stroke="${d}" stroke-width="46" stroke-linecap="round"/>
+      <path d="M350 -30 Q344 30 312 58" fill="none" stroke="${shirt}" stroke-width="36" stroke-linecap="round"/>
+      <ellipse cx="304" cy="62" rx="24" ry="17" fill="${sk}" stroke="${d}" stroke-width="5"/>
+    </g>
+  </svg>`;
+}
+
+// ---------- Hojas, bocadillos y piezas --------------------------------
+function sheet(id, { grade = null, comment = false, w = 300 } = {}) {
+  const h = w * 390 / 300;
+  const lines = grade !== null ? [[105, 150], [145, 140], [200, 258], [240, 236], [280, 258], [320, 200]]
+              : comment ? [[105, 170], [145, 180], [190, 250]]
+              : [[105, 250], [145, 230], [185, 258], [225, 210]];
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 300 390">
+    <rect x="6" y="6" width="288" height="378" rx="22" fill="${C.cream}" stroke="${C.dark}" stroke-width="7"/>
+    <path d="M6 30 Q6 6 30 6 H270 Q294 6 294 30 V60 H6 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="7" stroke-linejoin="round"/>
+    <g id="${id}_lines">${lines.map(([y, x2]) => `<line x1="36" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.line}" stroke-width="10" stroke-linecap="round"/>`).join('')}</g>`;
+  if (grade !== null) s += `<g id="${id}_g"><circle cx="222" cy="128" r="50" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/>
+    <text x="222" y="150" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">${grade}</text></g>`;
+  if (comment) s += `<g id="${id}_bub">${bubbleIcon(198, 92, 1)}</g>
+    <clipPath id="${id}_cp"><rect id="${id}_cr" x="20" y="215" width="0" height="160"/></clipPath>
+    <g clip-path="url(#${id}_cp)">
+      <text x="36" y="262" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">¡Buen inicio!</text>
+      <text x="36" y="306" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">Revisa el final</text>
+      <path d="M36 332 Q 120 346 250 328" fill="none" stroke="${C.mint}" stroke-width="7" stroke-linecap="round"/>
+    </g>`;
+  return s + `</svg>`;
+}
+function bubbleIcon(x, y, k = 1, fill = C.mint) {
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="M14 0 H82 Q96 0 96 14 V54 Q96 68 82 68 H40 L20 88 L22 68 H14 Q0 68 0 54 V14 Q0 0 14 0 Z" fill="${fill}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="28" cy="34" r="6" fill="${C.dark}"/><circle cx="48" cy="34" r="6" fill="${C.dark}"/><circle cx="68" cy="34" r="6" fill="${C.dark}"/></g>`;
+}
+const star = (col = C.yellow, k = 1) => `<svg width="${60 * k}" height="${60 * k}" viewBox="-30 -30 60 60"><path d="M0 -26 L7 -8 L26 -8 L11 4 L17 23 L0 12 L-17 23 L-11 4 L-26 -8 L-7 -8 Z" fill="${col}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const gradeBadge = (n, size = 116) => `<svg width="${size}" height="${size}" viewBox="0 0 116 116"><circle cx="58" cy="58" r="52" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/><text x="58" y="80" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">${n}</text></svg>`;
+const sparkle = (col = C.yellow, k = 1) => `<svg width="${50 * k}" height="${50 * k}" viewBox="-25 -25 50 50"><path d="M0 -22 Q4 -4 22 0 Q4 4 0 22 Q-4 4 -22 0 Q-4 -4 0 -22 Z" fill="${col}" stroke="${C.dark}" stroke-width="3"/></svg>`;
+const chalkBox = id => `<svg width="56" height="56" viewBox="0 0 56 56"><rect x="5" y="5" width="46" height="46" rx="6" fill="none" stroke="${C.cream}" stroke-width="5" opacity=".9"/>
+  <path id="${id}" class="dp" pathLength="1" d="M12 29 L24 41 L50 8" stroke="${C.yellow}" stroke-width="8"/></svg>`;
+const pen = () => `<svg width="70" height="250" viewBox="0 0 70 250"><g transform="rotate(28 35 125)">
+  <rect x="22" y="10" width="28" height="180" rx="12" fill="${C.blue}" stroke="${C.dark}" stroke-width="6"/>
+  <rect x="22" y="60" width="28" height="22" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/>
+  <path d="M22 188 L36 236 L50 188 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="36" cy="232" r="4" fill="${C.dark}"/></g></svg>`;
+
+// =====================================================================
+//  PIEZAS PROPIAS DE ESTE REEL: móvil con la web (maqueta con SU diseño), menú de instalar, calendario, perfil
+// =====================================================================
+const cursor = () => `<svg width="80" height="96" viewBox="0 0 80 96"><path d="M10 4 L10 70 L26 56 L38 86 L52 80 L40 50 L62 50 Z" fill="${C.cream}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+const flechaAbajo = (col = C.yellow, w = 70) => `<svg width="${w}" height="${w * 90 / 70}" viewBox="0 0 70 90"><path d="M35 6 V72 M10 50 L35 80 L60 50" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const globo = () => `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="${C.blue}" stroke="${C.dark}" stroke-width="5"/>
+  <ellipse cx="32" cy="32" rx="12" ry="27" fill="none" stroke="${C.dark}" stroke-width="4"/><path d="M6 32 H58 M10 18 H54 M10 46 H54" stroke="${C.dark}" stroke-width="4"/></svg>`;
+const MAT = [   // zonas de la web: color, nombre e icono
+  [C.mint, 'Lengua', `<svg width="54" height="54" viewBox="0 0 54 54"><path d="M27 12 Q16 6 5 8 V44 Q16 42 27 48 Q38 42 49 44 V8 Q38 6 27 12 Z" fill="${C.cream}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/><path d="M27 12 V48" stroke="${C.dark}" stroke-width="4"/></svg>`],
+  [C.blue, 'Matemáticas', `<svg width="54" height="54" viewBox="0 0 54 54"><rect x="4" y="4" width="46" height="46" rx="10" fill="${C.cream}" stroke="${C.dark}" stroke-width="4"/><path d="M15 17 H25 M20 12 V22 M31 17 H41 M14 34 L24 42 M24 34 L14 42 M31 35 H41 M31 41 H41" stroke="${C.dark}" stroke-width="4" stroke-linecap="round"/></svg>`],
+  [C.yellow, 'Conocimiento del medio', `<svg width="54" height="54" viewBox="0 0 54 54"><path d="M10 44 Q8 14 44 8 Q48 40 10 44 Z" fill="${C.mint}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/><path d="M10 44 Q24 28 36 18" stroke="${C.dark}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`],
+];
+// La web en el móvil: cabecera con el logo, y una tarjeta por materia (ids p_z0..2, botón de descarga p_dl0..2)
+function webUI(p) {
+  return `<div style="position:absolute;inset:0;background:${C.bg};font-family:Poppins">
+    <div style="height:110px;display:flex;align-items:center;gap:14px;padding:0 22px;background:${C.dark};border-bottom:4px solid ${C.gold}">
+      <img src="assets/logo_nv.png" style="width:66px;height:66px"><span style="font-family:Lora;font-weight:700;font-size:30px;color:${C.cream};white-space:nowrap">La pizarra de Nico</span></div>
+    <div style="margin:22px 24px 6px;height:12px;width:62%;border-radius:6px;background:${C.gold}"></div>
+    <div style="margin:0 24px 14px;height:10px;width:40%;border-radius:6px;background:rgba(241,234,214,.35)"></div>
+    ${MAT.map(([c, n, ic], i) => `<div id="${p}_z${i}" style="position:relative;margin:16px 20px 0;height:150px;border-radius:24px;background:${C.cream};border:5px solid ${C.dark};box-shadow:0 7px 0 ${C.dark};display:flex;align-items:center;gap:14px;padding:0 16px;box-sizing:border-box;transform-origin:50% 50%">
+      <div style="flex:none;width:74px;height:74px;border-radius:20px;background:${c};border:4px solid ${C.dark};display:flex;align-items:center;justify-content:center">${ic}</div>
+      <div style="font-weight:700;font-size:${i === 2 ? 23 : 28}px;line-height:1.1;color:${C.dark};flex:1">${n}</div>
+      <div id="${p}_dl${i}" style="flex:none;width:58px;height:58px;border-radius:50%;background:${C.gold};border:4px solid ${C.dark};display:flex;align-items:center;justify-content:center">${flechaAbajo(C.dark, 26)}</div>
+      <div id="${p}_ring${i}" style="position:absolute;inset:-12px;border:7px solid ${C.yellow};border-radius:32px;opacity:0"></div></div>`).join('')}
+  </div>`;
+}
+// Móvil dibujado (420 de ancho): marco oscuro, borde dorado, pantalla con lo que se le pase
+function movil(id, inner, w = 420) {
+  const h = Math.round(w * 2.02);
+  return `<div id="${id}" style="position:relative;width:${w}px;height:${h}px;border-radius:${w * .15}px;background:${C.dark};border:5px solid ${C.gold};box-shadow:0 14px 0 rgba(27,38,31,.55);box-sizing:border-box;padding:${w * .045}px">
+    <div id="${id}_scr" style="position:relative;width:100%;height:100%;border-radius:${w * .11}px;overflow:hidden;background:${C.bg}">${inner}
+      <div style="position:absolute;left:50%;top:10px;width:${w * .26}px;height:26px;margin-left:-${w * .13}px;border-radius:14px;background:#0E1511;z-index:5"></div></div></div>`;
+}
+// Pantalla de redes: cuadrícula de reels (lo que «subo aquí»)
+function reelsUI(p) {
+  const cs = [C.coral, C.mint, C.blue, C.yellow, C.gold, C.cream];
+  return `<div style="position:absolute;inset:0;background:${C.dark};padding:58px 12px 0;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start">
+    ${cs.map((c, i) => `<div id="${p}_r${i}" style="width:calc(50% - 5px);height:200px;border-radius:16px;background:${c};position:relative;transform-origin:50% 50%">
+      <svg width="50" height="50" viewBox="0 0 50 50" style="position:absolute;left:50%;top:50%;margin:-25px"><circle cx="25" cy="25" r="23" fill="rgba(27,38,31,.35)"/><path d="M19 14 L37 25 L19 36 Z" fill="${C.cream}"/></svg></div>`).join('')}</div>`;
+}
+// Menú del navegador que sube desde abajo, con la opción «Añadir a pantalla de inicio»
+function menuUI(p) {
+  const fila = (txt, id) => `<div id="${id}" style="display:flex;align-items:center;gap:16px;height:74px;padding:0 20px;border-radius:18px;font-weight:600;font-size:25px;color:${C.dark};white-space:nowrap">${txt}</div>`;
+  const gris = w => `<div style="height:14px;width:${w}%;border-radius:7px;background:rgba(27,38,31,.18)"></div>`;
+  return `<div id="${p}_menu" style="position:absolute;left:0;right:0;bottom:0;height:56%;background:${C.cream};border-top:5px solid ${C.dark};border-radius:34px 34px 0 0;padding:20px 14px;box-sizing:border-box;z-index:4">
+    <div style="width:70px;height:9px;border-radius:5px;background:rgba(27,38,31,.3);margin:0 auto 14px"></div>
+    ${fila(`<svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="8" fill="none" stroke="${C.dark}" stroke-width="4"/></svg>${gris(55)}`, p + '_f0')}
+    ${fila(`<svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="8" fill="none" stroke="${C.dark}" stroke-width="4"/></svg>${gris(42)}`, p + '_f1')}
+    ${fila(`<svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="8" fill="none" stroke="${C.dark}" stroke-width="4"/><path d="M20 11 V29 M11 20 H29" stroke="${C.dark}" stroke-width="4" stroke-linecap="round"/></svg>Añadir a pantalla de inicio`, p + '_add')}
+    ${fila(`<svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="8" fill="none" stroke="${C.dark}" stroke-width="4"/></svg>${gris(50)}`, p + '_f3')}</div>`;
+}
+// Formulario de registro (usuario, contraseña, botón) que se tacha
+const formulario = id => `<div style="position:relative;width:430px;box-sizing:border-box;padding:34px 34px 38px;background:${C.cream};border:6px solid ${C.dark};border-radius:34px;box-shadow:0 10px 0 ${C.dark}">
+  <svg width="70" height="80" viewBox="0 0 70 80" style="display:block;margin:0 auto 18px"><path d="M18 36 V24 A17 17 0 0 1 52 24 V36" fill="none" stroke="${C.dark}" stroke-width="7"/><rect x="6" y="34" width="58" height="42" rx="10" fill="${C.gold}" stroke="${C.dark}" stroke-width="6"/><circle cx="35" cy="54" r="6" fill="${C.dark}"/></svg>
+  ${[0, 1].map(() => `<div style="height:56px;border-radius:16px;border:5px solid ${C.dark};background:#fff;margin-bottom:16px;display:flex;align-items:center;padding-left:18px"><div style="height:12px;width:45%;border-radius:6px;background:rgba(27,38,31,.2)"></div></div>`).join('')}
+  <div style="height:60px;border-radius:30px;background:${C.blue};border:5px solid ${C.dark}"></div>
+  <svg class="ov" width="430" height="440" viewBox="0 0 430 440" style="left:0;top:0"><path id="${id}_x" class="dp" pathLength="1" d="M30 40 L400 400 M400 40 L30 400" stroke="${C.coral}" stroke-width="22"/></svg></div>`;
+// Calendario: hoja con anillas y cuadrícula; la hoja de arriba se pasa (id_hoja)
+function calendario(id) {
+  const grid = (on) => `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:22px 24px">${[...Array(15)].map((_, i) => `<div style="height:44px;border-radius:10px;background:${i === on ? C.yellow : 'rgba(27,38,31,.12)'};border:${i === on ? `4px solid ${C.dark}` : 'none'}"></div>`).join('')}</div>`;
+  const hoja = (k, on) => `<div id="${id}_h${k}" style="position:absolute;left:0;top:70px;width:400px;height:250px;background:${C.cream};border:6px solid ${C.dark};border-top:none;border-radius:0 0 28px 28px;box-sizing:border-box;transform-origin:50% 0">${grid(on)}</div>`;
+  return `<div style="position:relative;width:400px;height:330px">
+    ${hoja(0, 13)}${hoja(1, 9)}${hoja(2, 5)}${hoja(3, 1)}
+    <div style="position:absolute;left:0;top:0;width:400px;height:80px;background:${C.coral};border:6px solid ${C.dark};border-radius:28px 28px 0 0;box-sizing:border-box"></div>
+    ${[90, 200, 310].map(x => `<div style="position:absolute;left:${x - 10}px;top:-22px;width:20px;height:50px;border-radius:10px;background:${C.gold};border:5px solid ${C.dark}"></div>`).join('')}</div>`;
+}
+// Tarjeta de perfil: logo, nombre, cifras (barras) y la línea del enlace (id_link)
+const perfil = id => `<div style="width:760px;box-sizing:border-box;padding:34px 40px 40px;background:${C.cream};border:6px solid ${C.dark};border-radius:40px;box-shadow:0 12px 0 ${C.dark};font-family:Poppins;color:${C.dark}">
+  <div style="display:flex;align-items:center;gap:30px">
+    <img src="assets/logo_nv.png" style="width:170px;height:170px;border-radius:50%;border:6px solid ${C.dark}">
+    <div style="flex:1"><div style="font-family:Lora;font-weight:700;font-size:46px;white-space:nowrap">La pizarra de Nico</div>
+      <div style="display:flex;gap:18px;margin-top:16px">${[0, 1, 2].map(() => `<div style="flex:1;height:54px;border-radius:14px;background:rgba(27,38,31,.1)"></div>`).join('')}</div></div></div>
+  <div style="height:14px;width:70%;border-radius:7px;background:rgba(27,38,31,.18);margin:28px 0 14px"></div>
+  <div id="${id}_link" style="display:flex;align-items:center;gap:18px;padding:14px 20px;border-radius:22px;border:5px solid ${C.dark};background:${C.yellow};transform-origin:50% 50%">
+    <svg width="58" height="58" viewBox="0 0 58 58"><g fill="none" stroke="${C.dark}" stroke-width="7" stroke-linecap="round"><path d="M25 33 a10 10 0 0 0 14 0 l9 -9 a10 10 0 0 0 -14 -14 l-4 4"/><path d="M33 25 a10 10 0 0 0 -14 0 l-9 9 a10 10 0 0 0 14 14 l4 -4"/></g></svg>
+    <div style="flex:1;height:16px;border-radius:8px;background:rgba(27,38,31,.35)"></div></div></div>`;
+const impresora = (w = 44) => `<svg width="${w}" height="${w}" viewBox="0 0 44 44"><rect x="11" y="3" width="22" height="12" fill="${C.cream}" stroke="${C.dark}" stroke-width="4"/><rect x="3" y="14" width="38" height="18" rx="5" fill="${C.dark}"/><rect x="11" y="26" width="22" height="15" fill="${C.cream}" stroke="${C.dark}" stroke-width="4"/></svg>`;
+
+// Escenas 3D de Blender (blender/*.webm): se colocan en el fotograma exacto y la captura espera a que estén listos
+const video3d = (id, src) => `<video id="${id}" class="v3d" src="${src}" muted playsinline preload="auto"></video>`;
+function setVideo(id, tc) {
+  const v = G(id); if (!v) return;
+  const tt = cl(tc, 0, (v.duration || 4) - .02);
+  if (Math.abs(v.currentTime - tt) > .004) { v._pend = new Promise(r => v.addEventListener('seeked', r, { once: true })); v.currentTime = tt; }
+}
+// Tiempo de un clip: de (g0 → c0) a (g1 → c1) en línea recta y, después, a velocidad normal
+const clipMap = (g, g0, c0, g1, c1) => g < g1 ? lerp(c0, c1, cl((g - g0) / Math.max(.01, g1 - g0))) : c1 + (g - g1);
+const TAP = 98 / 30;      // fichas.webm: primer toque de la flecha sobre el montón
+const ATERRIZA = 84 / 30; // movil.webm: el icono NV aterriza en la pantalla de inicio
+const escena = id => ESC.find(e => e.id === id);
+function clipFichas() { const s = escena('s2_fichas'); return clipMap(GT, s.T0, 0, s.T0 + s.K.descargar, TAP); }
+function clipMovil() {
+  const s6 = escena('s6_instalar'), s7 = escena('s7_app');
+  const g1 = s7.T0 + s7.K.app, g0 = s6.T0 + s6.K.inicio + .35;
+  return clipMap(GT, g0, Math.max(.6, ATERRIZA - 2 * (g1 - g0)), g1, ATERRIZA);
+}
+window.esperaFrame = () => Promise.all([...document.querySelectorAll('video')].map(v => v._pend || 1))
+  .then(() => { document.querySelectorAll('video').forEach(v => v._pend = null); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+
+// =====================================================================
+//  ESCENAS — una por frase del guion (el texto de cada frase, literal)
+// =====================================================================
+const ESC = [];
+
+// 1 · GANCHO / PORTADA: lo que subo aquí (reels) también está en la web ------------------
+ESC.push({
+  id: 's1_gancho', cola: .4,
+  frase: 'Todo lo que subo aquí, también lo tienes en mi web.',
+  claves: { aqui: 'aquí', tienes: 'tienes', web: 'web' },
+  html: () => aula('s1_a', { vista: 'aula' }) +
+    maestro('s1_m', 'saludo', 250, 1545, 640) +
+    O('s1_tel', 760, 1150, movil('s1_mv', reelsUI('s1') + `<div id="s1_web" style="position:absolute;inset:0">${webUI('s1w')}</div>`, 330)) +
+    [0, 1, 2].map(i => O('s1_sp' + i, [600, 930, 905][i], [830, 900, 1420][i], sparkle([C.yellow, C.cream, C.mint][i], 1.1))).join('') +
+    pizShadow('s1_ps', 540, 1600, 120) + O('s1_piz', 540, 1600 - PIZ_FEET(120), piz('s1_p', 120)) +
+    O('s1_label', 540, 200, 'LA PIZARRA DE NICO', 'label') +
+    O('s1_card', 528, 455, `Todo lo que subo ${hl('s1_h1', 'aquí')},<br>también lo tienes<br>en mi ${hl('s1_h2', 'web')}.`, 'card', 'font-size:64px;padding:36px 40px 42px'),
+  draw(t, D, K) {
+    drawAula('s1_a', t, GT);
+    S('s1_label', sway(t, 1, .5));
+    S('s1_card', breathe(t, .01, .6), sway(t, .5, .35, 1));
+    HL('s1_h1', t, K.aqui, C.coral, .16); HL('s1_h2', t, K.web, C.gold, .2);
+    setMaestro('s1_m', t, pulse(t, K.web, .03, .4));
+    S('s1_tel', { r: 4 }, bob(t, 8, .5), pulse(t, .12, .06, .35), pulse(t, K.web, .07, .45), shake(t, K.aqui, 4, .5));
+    [0, 1, 2, 3, 4, 5].forEach(i => S('s1_r' + i, pulse(t, .08 + i * .04, .16, .35), pulse(t, K.aqui + i * .06, .1, .35)));
+    // al decir «web», la pantalla pasa de los reels a la web (cortinilla de arriba abajo)
+    const w = eInOut(pr(t, K.web - .15, .45));
+    G('s1_web').style.clipPath = `inset(0 0 ${(100 - 100 * w).toFixed(2)}% 0)`;
+    [0, 1, 2].forEach(i => S('s1_sp' + i, E(t, K.web + .1 + i * .08, 'pop', .45), { r: 90 * t }, breathe(t, .15, 1.3, i)));
+    setPiz('s1_p', t, { look: [8, -4], armR: t > K.web ? -100 - 14 * Math.sin(TAU * 2 * t) : -20, mouth: 1, ph: .6 });
+    S('s1_piz', bob(t, 4, .9), hop(t, .2, 34, .35), hop(t, K.web + .1, 40, .4));
+  }
+});
+
+// 2 · FICHAS (escena 3D de Blender: caen las fichas y la flecha dorada las descarga) ---------
+ESC.push({
+  id: 's2_fichas', cola: .4,
+  frase: 'Fichas para el aula, listas para descargar e imprimir.',
+  claves: { fichas: 'Fichas', aula: 'aula', descargar: 'descargar', imprimir: 'imprimir' },
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s2_v', 'blender/fichas.webm')}</div>` +
+    kw('s2_k1', 540, 290, 'Fichas', C.yellow, 132) +
+    O('s2_k2', 540, 420, 'para el aula', 'pill', `background:${C.cream}`) +
+    O('s2_d', 330, 560, `<span style="display:inline-flex;align-items:center;gap:12px">${flechaAbajo(C.dark, 30)}descargar</span>`, 'pill', `background:${C.mint}`) +
+    O('s2_i', 750, 560, `<span style="display:inline-flex;align-items:center;gap:12px">${impresora(40)}imprimir</span>`, 'pill', `background:${C.blue}`) +
+    pizShadow('s2_ps', 170, 1600, 130) + O('s2_piz', 170, 1600 - PIZ_FEET(130), piz('s2_p', 130)),
+  draw(t, D, K) {
+    setVideo('s2_v', clipFichas());
+    KW('s2_k1', t, K.fichas, C.yellow, sway(t, 1.2, .6));
+    S('s2_k2', E(t, K.aula - .1, 'up', .45), bob(t, 3, .8));
+    S('s2_d', E(t, K.descargar - .1, 'pop', .5), bob(t, 5, .8), pulse(t, K.descargar + .5, .08, .35));
+    S('s2_i', E(t, K.imprimir - .1, 'pop', .5), bob(t, 5, .8, 1));
+    setPiz('s2_p', t, { look: [8, -2], wow: t > K.descargar && t < K.descargar + 1 ? 1 : 0, armR: -60 - 20 * Math.sin(TAU * 1.5 * t), ph: 1.1 });
+    S('s2_piz', E(t, .1, 'up', .5), bob(t, 4, .9), hop(t, K.descargar, 34, .35), hop(t, K.imprimir, 28, .35));
+    S('s2_ps', { o: pr(t, .1, .3) });
+  }
+});
+
+// 3 · UNA ZONA PARA CADA MATERIA ------------------------------------------------------------
+ESC.push({
+  id: 's3_zonas', cola: .4,
+  frase: 'Hay una zona para cada materia: Lengua, Matemáticas y Conocimiento del medio.',
+  claves: { zona: 'zona', lengua: 'Lengua', mates: 'Matemáticas', medio: 'Conocimiento' },
+  html: () => aula('s3_a', { vista: 'aula' }) +
+    O('s3_tel', 650, 900, movil('s3_mv', webUI('s3'), 470)) +
+    maestro('s3_m', 'explica', 200, 1545, 620) +
+    O('s3_k', 540, 250, 'una zona para cada materia', 'pill', `background:${C.gold};font-size:38px`) +
+    [0, 1, 2].map(i => O('s3_sp' + i, 930, [700, 880, 1060][i], sparkle(MAT[i][0], 1))).join('') +
+    pizShadow('s3_ps', 900, 1600, 120) + O('s3_piz', 900, 1600 - PIZ_FEET(120), piz('s3_p', 120)),
+  draw(t, D, K) {
+    drawAula('s3_a', t, GT);
+    S('s3_tel', E(t, .02, 'up', .55), { r: -2 }, bob(t, 6, .5));
+    setMaestro('s3_m', t, E(t, .1, 'left', .55));
+    S('s3_k', E(t, K.zona - .1, 'down', .5), bob(t, 3, .7));
+    const kk = [K.lengua, K.mates, K.medio];
+    [0, 1, 2].forEach(i => {
+      S('s3_z' + i, E(t, kk[i] - .1, 'pop', .5), pulse(t, kk[i] + .3, .05, .35));
+      G('s3_ring' + i).style.opacity = t > kk[i] && t < (kk[i + 1] || D) ? .5 + .5 * Math.abs(Math.sin(TAU * 1.5 * t)) : 0;
+      S('s3_sp' + i, E(t, kk[i], 'pop', .45), { r: 120 * t }, X(t, kk[i] + .9, .3));
+    });
+    setPiz('s3_p', t, { look: [-8, -6], armL: 80 + 16 * Math.sin(TAU * 2 * t), mouth: .9, ph: 2.2 });
+    S('s3_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, K.lengua, 26, .3), hop(t, K.mates, 26, .3), hop(t, K.medio, 30, .35));
+    S('s3_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 4 · ENTRAS, ELIGES Y DESCARGAS ---------------------------------------------------------------
+ESC.push({
+  id: 's4_descarga', cola: .4,
+  frase: 'Entras, eliges la que te interesa y descargas la ficha.',
+  claves: { entras: 'Entras', eliges: 'eliges', descargas: 'descargas', ficha: 'ficha' },
+  html: () => aula('s4_a', { vista: 'aula' }) +
+    O('s4_tel', 380, 860, movil('s4_mv', webUI('s4'), 430)) +
+    pj('s4_na', 'nina_mira', 830, 1545, 560) + pj('s4_na2', 'nina_feliz', 830, 1545, 560) +
+    O('s4_hoja', 0, 0, sheet('s4_sh', { w: 170 })) +
+    O('s4_cur', 0, 0, cursor()) +
+    O('s4_ring', 0, 0, `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="${C.yellow}" stroke-width="8"/></svg>`) +
+    O('s4_k', 540, 250, 'descargas la ficha', 'pill', `background:${C.mint}`) +
+    pizShadow('s4_ps', 560, 1610, 110) + O('s4_piz', 560, 1610 - PIZ_FEET(110), piz('s4_p', 110)),
+  draw(t, D, K) {
+    drawAula('s4_a', t, GT);
+    S('s4_tel', E(t, K.entras - .15, 'zoom', .5), { r: 2 }, bob(t, 6, .5), pulse(t, K.entras + .2, .04, .3));
+    // cursor: entra, toca la web; luego elige «Matemáticas» y toca su botón de descarga
+    const p1 = eInOut(pr(t, K.entras - .2, .4)), p2 = eInOut(pr(t, K.eliges - .25, .45)), p3 = eInOut(pr(t, K.descargas - .3, .35));
+    const cx = lerp(lerp(lerp(700, 420, p1), 360, p2), 520, p3), cy = lerp(lerp(lerp(1250, 700, p1), 880, p2), 880, p3);
+    const tap = [K.entras + .2, K.eliges + .2, K.descargas].some(k => t > k && t < k + .15);
+    S('s4_cur', { x: cx, y: cy, s: tap ? .85 : 1, o: t > K.entras - .2 ? 1 - pr(t, K.ficha + .3, .3) : 0 });
+    const rk = t > K.descargas ? K.descargas : t > K.eliges + .2 ? K.eliges + .2 : K.entras + .2, rp = pr(t, rk, .5);
+    S('s4_ring', { x: cx - 30, y: cy - 40, s: .3 + 1.1 * rp, o: rp > 0 && rp < 1 ? 1 - rp : 0 });
+    [0, 1, 2].forEach(i => S('s4_z' + i, i === 1 ? pulse(t, K.eliges + .2, .08, .4) : { o: t > K.eliges + .2 ? .55 : 1 }));
+    G('s4_ring1').style.opacity = t > K.eliges + .2 ? .5 + .5 * Math.abs(Math.sin(TAU * 1.5 * t)) : 0;
+    S('s4_dl1', pulse(t, K.descargas, .3, .4));
+    // la ficha sale del móvil y vuela a las manos de la niña
+    const hp = pr(t, K.descargas + .1, .7), he = eInOut(hp);
+    S('s4_hoja', { x: lerp(470, 800, he), y: lerp(880, 1100, he) - 260 * Math.sin(Math.PI * hp), r: lerp(-10, 8, he), s: lerp(.5, 1, eOut(hp)), o: t > K.descargas + .1 ? 1 : 0 }, t > K.descargas + .8 ? bob(t, 4, .7) : {});
+    const ok = K.descargas + .75;
+    setPj('s4_na', t, 0, E(t, .05, 'right', .5), poseOn(t, 0, ok)); setPj('s4_na2', t, 0, poseOn(t, ok), hop(t, ok, 24, .4));
+    S('s4_k', E(t, K.descargas - .1, 'down', .5), bob(t, 3, .7));
+    setPiz('s4_p', t, { look: [t > K.descargas ? 8 : -8, -6], wow: t > ok && t < ok + 1 ? 1 : 0, ph: 1.7 });
+    S('s4_piz', E(t, .2, 'up', .5), bob(t, 4, .9), hop(t, ok, 36, .4));
+    S('s4_ps', { o: pr(t, .2, .3) });
+  }
+});
+
+// 5 · GRATIS Y SIN REGISTRARSE -------------------------------------------------------------------
+ESC.push({
+  id: 's5_gratis', cola: .4,
+  frase: 'Es gratis y no hace falta registrarse.',
+  claves: { gratis: 'gratis', falta: 'no hace falta', registrarse: 'registrarse' },
+  html: () => aula('s5_a', { vista: 'aula' }) +
+    pj('s5_na', 'nina_saluda', 250, 1545, 560) + pj('s5_no', 'nino_saluda', 830, 1545, 560) +
+    O('s5_form', 540, 860, formulario('s5_f')) +
+    kw('s5_k', 540, 300, 'Gratis', C.yellow, 150) +
+    [0, 1, 2, 3].map(i => O('s5_st' + i, [230, 850, 300, 790][i], [260, 270, 430, 440][i], star([C.yellow, C.mint, C.coral, C.blue][i], .9))).join('') +
+    pizShadow('s5_ps', 540, 1600, 130) + O('s5_piz', 540, 1600 - PIZ_FEET(130), piz('s5_p', 130)),
+  draw(t, D, K) {
+    drawAula('s5_a', t, GT);
+    S('s5_k', E(t, K.gratis - .05, 'stamp', .4), sway(t, 1.5, .7));
+    [0, 1, 2, 3].forEach(i => S('s5_st' + i, E(t, K.gratis + .2 + i * .07, 'pop', .45), { r: 80 * t + i * 30 }, breathe(t, .12, 1.3, i)));
+    S('s5_form', E(t, K.falta - .25, 'up', .5), { r: -3 }, bob(t, 5, .6), shake(t, K.registrarse + .15, 6, .5));
+    drawP('s5_f_x', eOut(pr(t, K.registrarse, .35)));
+    setPj('s5_na', t, 0, E(t, .05, 'left', .5), hop(t, K.gratis + .1, 30, .4));
+    setPj('s5_no', t, 1, E(t, .1, 'right', .5), hop(t, K.gratis + .2, 30, .4), hop(t, K.registrarse + .4, 24, .4));
+    setPiz('s5_p', t, { armL: 95 + 14 * Math.sin(TAU * 2.2 * t), armR: -95 - 14 * Math.sin(TAU * 2.2 * t), mouth: 1.1, ph: .9 });
+    S('s5_piz', E(t, .2, 'up', .5), bob(t, 4, .9), hop(t, K.gratis, 44, .4));
+    S('s5_ps', { o: pr(t, .2, .3) });
+  }
+});
+
+// 6 · INSTALARLA: ábrela en el móvil y pulsa «Añadir a pantalla de inicio» → entra la escena 3D ----
+ESC.push({
+  id: 's6_instalar', cola: .4,
+  frase: '¿Quieres tenerla siempre a mano? Ábrela en el móvil y pulsa «Añadir a pantalla de inicio».',
+  claves: { mano: 'siempre a mano', abrela: 'Ábrela', pulsa: 'pulsa', anadir: 'Añadir', inicio: 'inicio' },
+  html: () => aula('s6_a', { vista: 'cerca' }) +
+    maestro('s6_m', 'bienvenida', 300, 1545, 640) +
+    kw('s6_k', 540, 300, 'Siempre a mano', C.coral, 96) +
+    O('s6_tel', 600, 920, movil('s6_mv', webUI('s6') + menuUI('s6'), 470)) +
+    O('s6_cur', 0, 0, cursor()) +
+    `<div id="s6_vw" style="position:absolute;inset:0;background:${C.bg};opacity:0">${video3d('s6_v', 'blender/movil.webm')}</div>` +
+    pizShadow('s6_ps', 900, 1600, 120) + O('s6_piz', 900, 1600 - PIZ_FEET(120), piz('s6_p', 120)),
+  draw(t, D, K) {
+    drawAula('s6_a', t, GT);
+    KW('s6_k', t, K.mano, C.coral, sway(t, 1.2, .6), X(t, K.abrela + .2, .25));
+    setMaestro('s6_m', t, E(t, .05, 'left', .55), X(t, K.abrela, .3));
+    S('s6_tel', E(t, K.abrela - .1, 'up', .55), bob(t, 5, .5), { y: -90 * eInOut(pr(t, K.abrela + .1, .5)) });
+    const mp = eBack(pr(t, K.pulsa - .1, .5));
+    S('s6_menu', { y: t < K.pulsa - .1 ? 600 : 600 * (1 - mp) });
+    const add = G('s6_add'); add.style.background = t > K.anadir ? C.yellow : 'transparent';
+    S('s6_add', pulse(t, K.anadir, .08, .4));
+    const cp = eInOut(pr(t, K.pulsa - .1, .45));
+    S('s6_cur', { x: lerp(900, 560, cp), y: lerp(1500, 1170, cp), s: t > K.anadir && t < K.anadir + .15 ? .85 : 1, o: t > K.pulsa - .1 ? 1 - pr(t, K.inicio + .3, .2) : 0 });
+    // entra la escena 3D (el móvil con la pantalla de inicio): zoom a través de la pantalla
+    const v0 = K.inicio + .35;
+    setVideo('s6_v', clipMovil());
+    S('s6_vw', { o: pr(t, v0 - .1, .25), s: 1.25 - .25 * eOut(pr(t, v0 - .1, .5)) });
+    setPiz('s6_p', t, { look: [-8, -6], wow: t > K.anadir && t < K.anadir + .9 ? 1 : 0, ph: .3 });
+    S('s6_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, K.anadir, 34, .4));
+    S('s6_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 7 · Y YA LA TIENES COMO UNA APP (sigue la escena 3D: el icono NV aterriza) --------------------------
+ESC.push({
+  id: 's7_app', cola: .4,
+  frase: 'Y ya la tienes como una app.',
+  claves: { tienes: 'tienes', app: 'app' },
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s7_v', 'blender/movil.webm')}</div>` +
+    [0, 1, 2, 3, 4].map(i => O('s7_sp' + i, [300, 760, 250, 800, 540][i], [620, 640, 1260, 1240][i] || 470, sparkle([C.yellow, C.cream, C.mint, C.yellow, C.coral][i], 1.2))).join('') +
+    kw('s7_k', 540, 300, 'Como una app', C.yellow, 104) +
+    pizShadow('s7_ps', 170, 1600, 130) + O('s7_piz', 170, 1600 - PIZ_FEET(130), piz('s7_p', 130)),
+  draw(t, D, K) {
+    setVideo('s7_v', clipMovil());
+    KW('s7_k', t, K.app - .05, C.yellow, sway(t, 1.4, .7));
+    [0, 1, 2, 3, 4].forEach(i => S('s7_sp' + i, E(t, K.app + .05 + i * .07, 'pop', .45), { r: 100 * t + 20 * i }, breathe(t, .15, 1.4, i)));
+    setPiz('s7_p', t, { look: [9, -6], armR: -100 - 16 * Math.sin(TAU * 2.4 * t), wow: t > K.app && t < K.app + .8 ? 1 : 0, mouth: 1.1, ph: 1.3 });
+    S('s7_piz', bob(t, 4, .9), hop(t, K.app + .05, 46, .4));
+  }
+});
+
+// 8 · MATERIAL NUEVO CADA SEMANA -----------------------------------------------------------------
+ESC.push({
+  id: 's8_semana', cola: .4,
+  frase: 'Voy subiendo material nuevo cada semana.',
+  claves: { subiendo: 'subiendo', nuevo: 'nuevo', semana: 'cada semana' },
+  html: () => aula('s8_a', { vista: 'aula' }) +
+    maestro('s8_m', 'libro', 230, 1545, 640) +
+    O('s8_cal', 720, 760, calendario('s8_c')) +
+    [0, 1, 2].map(i => O('s8_f' + i, 720 + [-40, 30, -10][i], 1200 - i * 22, sheet('s8_fs' + i, { w: 150 }))).join('') +
+    O('s8_n', 860, 1060, 'nuevo', 'pill', `background:${C.coral};color:${C.cream}`) +
+    kw('s8_k', 540, 300, 'Cada semana', C.mint, 110) +
+    pizShadow('s8_ps', 520, 1610, 110) + O('s8_piz', 520, 1610 - PIZ_FEET(110), piz('s8_p', 110)),
+  draw(t, D, K) {
+    drawAula('s8_a', t, GT);
+    setMaestro('s8_m', t, E(t, .05, 'left', .55));
+    S('s8_cal', E(t, .1, 'drop', .7), { r: 3 }, sway(t, 1.5, .5));
+    // se pasan las hojas del calendario y cae una ficha nueva por cada semana
+    const fl = [K.subiendo - .1, K.nuevo - .1, K.semana];
+    [0, 1, 2].forEach(i => {
+      const p = pr(t, fl[i], .35);
+      S('s8_c_h' + i, { sy: p < .5 ? 1 - 2 * eInOut(p) : .001, o: p >= .5 ? 0 : 1 });
+      S('s8_f' + i, E(t, fl[i] + .25, 'drop', .6), { r: [-8, 6, -3][i] });
+    });
+    S('s8_n', E(t, K.nuevo - .05, 'stamp', .4), { r: 8 }, bob(t, 4, .8));
+    KW('s8_k', t, K.semana, C.mint, sway(t, 1.2, .6));
+    setPiz('s8_p', t, { look: [8, -8], armR: -80 - 12 * Math.sin(TAU * 2 * t), ph: 2.6 });
+    S('s8_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, K.nuevo, 30, .35), hop(t, K.semana + .2, 30, .35));
+    S('s8_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 9 · EL ENLACE ESTÁ EN MI PERFIL ------------------------------------------------------------------
+ESC.push({
+  id: 's9_perfil', cola: .4,
+  frase: 'El enlace está en mi perfil.',
+  claves: { enlace: 'enlace', perfil: 'perfil' },
+  html: () => aula('s9_a', { vista: 'cerca' }) +
+    O('s9_card', 540, 720, perfil('s9')) +
+    maestro('s9_m', 'explica', 250, 1545, 600) +
+    svgFull(arrow('s9_ar', 790, 1330, 920, 1150, 860, 960, C.yellow, 10)) +
+    kw('s9_k', 540, 300, 'En mi perfil', C.yellow, 104) +
+    pizShadow('s9_ps', 820, 1600, 130) + O('s9_piz', 820, 1600 - PIZ_FEET(130), piz('s9_p', 130)),
+  draw(t, D, K) {
+    drawAula('s9_a', t, GT);
+    S('s9_card', E(t, .02, 'zoom', .5), breathe(t, .008, .6));
+    S('s9_link', pulse(t, K.enlace, .1, .45), t > K.enlace + .4 ? pulse(t, K.perfil + .3, .06, .4) : {});
+    arrowAt('s9_ar', t, K.enlace, .5);
+    setMaestro('s9_m', t, E(t, .1, 'left', .55));
+    KW('s9_k', t, K.perfil - .05, C.yellow, sway(t, 1.2, .6));
+    setPiz('s9_p', t, { look: [-6, -9], armL: 110 + 10 * Math.sin(TAU * 2 * t), ph: .2 });
+    S('s9_piz', E(t, .2, 'up', .5), bob(t, 4, .9), hop(t, K.enlace, 30, .35));
+    S('s9_ps', { o: pr(t, .2, .3) });
+  }
+});
+
+// 10 · CIERRE: pregunta + la web en grande hasta el final ---------------------------------------------
+ESC.push({
+  id: 's10_cierre', cola: 1.8,
+  frase: '¿Qué ficha te gustaría que preparase? Te leo en comentarios.',
+  claves: { ficha: 'ficha', preparase: 'preparase', leo: 'Te leo', comentarios: 'comentarios' },
+  html: () => aula('s10_a', { vista: 'aula' }) +
+    [0, 1, 2].map(i => O('s10_f' + i, [370, 516, 662][i], 790, sheet('s10_fs' + i, { w: 150 }))).join('') +
+    O('s10_q', 528, 300, `¿Qué ${hl('s10_hf', 'ficha')} te gustaría<br>que preparase?`, 'card', 'font-size:52px;padding:22px 34px 28px;width:760px') +
+    O('s10_card', 516, 600, `<div class="web">${globo()}<div class="url" id="s10_url">lapizarradenico.netlify.app${U('s10_url')}</div></div>`) +
+    [[640, 1070, C.mint], [800, 1000, C.blue], [880, 1170, C.yellow]].map(([x, y, c], i) => O('s10_b' + i, x, y, `<svg width="120" height="110" viewBox="-6 -6 108 100">${bubbleIcon(0, 0, 1, c)}</svg>`)).join('') +
+    O('s10_cm', 760, 1310, 'Te leo en comentarios', 'pill', `background:${C.coral};color:${C.cream};font-size:32px`) +
+    maestro('s10_m', 'bienvenida', 250, 1545, 600) +
+    pizShadow('s10_ps', 610, 1610, 120) + O('s10_piz', 610, 1610 - PIZ_FEET(120), piz('s10_p', 120)),
+  draw(t, D, K) {
+    drawAula('s10_a', t, GT);
+    S('s10_q', E(t, .02, 'down', .5), breathe(t, .008, .6));
+    HL('s10_hf', t, K.ficha, C.coral, .16);
+    S('s10_card', E(t, .25, 'zoom', .55), pulse(t, K.preparase + .3, .05, .45), breathe(t, .008, .6));
+    const u = G('s10_url_u'); u.style.stroke = C.gold; drawP('s10_url_u', eOut(pr(t, .6, .6)));
+    [0, 1, 2].forEach(i => S('s10_f' + i, E(t, .6 + i * .1, 'up', .5), { r: [-14, 0, 14][i], y: 60 }, bob(t, 4, .6, i)));
+    [0, 1, 2].forEach(i => S('s10_b' + i, E(t, K.comentarios + i * .15, 'pop', .5), bob(t, 7, .7, i), sway(t, 6, .8, i)));
+    S('s10_cm', E(t, K.leo - .1, 'up', .5), bob(t, 4, .9));
+    setMaestro('s10_m', t, E(t, .05, 'left', .55), pulse(t, K.leo, .03, .4));
+    setPiz('s10_p', t, { look: [6, -8], armR: -110 + 22 * Math.sin(TAU * 2 * t), armL: t > K.comentarios ? 95 + 12 * Math.sin(TAU * 2.2 * t) : 0, mouth: 1.1, ph: .4 });
+    S('s10_piz', E(t, .4, 'drop', .8), bob(t, 4, .8), hop(t, K.comentarios + .2, 40, .45));
+    S('s10_ps', { o: pr(t, .6, .3) });
+  }
+});
+
+// =====================================================================
+//  Transición de entrada de cada escena y efectos de sonido (con su golpe de cámara)
+//  trans: 'cut' corte seco · 'whip' barrido lateral · 'zoom' acercamiento
+//  sfx: [instante desde el inicio de la escena, tipo, duración]
+// =====================================================================
+const EXTRA = {
+  s1_gancho: { trans: 'cut', sfx: K => [[.1, 'whoosh'], [.15, 'pop'], [.3, 'pop'], [K.aqui, 'pop'], [K.web - .15, 'swish'], [K.web, 'ding'], [K.web + .15, 'sparkle']] },
+  s2_fichas: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [.25, 'paper'], [.55, 'paper'], [K.fichas, 'pop'], [K.aula, 'pop'], [K.descargar - .1, 'pop'], [K.descargar, 'boing'], [K.imprimir - .1, 'pop'], [K.imprimir + .2, 'paper']] },
+  s3_zonas: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.zona - .1, 'swish'], [K.lengua, 'pop'], [K.mates, 'pop'], [K.medio, 'pop'], [K.medio + .3, 'sparkle']] },
+  s4_descarga: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.entras + .2, 'pop'], [K.eliges + .2, 'pop'], [K.descargas, 'ding'], [K.descargas + .15, 'swish'], [K.descargas + .75, 'paper'], [K.ficha + .2, 'sparkle']] },
+  s5_gratis: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.gratis, 'stamp'], [K.gratis + .25, 'sparkle'], [K.falta - .25, 'swish'], [K.registrarse, 'scribble', .35], [K.registrarse + .4, 'boing']] },
+  s6_instalar: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.mano, 'pop'], [K.abrela - .1, 'swish'], [K.pulsa - .1, 'swish'], [K.anadir, 'pop'], [K.inicio + .25, 'whoosh']] },
+  s7_app: { trans: 'cut', sfx: K => [[K.app - .1, 'pop'], [K.app, 'ding'], [K.app + .1, 'sparkle']] },
+  s8_semana: { trans: 'whip', sfx: K => [[0, 'whoosh'], [.1, 'fall'], [K.subiendo - .1, 'paper'], [K.nuevo - .1, 'paper'], [K.nuevo - .05, 'stamp'], [K.semana, 'paper'], [K.semana + .1, 'pop']] },
+  s9_perfil: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [.05, 'pop'], [K.enlace, 'ding'], [K.enlace + .1, 'swish'], [K.perfil - .05, 'pop']] },
+  s10_cierre: { trans: 'whip', sfx: K => [[0, 'whoosh'], [.05, 'pop'], [K.ficha, 'pop'], [.25, 'pop'], [.6, 'paper'], [K.leo - .1, 'pop'], [K.comentarios, 'pop'], [K.comentarios + .15, 'pop'], [K.comentarios + .3, 'pop'], [K.comentarios + .4, 'ding']] },
+};
+// Si una escena no está en DURACIONES, se quita
+for (let i = ESC.length - 1; i >= 0; i--) if (!(ESC[i].id in window.DURACIONES)) ESC.splice(i, 1);
+ESC.forEach(sc => Object.assign(sc, EXTRA[sc.id] || { trans: 'cut', sfx: () => [] }));
+const PUNCH = { stamp: [.05, 14], pop: [.028, 0], ding: [.012, 0], boing: [.015, 0] };  // [zoom, temblor] de cámara
+
+// =====================================================================
+//  Tiempos, montaje y render
+// =====================================================================
+const silabas = s => (s.toLowerCase().match(/[aeiouáéíóúü]+/g) || []).length;
+// Instante (desde el inicio de la escena) en que se dice la palabra que empieza en el carácter i
+function momento(sc, i) {
+  const frac = silabas(sc.frase.slice(0, i)) / Math.max(1, silabas(sc.frase));
+  const tr = (window.VOZ || {})[sc.id];
+  if (!tr || !tr.length) return .15 + frac * (sc.D - .15 - sc.cola);
+  const tot = tr.reduce((s, [a, b]) => s + (b - a), 0);
+  let obj = frac * tot;
+  for (const [a, b] of tr) { if (obj <= b - a) return a + obj; obj -= b - a; }
+  return tr[tr.length - 1][1];
+}
+function calcTimes() {
+  let acc = 0;
+  for (const sc of ESC) {
+    sc.D = Number(window.DURACIONES[sc.id]);
+    sc.T0 = acc; acc += sc.D; sc.K = {};
+    for (const k in sc.claves) {
+      const ov = (window.CLAVES[sc.id] || {})[k];
+      sc.K[k] = typeof ov === 'number' ? ov : momento(sc, Math.max(0, sc.frase.indexOf(sc.claves[k])));
+    }
+  }
+  window.DURACION_TOTAL = acc;
+  for (const sc of ESC) sc.EV = sc.sfx(sc.K, sc.D).map(([t, tipo, dur = 0]) => ({ t, tipo, dur }));
+  window.EVENTOS = ESC.flatMap(sc => sc.EV.map(e => ({ t: +(sc.T0 + e.t).toFixed(3), tipo: e.tipo, dur: +e.dur.toFixed(3) })))
+    .filter(e => e.t >= 0 && e.t < acc).sort((a, b) => a.t - b.t);
+  window.TABLA_TIEMPOS = ESC.map(sc => ({ escena: sc.id, inicio: +sc.T0.toFixed(2), dur: sc.D,
+    claves: Object.fromEntries(Object.entries(sc.K).map(([k, v]) => [k, +(sc.T0 + v).toFixed(2)])) }));
+}
+function build() {
+  document.getElementById('stage').innerHTML =
+    ESC.map(sc => `<div class="scene" id="sc_${sc.id}">${sc.html()}</div>`).join('') +
+    O('nv', 977, 1620, `<img src="assets/logo_nv.png" alt="NV">`, 'nv');
+  document.getElementById('nv').style.zIndex = 100;   // la marca NV siempre por encima
+}
+// Cámara: acercamiento lento durante la escena + golpe (zoom y temblor) en cada efecto
+function camara(sc, tl) {
+  let z = 1 + .03 * eInOut(cl(tl / sc.D)), x = 0, y = 0;
+  for (const e of sc.EV) {
+    const k = PUNCH[e.tipo], tau = tl - e.t; if (!k || tau < 0 || tau > .8) continue;
+    z += k[0] * Math.exp(-9 * tau) * Math.sin(Math.min(Math.PI / 2, tau * 40));
+    x += k[1] * Math.exp(-9 * tau) * Math.sin(70 * tau); y += k[1] * .7 * Math.exp(-9 * tau) * Math.cos(55 * tau);
+  }
+  return { s: z, x, y };
+}
+const OV = .16; // solape de las transiciones
+function renderAt(t) {
+  GT = t;
+  ESC.forEach((sc, i) => {
+    const tl = t - sc.T0, last = i === ESC.length - 1, el = G('sc_' + sc.id);
+    const next = ESC[i + 1], inOv = sc.trans === 'cut' ? 0 : OV, outOv = next && next.trans !== 'cut' ? OV : 0;
+    const vis = tl >= -inOv && (last || tl < sc.D + outOv);
+    if (!vis) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    let st = {}, blur = 0;
+    // Entrada
+    if (tl < OV && sc.trans !== 'cut') {
+      const p = eOut(pr(tl, -OV, 2 * OV));
+      if (sc.trans === 'whip') { st = { x: 1080 * (1 - p) }; blur = 16 * Math.sin(Math.PI * p); }
+      if (sc.trans === 'zoom') st = { s: .82 + .18 * p, o: cl(p * 1.6) };
+    }
+    // Salida (según cómo entra la siguiente)
+    if (next && tl > sc.D - OV && next.trans !== 'cut') {
+      const p = eInOut(pr(tl, sc.D - OV, 2 * OV));
+      if (next.trans === 'whip') { st = { x: -1080 * p }; blur = 16 * Math.sin(Math.PI * p); }
+      if (next.trans === 'zoom') st = { s: 1 + .45 * p, o: 1 - p };
+    }
+    S('sc_' + sc.id, st, camara(sc, tl));
+    el.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
+    el.style.zIndex = i;
+    sc.draw(tl, sc.D, sc.K);
+  });
+}
+calcTimes(); build(); renderAt(0);
+window.renderAt = renderAt;
+window.listo = Promise.all([...[...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })),
+  ...[...document.querySelectorAll('video')].map(v => v.readyState >= 2 ? 1 : new Promise(r => { v.onloadeddata = v.onerror = r; }))]);
+
+// Vista previa: ?play reproduce en tiempo real, ?t=12.3 congela un instante
+const q = new URLSearchParams(location.search);
+if (q.has('t')) renderAt(parseFloat(q.get('t')));
+if (q.has('play')) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DURACION_TOTAL); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>
