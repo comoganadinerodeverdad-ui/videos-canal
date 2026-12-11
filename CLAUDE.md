@@ -122,6 +122,11 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
   segundo 0, que la música queda claramente por debajo, que el pico de volumen no pasa de −1 dB, que ninguna imagen
   está quieta 2 s o más y que la marca NV es visible en todos los fotogramas.
 
+## Plan de mejoras (LEER AL EMPEZAR CADA REEL)
+- Está en `PLAN_MEJORAS.md`: imágenes que Nico va pidiendo a Gemini, mejoras que hago yo y análisis de datos.
+- Regla de fondo: **no perder nunca la identidad de Nico** (su avatar, su voz tal cual, su marca, Pizarrín, su tono).
+- Cuando lleguen imágenes nuevas de Gemini, aplícalas como dice el plan y marca la fila como «hecho».
+
 ## Flujo con el asistente de publicación (LEER SIEMPRE AL EMPEZAR)
 Nico solo te manda el **audio**. El guion y todo lo demás ya están en la cola.
 1. Lee `produccion/COLA.md` en la rama `entregas` (https://github.com/comoganadinerodeverdad-ui/videos-canal/blob/entregas/produccion/COLA.md).

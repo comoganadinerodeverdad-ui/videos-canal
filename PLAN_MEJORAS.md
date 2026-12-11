@@ -1,0 +1,40 @@
+# Plan de mejoras de los reels (acordado con Nico, 11-dic)
+
+**Regla de fondo: no perder nunca la identidad de Nico.** Mismo avatar, misma voz tal cual, misma marca (verde,
+dorado, crema, Lora/Poppins, logo NV, Pizarrín), mismo tono de maestro. Las mejoras se suman a lo aprobado; no lo sustituyen.
+Cada mejora nueva se prueba primero en un reel y se queda en el estándar (CLAUDE.md) solo si a Nico le gusta.
+
+## 1. Imágenes que Nico pide a Gemini (él las va mandando)
+Siempre en una hoja 2×2 sobre fondo blanco liso, mismo estilo 3D, sin texto, adjuntando la imagen del personaje o del aula.
+
+| # | Petición | Estado | Qué haré con ella |
+|---|---|---|---|
+| 1 | Cabeza del avatar de frente: boca cerrada, entreabierta, muy abierta y ojos cerrados | pendiente | Boca que se mueve con la voz y parpadeo en las poses de frente. Antes, comprobar que las 4 cabezas coinciden en tamaño y posición; si no, pedir otra versión |
+| 2 | Avatar: con un móvil hacia la cámara, señalando arriba, pensando, celebrando | pendiente | Recortar con `recortar2.py` (umbral estricto: viste de blanco) y añadir a `POSES2` |
+| 3 | Niño y niña: levantando la mano, mirando una tableta con sorpresa, pensando, saltando | pendiente | Igual: recortes nuevos para cada niño |
+| 4 | Fondos 9:16 sin personas ni texto: rincón de lectura, pasillo, patio y mesa de maestro en casa | pendiente | Nuevas vistas como `aula(...)`, con franja oscura arriba y deriva lenta; un sitio distinto por reel según el guion |
+
+Textos exactos para copiar en Gemini: ver el final de este archivo.
+
+## 2. Mejoras que hago yo sin que Nico haga nada
+- **Escenas de Blender:** más cortas y centradas en el momento clave, para llegar a 3 por reel (mínimo siguen siendo 2,
+  repartidas). Renderizar solo los fotogramas que se ven y tandas de 14 fotogramas para no pasar de 9 minutos.
+- **Música:** una melodía y un ritmo distintos en cada reel (semilla, tonalidad y tempo en `musica.py`), siempre suave y propia.
+- **Fondos:** cuando lleguen los de la petición 4, un sitio distinto por reel.
+
+## 3. Datos (cuando Nico diga sí)
+- Leer en vidIQ las estadísticas de los reels publicados (Instagram/TikTok): segundo en que se va la gente, qué gancho
+  funcionó mejor y cuáles se guardan más. Ajustar gancho y ritmo con esos datos.
+
+## Textos para Gemini (listos para copiar)
+PETICIÓN 1 — Que tu personaje hable
+Usa exactamente este personaje (adjunto la imagen). Hazme una hoja 2×2 sobre fondo blanco liso, mismo estilo 3D de dibujos, con SOLO LA CABEZA de frente, idéntica en tamaño, ángulo y posición en las 4 casillas: 1) boca cerrada sonriendo, 2) boca entreabierta hablando, 3) boca muy abierta (como diciendo «a»), 4) ojos cerrados (parpadeo). Sin cuerpo, sin sombras en el suelo, sin texto.
+
+PETICIÓN 2 — Posturas nuevas de tu personaje
+Mismo personaje (adjunto), cuerpo entero, hoja 2×2 sobre fondo blanco liso, sin texto: 1) sujetando un móvil con la pantalla hacia la cámara, 2) señalando hacia arriba con el índice, 3) pensando con la mano en la barbilla, 4) celebrando con los dos brazos arriba.
+
+PETICIÓN 3 — Posturas nuevas de los niños (una hoja por niño, adjunta su imagen)
+Mismo niño o niña, cuerpo entero, hoja 2×2 sobre fondo blanco liso, sin texto: 1) levantando la mano para participar, 2) mirando una tableta con cara de sorpresa, 3) pensando con la mano en la barbilla, 4) saltando de alegría.
+
+PETICIÓN 4 — Fondos nuevos (uno por imagen)
+Mismo estilo 3D de dibujos que esta aula (adjunta aula.jpg), formato vertical 9:16, sin personas y sin texto en ninguna pared ni cartel: a) rincón de lectura con estanterías y cojines, b) pasillo del colegio con percheros, c) patio del colegio de día, d) mesa de trabajo de un maestro en casa por la tarde, con portátil y lámpara.
