@@ -32,6 +32,12 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 La marca de abajo a la derecha es SIEMPRE el símbolo real de su perfil: `produccion/assets/logo_nv.png` (NV con letra con serifa, verde oscuro, sobre círculo dorado, 512 px, fondo transparente).
 Úsalo como imagen (no dibujes «NV» con texto): unos 110 px de diámetro, centrado en (977, 1620), por encima de todo (z-index 100), en todos los fotogramas. Esto sustituye al círculo con «NV» dibujado de CLAUDE.md.
 
+## Documentos primero, vídeo después (regla de Nico, 11-dic)
+Siempre que un reel o carrusel lleve documentos importantes (fichas, guías, análisis de criterio u otro material clave), esos documentos se suben a la web ANTES de publicar la pieza. Nada se publica en redes diciendo «lo puedes ver en la web» si todavía no está en la web.
+- Asistente de publicación: antes de programar o publicar una pieza con documentos, comprueba que ya están en la web publicada; si no, no programa, avisa a Nico y reintenta.
+- Asistente de preparar la web (lunes y jueves 03:07): las fichas de las piezas que se publican en los próximos días van las primeras del lote.
+- Análisis nocturno: al elegir fecha de una pieza con documentos, cuenta con que el lote de la web (lunes o jueves) tiene que haber salido antes. Si no llega, propón otra fecha o un push extra a main, que solo se hace con el «aprobado» de Nico (15 créditos de Netlify).
+
 ## Enlace de la web en pantalla (regla de Nico, 11-dic)
 Cuando el guion diga «lo puedes ver en la web» (frase 11 del reel del 15-dic), muestra en pantalla el texto `lapizarradenico.netlify.app` GRANDE, en una tarjeta crema redondeada con letra Lora grande, bien legible, dentro de las zonas seguras, con entrada animada y sonido, durante toda la frase. Antes de esa frase, no.
 
