@@ -48,9 +48,7 @@
             border-radius: 30px; padding: 26px 30px 30px; font-family: Poppins; font-weight: 600; font-size: 34px;
             line-height: 1.45; color: #F1EAD6; text-align: center; box-shadow: 0 10px 0 #1B261F; }
   .credit .ln { display: block; }
-  .nv { width: 92px; height: 92px; border-radius: 50%; background: #C4A470; border: 4px solid #1B261F;
-        display: flex; align-items: center; justify-content: center; font-family: Lora; font-weight: 700;
-        font-size: 36px; color: #1B261F; box-sizing: border-box; box-shadow: 0 4px 0 #1B261F; }
+  .nv img { display: block; width: 110px; height: 110px; filter: drop-shadow(0 4px 0 #1B261F); }
 </style>
 <script src="tiempos.js"></script>
 <script src="personaje/poses.js"></script>
@@ -179,6 +177,19 @@ function drawAula(id, t, tg) {
   S(id + '_bg', { x: 10 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.015 + .012 * Math.sin(TAU * .05 * tg) });
 }
 
+// ---------- Fondos nuevos (Gemini, 576x1024): rincón de lectura, pasillo, patio y escritorio en casa ----------
+// fondo(id, 'rincon_lectura' | 'pasillo' | 'patio' | 'escritorio_casa', { blur, franja }): a pantalla completa,
+// con deriva lenta (sin pasar del 125 %), desenfoque opcional detrás de los personajes y franja verde arriba si hay texto suelto.
+function fondo(id, nombre, { blur = 0, franja = true } = {}) {
+  const g = 'rgba(45,62,54,';
+  return `<div id="${id}_bg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px">
+      <img src="personaje/fondos/${nombre}.jpg" style="width:100%;height:100%;display:block;${blur ? `filter:blur(${blur}px) brightness(.92)` : ''}"></div>
+    ${franja ? `<div style="position:absolute;inset:0;background:linear-gradient(to bottom, ${g}.92) 0px, ${g}.8) 330px, ${g}0) 640px, rgba(27,38,31,.15) 1920px)"></div>` : ''}`;
+}
+function drawFondo(id, t, tg) {
+  S(id + '_bg', { x: 9 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.045 + .015 * Math.sin(TAU * .05 * tg) });
+}
+
 // ---------- Personajes recortados (alumnos y poses nuevas) -------------
 function pj(id, name, x, feetY, h) {
   return O(id + '_sh', x, feetY, `<div style="width:${h * POSES2[name] * .75}px;height:${h * .05}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
@@ -195,16 +206,30 @@ const poseOn = (t, t0, t1 = 1e9) => ({ o: t >= t0 && t < t1 ? 1 : 0, ...(t >= t0
 // ---------- Maestro (tu personaje) -------------------------------------
 const POSE = { saludo: .522, explica: .508, libro: .549, bienvenida: .665 }; // ancho/alto (las poses nuevas, en POSES2)
 function maestro(id, pose, x, feetY, h = 800) {
+  const r = POSE[pose] || POSES2['maestro_' + pose], w = h * r, c = (window.CARAS || {})[pose];
+  // Poses de frente: capas de boca (habla / abierta) y ojos cerrados encima, que siguen tu voz y parpadean
+  const capas = c ? ['boca_habla', 'boca_abierta', 'ojos_cerrados'].map(n => {
+    const m = PARCHES[n], fw = c.w * w;
+    return `<img id="${id}_${n}" src="personaje/${n}.png" style="position:absolute;left:${(c.x * w + m.x * fw).toFixed(1)}px;top:${(c.y * h + m.y * fw).toFixed(1)}px;width:${(m.w * fw).toFixed(1)}px;opacity:0">`;
+  }).join('') : '';
   return O(id + '_sh', x, feetY, `<div style="width:${h * .42}px;height:${h * .055}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
-    O(id, x, feetY, `<img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${h * (POSE[pose] || POSES2['maestro_' + pose])}px">`, 'cb');
+    O(id, x, feetY, `<div style="position:relative;width:${w}px;height:${h}px"><img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${w}px;display:block">${capas}</div>`, 'cb');
 }
-// Flota suavemente, se balancea y "habla" con la voz
+// Flota suavemente, se balancea y "habla" con la voz: abre la boca según la envolvente y parpadea cada ~3 s
 function setMaestro(id, t, ...extra) {
   const v = voz();
   const fl = 10 * Math.sin(TAU * .55 * t);
   S(id, { y: -14 + fl - 7 * v, sy: 1 + .012 * v, r: 1.2 * Math.sin(TAU * .4 * t) }, ...extra);
   const q = M(...extra);
   S(id + '_sh', { x: q.x, o: q.o * .9, sx: 1 - .1 * (fl + 10) / 20 });
+  const bh = G(id + '_boca_habla');
+  if (bh) {
+    const lv = v * (.55 + .45 * Math.abs(Math.sin(Math.PI * 5.2 * GT)));   // ~5 sílabas por segundo
+    bh.style.opacity = lv > .22 && lv <= .66 ? 1 : 0;
+    G(id + '_boca_abierta').style.opacity = lv > .66 ? 1 : 0;
+    const ph = [...id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 7 * .41, c = (GT + ph) % 3.3;
+    G(id + '_ojos_cerrados').style.opacity = c > 3.17 ? 1 : 0;
+  }
 }
 
 // ---------- Mascota Pizarrín --------------------------------------------
@@ -860,7 +885,8 @@ function calcTimes() {
 function build() {
   document.getElementById('stage').innerHTML =
     ESC.map(sc => `<div class="scene" id="sc_${sc.id}">${sc.html()}</div>`).join('') +
-    O('nv', 977, 1620, 'NV', 'nv');
+    O('nv', 977, 1620, `<img src="assets/logo_nv.png" alt="NV">`, 'nv');
+  document.getElementById('nv').style.zIndex = 100;   // la marca NV siempre por encima
   document.getElementById('nv').style.zIndex = 100;   // la marca NV siempre por encima
 }
 // Cámara: acercamiento lento durante la escena + golpe (zoom y temblor) en cada efecto

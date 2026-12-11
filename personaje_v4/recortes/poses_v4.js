@@ -1,0 +1,2 @@
+// ancho/alto de cada recorte (lo escribe recortar2.py)
+Object.assign(window.POSES2, {"cara_sonrisa": 0.852, "cara_habla": 0.833, "cara_abierta": 0.82, "cara_parpadeo": 0.857, "maestro_movil": 0.602, "maestro_senala": 0.518, "maestro_piensa": 0.388, "maestro_celebra": 0.641, "nino_saluda2": 0.588, "nino_tableta": 0.476, "nino_piensa": 0.468, "nino_salta": 0.683, "nina_saluda2": 0.582, "nina_tableta": 0.546, "nina_piensa": 0.494, "nina_salta": 0.677});

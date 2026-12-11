@@ -60,6 +60,26 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
   más estricto para no comerse la ropa.
 - Para animar personajes nuevos: pídele a Nico hojas de Gemini con 4 poses en cuadrícula 2×2 sobre fondo blanco.
 
+### Versión 4 (11-dic): cara que habla, poses nuevas y fondos nuevos (ya en la plantilla `reel_feedback/`)
+- **Cara que habla y parpadea:** en las poses de frente (saludo, explica, bienvenida, libro, entrega, movil y senala),
+  `maestro()` pone encima tres parches con borde suave: `boca_habla`, `boca_abierta` y `ojos_cerrados`. `setMaestro()`
+  abre la boca según la envolvente de la voz, a un ritmo de unas 5 sílabas por segundo, y parpadea cada ~3,3 s.
+  Solo se cambian la boca y los ojos, para no deformar el pelo ni la silueta de cada pose.
+  - Las posiciones salen de `personaje_v4/` (`ajuste_caras.json` y `parches_caras.json`, obtenidos con
+    `recortar_v4.py`) y se guardan en `personaje/poses.js` (`CARAS` y `PARCHES`).
+  - En sorpresa, celebra y piensa no hay parches: ya tienen su propia expresión.
+- **Poses nuevas del maestro:** movil (enseña un móvil; ideal para reels de la web), senala (señala arriba), piensa y
+  celebra. Si se enseña la web en su móvil, superpón una captura en la pantalla.
+- **Poses nuevas de los alumnos:** nino_/nina_ saluda2, tableta, piensa y salta. Al recortar se borró el logotipo de
+  marca de las tabletas, que quedan en gris liso. Nunca enseñes logotipos de marcas.
+- **Fondos nuevos:** `fondo(id, nombre, { blur, franja })` y `drawFondo()`, con `rincon_lectura` (lectura y libros),
+  `pasillo` (entradas y transiciones), `patio` (recreo y convivencia) y `escritorio_casa` (preparar clase y la web).
+  - Están en `personaje/fondos/`. Son de 576×1024: deriva suave y nunca más del 125 %.
+  - Usa uno distinto por reel según el guion, alternando con el aula.
+- **Página de prueba:** `reel_feedback/prueba_v4.html` (los 4 fondos con las poses nuevas).
+- **Plantilla:** al empezar un reel, copia `reel_feedback/` (personajes v4 y logo NV real). Las piezas de Blender y de
+  capturas (`video3d`, `setVideo`, `clipMap`, `shot`, `movil`) cógelas de `reel_2026-12-17/reel.html`.
+
 ## Dinamismo (lo que lo hace viral)
 - Nunca una pantalla quieta más de 2 s. Cada frase entra animada (deslizar, rebote, zoom, caída o sello).
 - La palabra clave aparece grande y resaltada **en el instante exacto en que se dice**, con un subrayado que se

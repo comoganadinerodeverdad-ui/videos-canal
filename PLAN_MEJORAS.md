@@ -9,10 +9,10 @@ Siempre en una hoja 2×2 sobre fondo blanco liso, mismo estilo 3D, sin texto, ad
 
 | # | Petición | Estado | Qué haré con ella |
 |---|---|---|---|
-| 1 | Cabeza del avatar de frente: boca cerrada, entreabierta, muy abierta y ojos cerrados | pendiente | Boca que se mueve con la voz y parpadeo en las poses de frente. Antes, comprobar que las 4 cabezas coinciden en tamaño y posición; si no, pedir otra versión |
-| 2 | Avatar: con un móvil hacia la cámara, señalando arriba, pensando, celebrando | pendiente | Recortar con `recortar2.py` (umbral estricto: viste de blanco) y añadir a `POSES2` |
-| 3 | Niño y niña: levantando la mano, mirando una tableta con sorpresa, pensando, saltando | pendiente | Igual: recortes nuevos para cada niño |
-| 4 | Fondos 9:16 sin personas ni texto: rincón de lectura, pasillo, patio y mesa de maestro en casa | pendiente | Nuevas vistas como `aula(...)`, con franja oscura arriba y deriva lenta; un sitio distinto por reel según el guion |
+| 1 | Cabeza del avatar de frente: boca cerrada, entreabierta, muy abierta y ojos cerrados | **hecho (11-dic)** | Boca que se mueve con la voz y parpadeo en las poses de frente. Antes, comprobar que las 4 cabezas coinciden en tamaño y posición; si no, pedir otra versión |
+| 2 | Avatar: con un móvil hacia la cámara, señalando arriba, pensando, celebrando | **hecho (11-dic)** | Recortar con `recortar2.py` (umbral estricto: viste de blanco) y añadir a `POSES2` |
+| 3 | Niño y niña: levantando la mano, mirando una tableta con sorpresa, pensando, saltando | **hecho (11-dic)** | Igual: recortes nuevos para cada niño |
+| 4 | Fondos 9:16 sin personas ni texto: rincón de lectura, pasillo, patio y mesa de maestro en casa | **hecho (11-dic)** | Nuevas vistas como `aula(...)`, con franja oscura arriba y deriva lenta; un sitio distinto por reel según el guion |
 
 Textos exactos para copiar en Gemini: ver el final de este archivo.
 
