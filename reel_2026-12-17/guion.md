@@ -25,3 +25,13 @@ Sin autor citado (idea propia de Nico). No poner tarjeta «Me inspiro en…». E
 - Compartible/guardable: «cómo instalarla» (guardar para hacerlo después).
 - Visual para Code: personajes 3D de siempre, mucho movimiento, poco texto, música propia suave; mínimo 2 escenas Blender (p. ej. un móvil 3D en el que se abre la web y el icono NV que aterriza en la pantalla de inicio; un montón de fichas que baja del móvil).
 - La web enseñada en pantalla: usar capturas/maqueta con SU diseño (aula verde y dorado), nunca datos reales de nadie.
+
+## Capturas de la web para el vídeo (orden de Nico, 11-dic 13:46)
+Nico pide: usa pantallazos de su página web. Están hechos en `capturas/` (móvil 390×844 a doble resolución, de docs/index.html, estilo real de la web; los scripts Playwright `shot2.py` y `shot3.py` por si hace falta rehacer o hacer otras, sirviendo `docs/` con `python3 -m http.server`; la web publicada no es accesible desde el entorno del asistente):
+- `01_portada.png` → frases 1 y 9 (portada con «Entrar en el aula» y «Sígueme en»).
+- `02_aula_zonas.png` → frase 3 (las zonas: Lengua, Matemáticas, Conocimiento del medio…).
+- `03_menu.png` → frase 3 o 4 (menú abierto).
+- `04_lengua.png` y `05_lengua_ciclo.png` → frase 4 (entras y eliges).
+- `06_ficha_descargar_pdf.png` → frases 2 y 4 (la ficha con el botón «Descargar PDF»).
+Frases 6 y 7 («Añadir a pantalla de inicio» y «ya la tienes como una app»): haz una maqueta tuya del menú del móvil y de la pantalla de inicio con el icono NV (`assets/logo_nv.png`), SIN capturar el navegador real. Movimiento de cámara sobre las capturas (zoom, desplazamiento), dedos 3D pulsando los botones, y mínimo 2 escenas de Blender. Última pantalla: `lapizarradenico.netlify.app` grande en tarjeta crema (Lora).
+Todo el texto de pantalla debe ser real de la web; nada de datos de alumnado ni del centro.

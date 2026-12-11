@@ -20,17 +20,17 @@ ORIGINAL = 'audio.mp3'   # tu grabación (de produccion/cola/2026-12-17/audio.mp
 SR = 48000
 # Frase -> trozos (archivo, inicio, fin): la última toma buena de cada frase, en orden del reel.
 # SE RELLENA AL LLEGAR EL AUDIO. 
-TOMAS = [   # SE RELLENA AL LLEGAR EL AUDIO (produccion/cola/2026-12-17/): siempre la ÚLTIMA toma de cada frase
-    ('s1_gancho', []),  # 1
-    ('s2_fichas', []),  # 2
-    ('s3_zonas', []),  # 3
-    ('s4_descarga', []),  # 4
-    ('s5_gratis', []),  # 5
-    ('s6_instalar', []),  # 6
-    ('s7_app', []),  # 7
-    ('s8_semana', []),  # 8
-    ('s9_perfil', []),  # 9
-    ('s10_cierre', []),  # 10
+TOMAS = [   # produccion/cola/2026-12-17/audio_tomas.md: siempre la ÚLTIMA toma de cada frase
+    ('s1_gancho',   [(ORIGINAL, 10.10, 13.25)]),                           # 1 (descartada la toma cortada 6,3–8,1)
+    ('s2_fichas',   [(ORIGINAL, 22.45, 25.90)]),                           # 2 (descartada la 1.ª toma 16,5–20,3)
+    ('s3_zonas',    [(ORIGINAL, 28.30, 33.40)]),                           # 3
+    ('s4_descarga', [(ORIGINAL, 40.20, 43.95)]),                           # 4 (descartada la toma cortada 36,2–37,5)
+    ('s5_gratis',   [(ORIGINAL, 45.75, 48.25)]),                           # 5
+    ('s6_instalar', [(ORIGINAL, 49.70, 51.30), (ORIGINAL, 52.90, 56.60)]),  # 6 (pausa interna acortada)
+    ('s7_app',      [(ORIGINAL, 57.75, 59.80)]),                           # 7
+    ('s8_semana',   [(ORIGINAL, 62.45, 64.75)]),                           # 8
+    ('s9_perfil',   [(ORIGINAL, 65.55, 67.10)]),                           # 9
+    ('s10_cierre',  [(ORIGINAL, 68.45, 70.50), (ORIGINAL, 70.90, 72.70)]),  # 10 (pausa corta interna)
 ]
 NIVEL_DB = -21         # volumen medio (con voz) al que se iguala cada frase
 PAUSA_INTERNA = 0.38   # entre los dos trozos de una misma frase

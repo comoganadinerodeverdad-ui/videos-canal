@@ -398,6 +398,23 @@ function webUI(p) {
       <div id="${p}_ring${i}" style="position:absolute;inset:-12px;border:7px solid ${C.yellow};border-radius:32px;opacity:0"></div></div>`).join('')}
   </div>`;
 }
+// Captura REAL de la web (capturas/, 780x1688) dentro de la pantalla de un móvil de ancho w,
+// con marcas (id, [x0, x1, y0, y1] en píxeles de la captura) que se iluminan sobre sus botones
+const BOT = {
+  entrar: [102, 440, 1046, 1128], lengua: [102, 280, 1246, 1328], mates: [304, 568, 1246, 1328],
+  medio: [102, 526, 1356, 1438], pdf: [214, 496, 802, 884],
+};
+const scrW = w => w - 10 - w * .09;
+function shot(file, w, marcas = {}, id = '') {
+  const k = scrW(w) / 780;
+  return `<div ${id ? `id="${id}"` : ''} style="position:absolute;inset:0"><img src="capturas/${file}.png" style="position:absolute;left:0;top:0;width:100%;display:block">
+    ${Object.entries(marcas).map(([mid, b]) => `<div id="${mid}" style="position:absolute;left:${(b[0] - 10) * k}px;top:${(b[2] - 10) * k}px;width:${(b[1] - b[0] + 20) * k}px;height:${(b[3] - b[2] + 20) * k}px;border:${Math.max(4, 7 * k)}px solid ${C.yellow};border-radius:${60 * k}px;box-sizing:border-box;background:rgba(240,205,90,.38);box-shadow:0 0 0 ${Math.max(3, 5 * k)}px ${C.dark}, 0 0 ${30 * k}px ${C.yellow};opacity:0;transform-origin:50% 50%"></div>`).join('')}</div>`;
+}
+// centro de un botón en coordenadas de la página, para un móvil de ancho w centrado en (cx, cy)
+function botXY(b, w, cx, cy) {
+  const k = scrW(w) / 780, h = Math.round(w * 2.02), x0 = cx - w / 2 + 5 + w * .045, y0 = cy - h / 2 + 5 + w * .045;
+  return [x0 + (b[0] + b[1]) / 2 * k, y0 + (b[2] + b[3]) / 2 * k];
+}
 // Móvil dibujado (420 de ancho): marco oscuro, borde dorado, pantalla con lo que se le pase
 function movil(id, inner, w = 420) {
   const h = Math.round(w * 2.02);
@@ -483,7 +500,7 @@ ESC.push({
   claves: { aqui: 'aquí', tienes: 'tienes', web: 'web' },
   html: () => aula('s1_a', { vista: 'aula' }) +
     maestro('s1_m', 'saludo', 250, 1545, 640) +
-    O('s1_tel', 760, 1150, movil('s1_mv', reelsUI('s1') + `<div id="s1_web" style="position:absolute;inset:0">${webUI('s1w')}</div>`, 330)) +
+    O('s1_tel', 760, 1150, movil('s1_mv', reelsUI('s1') + shot('01_portada', 330, {}, 's1_web'), 330)) +
     [0, 1, 2].map(i => O('s1_sp' + i, [600, 930, 905][i], [830, 900, 1420][i], sparkle([C.yellow, C.cream, C.mint][i], 1.1))).join('') +
     pizShadow('s1_ps', 540, 1600, 120) + O('s1_piz', 540, 1600 - PIZ_FEET(120), piz('s1_p', 120)) +
     O('s1_label', 540, 200, 'LA PIZARRA DE NICO', 'label') +
@@ -534,20 +551,20 @@ ESC.push({
   frase: 'Hay una zona para cada materia: Lengua, Matemáticas y Conocimiento del medio.',
   claves: { zona: 'zona', lengua: 'Lengua', mates: 'Matemáticas', medio: 'Conocimiento' },
   html: () => aula('s3_a', { vista: 'aula' }) +
-    O('s3_tel', 650, 900, movil('s3_mv', webUI('s3'), 470)) +
+    O('s3_tel', 650, 900, movil('s3_mv', shot('02_aula_zonas', 470, { s3_z0: BOT.lengua, s3_z1: BOT.mates, s3_z2: BOT.medio }), 470)) +
     maestro('s3_m', 'explica', 200, 1545, 620) +
-    O('s3_k', 540, 250, 'una zona para cada materia', 'pill', `background:${C.gold};font-size:38px`) +
+    O('s3_k', 540, 215, 'una zona para cada materia', 'pill', `background:${C.gold};font-size:38px`) +
     [0, 1, 2].map(i => O('s3_sp' + i, 930, [700, 880, 1060][i], sparkle(MAT[i][0], 1))).join('') +
     pizShadow('s3_ps', 900, 1600, 120) + O('s3_piz', 900, 1600 - PIZ_FEET(120), piz('s3_p', 120)),
   draw(t, D, K) {
     drawAula('s3_a', t, GT);
-    S('s3_tel', E(t, .02, 'up', .55), { r: -2 }, bob(t, 6, .5));
+    const zz = eInOut(pr(t, K.zona - .1, .7));
+    S('s3_tel', E(t, .02, 'up', .55), { r: -2 * (1 - zz), s: 1 + .2 * zz, y: -30 * zz }, bob(t, 6, .5));
     setMaestro('s3_m', t, E(t, .1, 'left', .55));
     S('s3_k', E(t, K.zona - .1, 'down', .5), bob(t, 3, .7));
     const kk = [K.lengua, K.mates, K.medio];
     [0, 1, 2].forEach(i => {
-      S('s3_z' + i, E(t, kk[i] - .1, 'pop', .5), pulse(t, kk[i] + .3, .05, .35));
-      G('s3_ring' + i).style.opacity = t > kk[i] && t < (kk[i + 1] || D) ? .5 + .5 * Math.abs(Math.sin(TAU * 1.5 * t)) : 0;
+      S('s3_z' + i, { o: t < kk[i] - .05 ? 0 : 1 }, E(t, kk[i] - .05, 'pop', .45), pulse(t, kk[i] + .35, .06, .3));
       S('s3_sp' + i, E(t, kk[i], 'pop', .45), { r: 120 * t }, X(t, kk[i] + .9, .3));
     });
     setPiz('s3_p', t, { look: [-8, -6], armL: 80 + 16 * Math.sin(TAU * 2 * t), mouth: .9, ph: 2.2 });
@@ -562,7 +579,7 @@ ESC.push({
   frase: 'Entras, eliges la que te interesa y descargas la ficha.',
   claves: { entras: 'Entras', eliges: 'eliges', descargas: 'descargas', ficha: 'ficha' },
   html: () => aula('s4_a', { vista: 'aula' }) +
-    O('s4_tel', 380, 860, movil('s4_mv', webUI('s4'), 430)) +
+    O('s4_tel', 380, 860, movil('s4_mv', shot('01_portada', 430, { s4_m0: BOT.entrar }) + shot('02_aula_zonas', 430, { s4_m1: BOT.lengua }, 's4_p2') + shot('06_ficha_descargar_pdf', 430, { s4_m2: BOT.pdf }, 's4_p3'), 430)) +
     pj('s4_na', 'nina_mira', 830, 1545, 560) + pj('s4_na2', 'nina_feliz', 830, 1545, 560) +
     O('s4_hoja', 0, 0, sheet('s4_sh', { w: 170 })) +
     O('s4_cur', 0, 0, cursor()) +
@@ -572,19 +589,22 @@ ESC.push({
   draw(t, D, K) {
     drawAula('s4_a', t, GT);
     S('s4_tel', E(t, K.entras - .15, 'zoom', .5), { r: 2 }, bob(t, 6, .5), pulse(t, K.entras + .2, .04, .3));
-    // cursor: entra, toca la web; luego elige «Matemáticas» y toca su botón de descarga
-    const p1 = eInOut(pr(t, K.entras - .2, .4)), p2 = eInOut(pr(t, K.eliges - .25, .45)), p3 = eInOut(pr(t, K.descargas - .3, .35));
-    const cx = lerp(lerp(lerp(700, 420, p1), 360, p2), 520, p3), cy = lerp(lerp(lerp(1250, 700, p1), 880, p2), 880, p3);
-    const tap = [K.entras + .2, K.eliges + .2, K.descargas].some(k => t > k && t < k + .15);
-    S('s4_cur', { x: cx, y: cy, s: tap ? .85 : 1, o: t > K.entras - .2 ? 1 - pr(t, K.ficha + .3, .3) : 0 });
-    const rk = t > K.descargas ? K.descargas : t > K.eliges + .2 ? K.eliges + .2 : K.entras + .2, rp = pr(t, rk, .5);
-    S('s4_ring', { x: cx - 30, y: cy - 40, s: .3 + 1.1 * rp, o: rp > 0 && rp < 1 ? 1 - rp : 0 });
-    [0, 1, 2].forEach(i => S('s4_z' + i, i === 1 ? pulse(t, K.eliges + .2, .08, .4) : { o: t > K.eliges + .2 ? .55 : 1 }));
-    G('s4_ring1').style.opacity = t > K.eliges + .2 ? .5 + .5 * Math.abs(Math.sin(TAU * 1.5 * t)) : 0;
-    S('s4_dl1', pulse(t, K.descargas, .3, .4));
+    // cursor: toca «Entrar en el aula», elige «Lengua» y toca «Descargar PDF» (botones reales de la web)
+    const W4 = 430, [ax, ay] = botXY(BOT.entrar, W4, 380, 860), [bx, by] = botXY(BOT.lengua, W4, 380, 860), [px, py] = botXY(BOT.pdf, W4, 380, 860);
+    const tE = K.entras + .15, tL = K.eliges + .25, tD = K.descargas;
+    const p1 = eInOut(pr(t, K.entras - .3, .4)), p2 = eInOut(pr(t, tL - .4, .35)), p3 = eInOut(pr(t, tD - .4, .35));
+    const cx = lerp(lerp(lerp(760, ax, p1), bx, p2), px, p3), cy = lerp(lerp(lerp(1300, ay, p1), by, p2), py, p3);
+    const tap = [tE, tL, tD].some(k => t > k && t < k + .15);
+    S('s4_cur', { x: cx + 30, y: cy + 44, s: tap ? .85 : 1, o: t > K.entras - .3 ? 1 - pr(t, K.ficha + .3, .3) : 0 });
+    const rk = t > tD ? tD : t > tL ? tL : tE, rp = pr(t, rk, .5);
+    S('s4_ring', { x: cx, y: cy, s: .3 + 1.1 * rp, o: rp > 0 && rp < 1 ? 1 - rp : 0 });
+    [[tE, 's4_m0'], [tL, 's4_m1'], [tD, 's4_m2']].forEach(([k, m]) => S(m, { o: t > k - .05 && t < k + .6 ? 1 : 0 }, pulse(t, k, .12, .35)));
+    // cambia de página tras cada toque (barrido rápido)
+    const sw = (id, k) => { const p = eInOut(pr(t, k + .3, .3)); G(id).style.clipPath = `inset(0 0 0 ${(100 - 100 * p).toFixed(2)}%)`; };
+    sw('s4_p2', tE); sw('s4_p3', tL);
     // la ficha sale del móvil y vuela a las manos de la niña
     const hp = pr(t, K.descargas + .1, .7), he = eInOut(hp);
-    S('s4_hoja', { x: lerp(470, 800, he), y: lerp(880, 1100, he) - 260 * Math.sin(Math.PI * hp), r: lerp(-10, 8, he), s: lerp(.5, 1, eOut(hp)), o: t > K.descargas + .1 ? 1 : 0 }, t > K.descargas + .8 ? bob(t, 4, .7) : {});
+    S('s4_hoja', { x: lerp(px, 800, he), y: lerp(py, 1100, he) - 260 * Math.sin(Math.PI * hp), r: lerp(-10, 8, he), s: lerp(.5, 1, eOut(hp)), o: t > K.descargas + .1 ? 1 : 0 }, t > K.descargas + .8 ? bob(t, 4, .7) : {});
     const ok = K.descargas + .75;
     setPj('s4_na', t, 0, E(t, .05, 'right', .5), poseOn(t, 0, ok)); setPj('s4_na2', t, 0, poseOn(t, ok), hop(t, ok, 24, .4));
     S('s4_k', E(t, K.descargas - .1, 'down', .5), bob(t, 3, .7));
@@ -627,7 +647,7 @@ ESC.push({
   html: () => aula('s6_a', { vista: 'cerca' }) +
     maestro('s6_m', 'bienvenida', 300, 1545, 640) +
     kw('s6_k', 540, 300, 'Siempre a mano', C.coral, 96) +
-    O('s6_tel', 600, 920, movil('s6_mv', webUI('s6') + menuUI('s6'), 470)) +
+    O('s6_tel', 600, 920, movil('s6_mv', shot('01_portada', 470) + menuUI('s6'), 470)) +
     O('s6_cur', 0, 0, cursor()) +
     `<div id="s6_vw" style="position:absolute;inset:0;background:${C.bg};opacity:0">${video3d('s6_v', 'blender/movil.webm')}</div>` +
     pizShadow('s6_ps', 900, 1600, 120) + O('s6_piz', 900, 1600 - PIZ_FEET(120), piz('s6_p', 120)),
