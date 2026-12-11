@@ -27,7 +27,8 @@ Textos exactos para copiar en Gemini: ver el final de este archivo.
   funcionó mejor y cuáles se guardan más. Ajustar gancho y ritmo con esos datos.
 
 ## 4. Ideas de Nico para probar (11-dic, a partir de un carrusel de trucos «virales» que vio)
-Se adaptan a reel y a la marca de Nico (verde, tiza, Pizarrín y su avatar). No se copia el estilo, los textos ni la
+Son sobre todo **para los carruseles** (ver `carrusel_plantilla/LEEME.md`; «sigue la línea» ya va en la plantilla).
+Si alguna sirve, también en los reels. Se adaptan a la marca de Nico (verde, tiza, Pizarrín y su avatar). No se copia el estilo, los textos ni la
 estética de ninguna cuenta: se toma solo la mecánica. Usar una por reel, cuando el guion lo pida, y anotar cuál funcionó.
 
 | Idea | Cómo la uso en un reel | Cuándo encaja |

@@ -158,3 +158,12 @@ Nico solo te manda el **audio**. El guion y todo lo demás ya están en la cola.
 3. Monta el reel con este estándar y súbelo SOLO a la rama `entregas`: `entregas/<fecha de publicación>/reel.mp4`
    (más `caption.txt` y el audio). Cambia el estado a `entregado`. Nunca push a `main`.
 4. Enséñale el mp4 a Nico en el chat. El asistente de publicación lo recoge desde `entregas` y lo programa; Nico no tiene que reenviarlo.
+
+## Carruseles (los hace Code desde el 11-dic)
+- Norma: `produccion/carruseles/LEEME.md` en la rama `entregas`, con la ficha de cada uno en `produccion/cola/<fecha>/carrusel.md`
+  (estado `esperando carrusel`). Nivel mínimo: los ejemplos aprobados de Lengua 5.1 y CM 2.3.
+- Plantilla: `carrusel_plantilla/` (`gen.py` + `estilo.css` + `capturar.js`, iconos 3D de Blender en `iconos/`) y ejemplo
+  completo en `carrusel_demo_lengua/`. Lee `carrusel_plantilla/LEEME.md`.
+- 10 JPG de 1080×1350, logo NV real en todas, texto literal del criterio sin cambiar ni una letra, Lora y Poppins,
+  pizarra verde, tarjetas de papel crema. Línea de tiza continua entre diapositivas, y Pizarrín y el avatar de Nico en la
+  portada. Entrega en `entregas/<fecha>/carrusel/` + `caption.txt`, nunca en `main`.

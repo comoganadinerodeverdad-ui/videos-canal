@@ -1,0 +1,45 @@
+{
+ "area": "Lengua", "curso": "6.º", "criterio": "5.1",
+ "portada": {"pregunta": ["¿Sabes analizar", "un criterio", "de evaluación?"], "oro": [1], "icono": "documento_lupa"},
+ "literal": {
+  "texto": "Producir textos escritos y multimodales de relativa complejidad, con coherencia y adecuación, en distintos soportes, progresando en el uso de las normas gramaticales y ortográficas básicas al servicio de la cohesión textual y movilizando estrategias sencillas, individuales o grupales, de planificación, textualización, revisión y edición.",
+  "claves": ["textos escritos y multimodales", "coherencia", "adecuación", "distintos soportes", "progresando", "normas gramaticales", "ortográficas básicas", "cohesión textual", "planificación", "textualización", "revisión", "edición"],
+  "fuente": "Decreto 66/2022, Cantabria · BOC n.º 135 · Lengua Castellana y Literatura, tercer ciclo, criterio 5.1",
+  "proceso": ["Planificar", "Escribir", "Revisar", "Editar"], "alto": 300, "tam": 17},
+ "piezas": [
+  {"t": "PRODUCIR", "d": "(el alumno crea el texto)", "icono": "lapiz"},
+  {"t": "TEXTOS DE RELATIVA COMPLEJIDAD", "d": "", "icono": "hojas"},
+  {"t": "COHERENCIA Y ADECUACIÓN", "d": "", "icono": "diana"},
+  {"t": "DISTINTOS SOPORTES", "d": "(papel y pantalla)", "icono": "portatil"},
+  {"t": "NORMAS AL SERVICIO DE LA COHESIÓN", "d": "", "icono": "libro_abierto"},
+  {"t": "EL PROCESO:", "d": "planificar, textualizar, revisar, editar", "icono": "engranaje"}],
+ "clave": {"palabras": [
+  {"t": "PROGRESANDO", "d": "Se evalúa el avance, no la perfección", "icono": "grafica"},
+  {"t": "AL SERVICIO DE", "d": "La ortografía no se evalúa aislada: sirve para que el texto se entienda y esté cohesionado.", "icono": "documento_lupa"}]},
+ "decreto": {"cita": "Escribir un texto implica planificar, revisar y editar. Todo ello debe trabajarse en clase.",
+  "pasos": [{"t": "Planificar", "icono": "bombilla"}, {"t": "Revisar", "icono": "lupa"}, {"t": "Editar", "icono": "lapiz"}],
+  "aviso": "Si solo corriges el texto final, no evalúas todo el criterio.",
+  "fuente": "Competencia específica 5 · Decreto 66/2022 · BOC pág. 18146"},
+ "clase": {"pasos": [
+  {"t": "MODELO", "d": "leer un buen texto", "icono": "libro_abierto"},
+  {"t": "PLAN", "d": "esquema previo", "icono": "bombilla"},
+  {"t": "BORRADOR", "d": "", "icono": "lapiz"},
+  {"t": "REVISIÓN", "d": "individual o en pareja", "icono": "bocadillos"},
+  {"t": "VERSIÓN FINAL", "d": "en dos soportes", "icono": "portatil"}]},
+ "actividad": {"titulo": "Escribir una carta real para otra clase", "icono": "sobre",
+  "observa": ["plan visible", "borrador", "revisión con un compañero", "versión en papel y en pantalla"],
+  "observas": "Observas: el plan, la revisión, la cohesión y el progreso."},
+ "miras": {"ejemplo": "la carta para otra clase", "filas": [
+  {"t": "PRODUCIR", "d": "La carta la escribe él: no copia ni rellena huecos"},
+  {"t": "TEXTO DE RELATIVA COMPLEJIDAD", "d": "Tiene saludo, motivo y despedida"},
+  {"t": "COHERENCIA Y ADECUACIÓN", "d": "Se entiende y encaja con quien la lee"},
+  {"t": "DISTINTOS SOPORTES", "d": "Hay versión en papel y en pantalla"},
+  {"t": "NORMAS AL SERVICIO DE LA COHESIÓN", "d": "Puntuación y conectores que ayudan a leer. ¿Mejora respecto a su borrador?"},
+  {"t": "EL PROCESO", "d": "Plan previo, revisión con un compañero y edición final"}]},
+ "mas": {"actividades": [
+  {"t": "Las instrucciones de un juego", "d": "Observas: el orden y la claridad (coherencia y adecuación), si hizo un plan previo y si lo revisó con un compañero (proceso)."},
+  {"t": "Una noticia del cole", "d": "Observas: el soporte (papel y pantalla), la puntuación y los conectores (cohesión) y el progreso entre su borrador y la versión final."}],
+  "web_t": "¿Quieres más ejemplos de actividades para evaluar este criterio?", "web_d": "Los iré subiendo a la web (enlace en mi perfil)."},
+ "cierre": {"pregunta": ["¿Qué parte", "del criterio", "no estabas", "evaluando?"], "oro": [2, 3], "tarjeta": "Elige una pieza y trabájala esta semana",
+  "fuente": "Criterio: Decreto 66/2022 (Cantabria)."}
+}
