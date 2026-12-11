@@ -34,7 +34,14 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - Tipografías: Lora para títulos y palabras clave, Poppins para los textos. Se incluyen en `fonts/` con su licencia OFL.
 - La portada es el primer fotograma: la pregunta del gancho en una tarjeta crema redondeada, y la voz empieza en el
   segundo 0. Arriba va la etiqueta «LA PIZARRA DE NICO».
-- La marca «NV», en un círculo dorado abajo a la derecha (977, 1620), está siempre visible por encima de todo (z-index 100).
+- La marca NV es **el logo real del perfil**: la imagen `produccion/assets/logo_nv.png` (copiada en `assets/` de cada reel),
+  de unos 110 px, centrada en (977, 1620), por encima de todo (z-index 100) y en todos los fotogramas. Nunca una «NV»
+  dibujada con texto. (Regla de Nico, 11-dic.)
+- **Enlace de la web en pantalla:** cuando el guion diga «lo puedes ver en la web», `lapizarradenico.netlify.app` aparece
+  GRANDE en una tarjeta crema redondeada con letra Lora, dentro de las zonas seguras, con entrada animada y sonido,
+  durante toda esa frase y no antes. Si el audio no trae esa frase, no se pone en pantalla.
+- **Descripción (caption.txt):** el enlace de la web va en un bloque aparte y visible, entre líneas separadoras
+  (ver `produccion/COLA.md`). En YouTube, además con https:// para que sea clicable.
 - Zonas seguras: nada importante en el 8,5 % superior, a la derecha del 87 % ni por debajo del 78 %.
 - Texto en pantalla corto, de tamaño pequeño o mediano, sin párrafos ni subtítulos grandes.
 - La mascota **Pizarrín** (una pizarra con ojos, brazos y piernas, dibujada en SVG) aparece en todas las escenas: mira,
