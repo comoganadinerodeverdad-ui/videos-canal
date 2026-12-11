@@ -31,4 +31,4 @@ si hay duda, prima el estándar de `CLAUDE.md`.
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
-| (vacío: llegará el primer guion A/B) | | |
+| 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | esperando audio |
