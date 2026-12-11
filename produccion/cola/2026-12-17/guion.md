@@ -1,4 +1,4 @@
-# Reel «Cómo funciona mi web» — miércoles 16-dic-2026
+# Reel «Cómo funciona mi web» — jueves 17-dic-2026
 Aprobado por Nico el 11-dic 12:15. NO cambiar ni una palabra.
 
 Portada: «Todo lo que subo aquí, también lo tienes en mi web.»
