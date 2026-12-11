@@ -20,18 +20,18 @@ ORIGINAL = 'audio.mp3'   # tu grabación (de produccion/cola/2026-12-15/audio.mp
 SR = 48000
 # Frase -> trozos (archivo, inicio, fin): la última toma buena de cada frase, en orden del reel.
 # SE RELLENA AL LLEGAR EL AUDIO. Si el audio no trae la frase 11 («Lo puedes ver en la web…»), se quita s10_web.
-TOMAS = [
-    # ('s1_gancho',   [(ORIGINAL, inicio, fin)]),   # 1
-    # ('s2_examen',   [...]),                       # 2
-    # ('s3_giro',     [...]),                       # 3
-    # ('s4_salida',   [...]),                       # 4
-    # ('s5_gusta',    [...]),                       # 5
-    # ('s6_dudas',    [(ORIGINAL, …), (ORIGINAL, …)]),  # 6 + 7
-    # ('s7_dimemas',  [...]),                       # 8
-    # ('s8_presion',  [...]),                       # 9
-    # ('s9_pregunta', [...]),                       # 10
-    # ('s10_web',     [...]),                       # 11 (solo si está en el audio)
-    # ('s11_credito', [...]),                       # 12
+TOMAS = [   # según produccion/cola/2026-12-15/audio_tomas.md: siempre la ÚLTIMA toma de cada parte
+    ('s1_gancho',   [(ORIGINAL, 17.35, 22.98), (ORIGINAL, 23.88, 25.05)]),  # 1 (2.ª toma; sin la pausa larga interna)
+    ('s2_examen',   [(ORIGINAL, 27.35, 30.70)]),                           # 2
+    ('s3_giro',     [(ORIGINAL, 32.95, 35.10)]),                           # 3
+    ('s4_salida',   [(ORIGINAL, 35.45, 38.85)]),                           # 4
+    ('s5_gusta',    [(ORIGINAL, 39.30, 39.98), (ORIGINAL, 40.70, 42.75)]),  # 5 («Haz eso.» + preguntas)
+    ('s6_dudas',    [(ORIGINAL, 43.45, 45.10), (ORIGINAL, 47.00, 49.20)]),  # 6 + 7
+    ('s7_dimemas',  [(ORIGINAL, 52.20, 56.15)]),                           # 8
+    ('s8_presion',  [(ORIGINAL, 68.10, 71.20)]),                           # 9 (3.ª y última toma)
+    ('s9_pregunta', [(ORIGINAL, 75.30, 77.20)]),                           # 10
+    ('s10_web',     [(ORIGINAL, 79.30, 82.20)]),                           # 11
+    ('s11_credito', [(ORIGINAL, 101.30, 105.60)]),                         # 12 (última toma completa)
 ]
 NIVEL_DB = -21         # volumen medio (con voz) al que se iguala cada frase
 PAUSA_INTERNA = 0.38   # entre los dos trozos de una misma frase
