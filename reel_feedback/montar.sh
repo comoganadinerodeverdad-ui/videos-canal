@@ -33,7 +33,7 @@ if [ -f voz.wav ]; then
     [2:a]aresample=48000,aformat=channel_layouts=stereo,volume=${MUSICA_VOL}[m];
     [m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=25:release=450[mb];
     [3:a]aresample=48000,volume=${SFX_VOL},apad[fx];
-    [voz][mb][fx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.94[a]" \
+    [voz][mb][fx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.82:level=disabled[a]" \
     -map 0:v -map "[a]" "${CODEC[@]}" reel_feedback.mp4
   OUT=reel_feedback.mp4
 else

@@ -73,6 +73,26 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - Ritmo: 0,68 s entre frases y 0,38 s entre los trozos de una misma frase. Cada escena entra 0,25 s antes de su frase
   y quedan 1,8 s de imagen al final.
 
+## Escenas 3D con Blender (regla de Nico, 11-dic, reforzada; obligatoria desde el reel siguiente al 15-dic)
+- En CADA reel, **al menos 2 escenas con Blender** (nunca menos; más si encaja), **repartidas por el vídeo y nunca
+  seguidas** (por ejemplo, una en el primer tercio y otra en el último). Cada una muestra un objeto o una metáfora de lo
+  que dice la voz en ese momento: un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave…
+- Usa el mismo fondo `#2D3E36` y la paleta de la marca, sin texto dentro de la escena. El texto en pantalla, el
+  logo NV y Pizarrín van encima, en el HTML. El resto del reel sigue con los personajes 3D y la cámara viva.
+- Módulo `bpy` (`pip install bpy --break-system-packages`), Cycles en CPU. Renderiza en tandas de menos de 9 minutos
+  (`render_tandas.sh`, `timeout 530`, que salta las tandas ya hechas). Mientras renderizas, no captures a la vez: si se
+  corta una tanda, vuelve a renderizar los fotogramas que falten.
+  Orientación: 65 % de resolución, 32 muestras y unos 26 s por fotograma.
+- Plantilla técnica: `reel_2026-12-15/blender/`. Está el guion `escena_libro_cine_v2.py`
+  (`<salida> <pct> <muestras> <f0> <f1>`) y la guía `produccion/assets/blender/`.
+- Montaje: PNG → webm escalado a 1080×1920 (lanczos), VP9 con todos los fotogramas clave (`-g 1 -crf 26 -b:v 0 -an`).
+  En el HTML va un `<video class="v3d">` que se sitúa con `setVideo(id, segundos)` dentro de `renderAt`.
+  - `window.esperaFrame()` espera a los `seeked` y dos rAF. `capturar.js` lo llama tras cada `renderAt`.
+  - `window.listo` espera al `loadeddata` de los vídeos.
+  - Sincroniza el momento clave del clip (como el `TICKET`) con la palabra que lo dice.
+- Une cada escena 3D con el resto mediante una transición (cortinilla, zoom a través del objeto) y guarda el mp4 del
+  clip en el proyecto.
+
 ## Voz de Nico
 - La voz es siempre la grabación de Nico. **Si repite una frase porque se trabó, la buena es la última toma antes de
   pasar a la siguiente.**
@@ -83,7 +103,8 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - Las palabras clave se colocan por sílabas dentro de los tramos con voz. Si alguna cae fuera de su sitio, pon el
   segundo exacto en `CLAVES`.
 - Mezcla: voz con loudnorm a −15 LUFS. La música va por debajo con ducking (sidechain, `MUSICA_VOL=0.16`) y los
-  efectos a `SFX_VOL=0.55`, con un limitador al final.
+  efectos a `SFX_VOL=0.55`, con un limitador al final (`alimiter=limit=0.82:level=disabled`: sin `level=disabled` el
+  limitador sube la ganancia y el pico se queda en −0,1 dB).
 - Música: original y generada con código (`musica.py`), suave, sin nada descargado ni con derechos.
 
 ## Reglas de contenido
@@ -96,6 +117,7 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 ## Control de calidad antes de entregar
 - `node capturar.js --solo t1,t2,…` para ver instantes concretos. Revisa después la hoja de contactos de todo el vídeo
   a 2 fps (`ffmpeg -vf fps=2,scale=150:-1,tile=…`).
+- Comprueba que hay al menos 2 escenas de Blender separadas entre sí en la hoja de contactos.
 - Comprueba con ffprobe la duración, la resolución, los fps y los códecs. Comprueba también que la voz suena desde el
   segundo 0, que la música queda claramente por debajo, que el pico de volumen no pasa de −1 dB, que ninguna imagen
   está quieta 2 s o más y que la marca NV es visible en todos los fotogramas.
