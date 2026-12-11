@@ -1,6 +1,6 @@
 # Reel martes 15-dic-2026, 08:00: «¿Seguirías yendo al cine?»
 
-Estado: aprobado el guion por Nico (11-dic). Falta su audio.
+Estado: aprobado el guion por Nico (11-dic). Falta su audio. Fichas: Nico dio el ok el 11-dic tras quitar el rosa/coral (ahora dorado).
 
 ## Guion (no cambiar ni una palabra)
 1. ¿Y si cada vez que saliésemos del cine tuviésemos a alguien haciéndonos un interrogatorio formal? ¿Seguiríamos yendo?
@@ -22,7 +22,7 @@ y se quita de caption.txt la línea de la web.
 Duración orientativa: unos 48 s.
 
 ## Estilo visual
-Portada: «¿Seguirías yendo al cine?». Personajes 3D salen de un cine con palomitas y les cae un flexo de
+Portada (texto de la tarjeta, decidido por Nico 11-dic): «No les hagas siempre un interrogatorio después de leerse un libro.» Personajes 3D salen de un cine con palomitas y les cae un flexo de
 interrogatorio; el cine se convierte en aula y la butaca en pupitre; después, corro conversando con cuatro
 tarjetas de colores. Mucho movimiento, poco texto, música propia. Estándar completo en CLAUDE.md.
 Personajes generados: activar la etiqueta de IA al publicar (sin texto «IA» en el vídeo).

@@ -46,3 +46,6 @@ Nombres de archivo: `docs/materiales/<area>-reto<n>-<nombre>.pdf`, `<area>-exp<n
   la descripción.» o «Está en la web, enlace en mi perfil.» Variar la frase entre reels.
 - La descripción (caption) de ese reel incluye el texto `lapizarradenico.netlify.app` y la misma idea. Si no hay material para la web, no se pone la frase.
 - El documento se crea solo tras el «ok» de Nico y entra en el lote web del lunes o jueves; el reel se programa igualmente en su fecha.
+
+## Colores (decidido por Nico, 11-dic)
+Nada de rosa ni coral en los documentos descargables: las etiquetas, bordes, números de paso y cabeceras de tabla van en dorado `#C4A470` (con menta, azul y amarillo de la marca si hace falta distinguir niveles). Fondo verde oscuro y crema como siempre.

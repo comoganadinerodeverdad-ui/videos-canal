@@ -12,32 +12,32 @@ FONTS = face('Lora','Lora.ttf','400 700')+face('Pop','Poppins-Regular.ttf',400)+
 PIZ = '''<svg class="piz" viewBox="0 0 90 120"><rect x="6" y="4" width="78" height="88" rx="9" fill="#C4A470"/><rect x="13" y="11" width="64" height="70" rx="4" fill="#3C5548"/>
 <circle cx="33" cy="33" r="10" fill="#fff"/><circle cx="57" cy="33" r="10" fill="#fff"/><circle cx="35" cy="34" r="4.5" fill="#1B261F"/><circle cx="55" cy="34" r="4.5" fill="#1B261F"/>
 <path d="M32 54q13 12 26 0" fill="none" stroke="#F1EAD6" stroke-width="3.5" stroke-linecap="round"/><path d="M33 92v16M57 92v16" stroke="#C4A470" stroke-width="5"/>
-<ellipse cx="29" cy="111" rx="10" ry="5" fill="#E5836F"/><ellipse cx="61" cy="111" rx="10" ry="5" fill="#E5836F"/></svg>'''
+<ellipse cx="29" cy="111" rx="10" ry="5" fill="#C4A470"/><ellipse cx="61" cy="111" rx="10" ry="5" fill="#C4A470"/></svg>'''
 LIBRO = '''<svg class="ico" viewBox="0 0 90 70"><path d="M4 10q22-8 41 2q19-10 41-2v52q-22-6-41 3q-19-9-41-3z" fill="#F1EAD6"/><path d="M45 12v53" stroke="#C4A470" stroke-width="3"/>
-<path d="M13 24h22M13 35h22M13 46h22M55 24h22M55 35h22M55 46h22" stroke="#2D3E36" stroke-width="3.5" stroke-linecap="round"/><circle cx="76" cy="10" r="9" fill="#E5836F"/></svg>'''
+<path d="M13 24h22M13 35h22M13 46h22M55 24h22M55 35h22M55 46h22" stroke="#2D3E36" stroke-width="3.5" stroke-linecap="round"/><circle cx="76" cy="10" r="9" fill="#C4A470"/></svg>'''
 
 CSS = FONTS + '''
 @page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:'Pop';color:#1B261F;font-size:13px;line-height:1.45}
 .pag{width:210mm;height:297mm;background:#F1EAD6;display:flex;flex-direction:column;overflow:hidden;page-break-after:always}
-header{background:#2D3E36;color:#F1EAD6;border-bottom:7px solid #E5836F;padding:20px 40px 16px;position:relative;min-height:128px}
-header .tag{display:inline-block;background:#E5836F;color:#1B261F;border-radius:20px;padding:3px 14px;font-weight:700;font-size:12px}
+header{background:#2D3E36;color:#F1EAD6;border-bottom:7px solid #C4A470;padding:20px 40px 16px;position:relative;min-height:128px}
+header .tag{display:inline-block;background:#C4A470;color:#1B261F;border-radius:20px;padding:3px 14px;font-weight:700;font-size:12px}
 header h1{font-family:'Lora';font-size:29px;line-height:1.15;margin-top:10px;max-width:520px}
 header .piz{position:absolute;right:36px;top:16px;width:70px}header .ico{position:absolute;right:130px;top:36px;width:76px}
 main{flex:1;padding:14px 40px 10px;display:flex;flex-direction:column;gap:11px;min-height:0}
 footer{background:#2D3E36;color:#F1EAD6;font-size:10.5px;padding:9px 40px;display:flex;justify-content:space-between;align-items:center}
 footer b{color:#F0CD5A}.nv{width:28px;height:28px;border-radius:50%;background:#C4A470;color:#1B261F;font-weight:700;display:flex;align-items:center;justify-content:center}
 .nf{display:flex;gap:40px;font-weight:600}.nf div{border-bottom:2px solid #1B261F;padding-bottom:3px}.nf div:first-child{flex:1}.nf div:last-child{width:210px}
-.card{background:#fff;border-radius:12px;padding:11px 15px}.borde{border:2px solid #E5836F}
+.card{background:#fff;border-radius:12px;padding:11px 15px}.borde{border:2px solid #C4A470}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 h3{font-family:'Lora';font-size:16px;line-height:1.25;margin-bottom:3px}
-.paso{display:flex;gap:12px}.num{flex:none;width:32px;height:32px;border-radius:50%;background:#E5836F;border:2px solid #1B261F;font-weight:700;display:flex;align-items:center;justify-content:center}
+.paso{display:flex;gap:12px}.num{flex:none;width:32px;height:32px;border-radius:50%;background:#C4A470;border:2px solid #1B261F;font-weight:700;display:flex;align-items:center;justify-content:center}
 .crece{flex:1;display:flex;flex-direction:column;min-height:0}.chips span{display:inline-block;background:#2D3E36;color:#F1EAD6;border-radius:14px;padding:3px 13px;margin-left:8px;font-size:12px}
 ul.v{list-style:none}ul.v li:before{content:"✓ ";font-weight:700;color:#2D3E36}ul,ol{padding-left:18px}ul.v{padding-left:0}
 .caja{border:1.8px dashed #9a8a68;border-radius:10px;padding:7px 11px;font-weight:600;flex:1}.caja small{display:block;font-weight:400;font-size:11.5px;color:#4a5a50}
 .rejilla{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;margin-top:9px;min-height:0}
 .renglones{flex:1;margin-top:8px;min-height:60px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#b9b9b9 31px,#b9b9b9 32.5px)}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:12px}th{background:#E5836F;text-align:left}th,td{border:1.5px solid #1B261F;padding:6px 8px;vertical-align:top}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:12px}th{background:#C4A470;text-align:left}th,td{border:1.5px solid #1B261F;padding:6px 8px;vertical-align:top}
 .antes{background:#2D3E36;color:#F1EAD6;border-radius:12px;padding:10px 16px;display:grid;grid-template-columns:130px 1fr 1fr;gap:4px 12px;font-size:12px}
 .antes h3{color:#F0CD5A;grid-row:span 3}.antes span:before{content:"☐ ";font-size:15px}
 .osc{background:#2D3E36;color:#F1EAD6;border-radius:12px;padding:9px 13px}.osc h3{color:#F0CD5A;font-size:14px}
@@ -146,7 +146,7 @@ r2 += maestro(T2,
     ['Si el grupo se queda callado: saca una de las cuatro preguntas.','Si habla siempre la misma persona: repartid una ficha de turno.','Si alguien no quiere hablar: puede señalar su dibujo y que le pregunten.'])
 
 # ---------- GUÍA GENERAL ----------
-col = ['#E5836F','#8FCFAE','#8DBBD6','#F0CD5A','#C4A470','#E5836F']
+col = ['#C4A470','#8FCFAE','#8DBBD6','#F0CD5A','#F1EAD6','#C4A470']
 piezas = [('Compartir','Cuenta a otras personas algo suyo sobre lo leído.'),('La experiencia de lectura','Lo que le ha pasado al leer, no solo el argumento.'),
           ('En soportes diversos','De viva voz, en papel, en audio o en pantalla.'),('Participando','Escucha, responde y aporta.'),
           ('En comunidades lectoras','Construye ideas con otros lectores.'),('En el ámbito escolar o social','En el aula, el centro o en casa.')]
@@ -154,14 +154,14 @@ g1 = (f'<div class="card borde"><b>Criterio 7.2 (tercer ciclo), literal.</b> «{
       '<div class="card"><h3>Qué es este criterio</h3>Pide que el alumnado hable de sus lecturas con otras personas. No basta con comprobar que ha leído: se observa cómo comparte lo que le ha pasado y cómo conversa. La propuesta usa las cuatro preguntas básicas de Aidan Chambers: qué ha gustado, qué no, qué desconcierta y qué patrones o conexiones aparecen.</div>'
       '<h3>Las piezas que se observan</h3><div class="dos">' + ''.join(f'<div class="card"><div class="paso"><span class="num" style="background:{col[i]}">{i+1}</span><div><b>{a}</b><br>{b}</div></div></div>' for i,(a,b) in enumerate(piezas)) + '</div>'
       '<div class="tres"><div class="osc"><h3>1. Cuenta el reto</h3>Lee en voz alta el reto de la ficha.</div><div class="osc"><h3>2. Deja conversar</h3>Pensar, hablar, revisar y compartir.</div><div class="osc"><h3>3. Observa</h3>Mira las piezas y usa la rúbrica.</div></div>'
-      f'<div class="dos"><div class="card" style="background:#E5836F"><h3>1 · {T1}</h3>Piezas 1 · 2 · 3 · 4</div><div class="card" style="background:#8FCFAE"><h3>2 · {T2}</h3>Piezas 3 · 4 · 5 · 6</div></div><p><i>{CRED}</i></p>')
+      f'<div class="dos"><div class="card" style="background:#C4A470"><h3>1 · {T1}</h3>Piezas 1 · 2 · 3 · 4</div><div class="card" style="background:#8FCFAE"><h3>2 · {T2}</h3>Piezas 3 · 4 · 5 · 6</div></div><p><i>{CRED}</i></p>')
 rub = [('Compartir','1 · 2','Comparte si se le acompaña y pregunta a pregunta.','Comparte una idea breve cuando se le pide.','Comparte por sí mismo lo que ha pensado.','Comparte e invita a otros a hacerlo.'),
        ('Experiencia de lectura','1','Dice el título o repite lo oído.','Dice si le gustó, sin ejemplo.','Explica qué le pasó con un ejemplo del texto.','Relaciona ejemplos con otras lecturas o con su vida.'),
        ('Soportes diversos','1 · 2','Usa un soporte con mucha ayuda.','Se maneja en un soporte.','Comparte de al menos dos formas.','Adapta lo que cuenta al soporte y a quien lo recibe.'),
        ('Participando','1 · 2','Apenas escucha o interviene.','Interviene, pero sin enlazar con los demás.','Escucha y responde a lo que oye.','Ayuda a que otros amplíen sus ideas.'),
        ('Comunidad lectora','2','Solo atiende a su idea.','Recoge ideas si se le recuerda.','Usa ideas ajenas para construir la suya.','Compara miradas y abre nuevas preguntas.'),
        ('Escolar o social','2','No lleva la lectura fuera de su sitio.','Participa en el mensaje con ayuda.','Prepara algo para otra clase o para casa.','Propone cómo seguir la conversación con otros.')]
-th = '<tr><th style="width:19%;background:#2D3E36;color:#fff">Pieza</th>' + ''.join(f'<th style="width:20.25%;background:{c}">{n}</th>' for n,c in [('1 · Empiezo','#E5836F'),('2 · Avanzo','#F0CD5A'),('3 · Lo consigo','#8FCFAE'),('4 · Brillo','#8DBBD6')]) + '</tr>'
+th = '<tr><th style="width:19%;background:#2D3E36;color:#fff">Pieza</th>' + ''.join(f'<th style="width:20.25%;background:{c}">{n}</th>' for n,c in [('1 · Empiezo','#C4A470'),('2 · Avanzo','#F0CD5A'),('3 · Lo consigo','#8FCFAE'),('4 · Brillo','#8DBBD6')]) + '</tr>'
 tr = ''.join(f'<tr style="height:100px"><td style="background:#2D3E36;color:#fff"><b>{i}. {r[0]}</b><br><small>Reto {r[1]}</small></td>' + ''.join(f'<td>{x}</td>' for x in r[2:]) + '</tr>' for i,r in enumerate(rub,1))
 g2 = (f'<table>{th}{tr}</table><p><b>Cómo usarla:</b> marca un nivel por pieza en cada reto y quédate con el que más se repite.</p>'
       '<div class="tres"><div class="card">Actividad: ______</div><div class="card">Fecha: ______</div><div class="card">Nivel que más se repite: ____</div></div>')
