@@ -163,6 +163,8 @@ del carrusel:
   pizarra verde, cara de siempre, anda doblando rodillas y balancea los brazos). Úsalo **solo de vez en cuando** dentro de
   una escena de Blender, por ejemplo entrando a mirar el objeto. Siempre **mirando hacia donde anda** (con `raiz.rotation_euler`
   girado hacia el sentido de la marcha; si no, parece que anda hacia atrás). En el resto del reel sigue el Pizarrín de dibujo.
+  **Aprobado por Nico (12-dic): «este tipo de cosas, con más movimientos, de vez en cuando».** Ve ampliando su repertorio
+  (saltar, saludar, señalar, sentarse, empujar un objeto, asomarse…) y guarda cada movimiento nuevo en la biblioteca.
 - Une cada escena 3D con el resto mediante una transición (cortinilla, zoom a través del objeto) y guarda el mp4 del
   clip en el proyecto.
 

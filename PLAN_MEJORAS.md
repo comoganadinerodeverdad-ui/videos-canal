@@ -53,7 +53,7 @@ y la misma marca (la portada con el gancho, un paso por imagen y la tarjeta fina
 | Ambiente de aula muy bajito (`ambiente.py`, `AMBIENTE_VOL` en `montar.sh`) | «pruébalo» | hecho; prueba para que Nico lo valide |
 | Boca del avatar más fina (sílabas irregulares, fundido entre bocas y boca abierta que se estira) | «si quieres» → tras la demo: «todo bien excepto el movimiento de boca; si no se puede mejorar, quítalo» | **QUITADA** (`HABLA = false`); queda el parpadeo y el cuerpo que sigue la voz |
 | Piernas articuladas al andar (`prueba_andar/`, marioneta de código) | Nico: «igual es peor» → descartado | NO usar; seguir con `camina()`. Para andar de verdad harían falta poses de lado andando (hoja de Gemini, 2–3 por personaje) |
-| Pizarrín en 3D que anda (`prueba_pizarrin3d/`) | «No está mal. De vez en cuando, sí» (corregido: andaba hacia atrás) | aprobado para usar de vez en cuando en escenas de Blender |
+| Pizarrín en 3D que anda (`prueba_pizarrin3d/`) | «No está mal. De vez en cuando, sí» (corregido: andaba hacia atrás) | **APROBADO** (12-dic: «este tipo de cosas con más movimientos de vez en cuando»): usar de vez en cuando y añadir movimientos nuevos (saltar, saludar, señalar…) |
 | Demo de 10 s con todo (`demo_mejoras/`) | «Todo bien excepto la boca. El resto genial» | aprobado (12-dic) |
 | Personajes que **andan por el aula** (`camina(t, t0, d, {x, y, s})`), no siempre plantados en el centro | idea de Nico | hecho; usar en cada reel |
 | Variar el tipo de escena: no repetir siempre la misma composición (planos distintos, fondos nuevos, Blender, primer plano) | idea de Nico | regla fija |
