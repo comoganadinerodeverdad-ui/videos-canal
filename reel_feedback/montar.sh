@@ -11,6 +11,7 @@ cd "$(dirname "$0")"
 FPS=30
 MUSICA_VOL=0.16   # volumen de la música bajo la voz (0.10 = más baja, 0.22 = más alta)
 SFX_VOL=0.55      # volumen de los efectos de sonido (0 = sin efectos)
+AMBIENTE_VOL=${AMBIENTE_VOL:-1.0}  # ambiente de aula muy bajito (0 = sin ambiente; 1.5 = algo más presente)
 # MUSICA_ESTILO=lectura ./montar.sh  -> elige el estilo (calma, luz, tarde, paseo, lectura, alegre); si no, sale del nombre de la carpeta
 
 echo "1/3 · Capturando fotogramas…"
@@ -20,6 +21,7 @@ DUR=$(cat duracion.txt)
 echo "2/3 · Generando música original (${DUR} s)…"
 python3 musica.py "$DUR" musica.wav "${MUSICA_ESTILO:-$(basename "$PWD")}"
 python3 sfx.py "$DUR" eventos.json sfx.wav
+python3 ambiente.py "$DUR" ambiente.wav
 
 VIDEO=(-framerate "$FPS" -i frames/f_%05d.jpg)
 CODEC=(-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.1 -r "$FPS"
@@ -28,19 +30,20 @@ CODEC=(-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level
 echo "3/3 · Uniendo con ffmpeg…"
 if [ -f voz.wav ]; then
   # La voz se normaliza y la música baja sola (sidechain) cada vez que hablas.
-  ffmpeg -v error -stats -y "${VIDEO[@]}" -i voz.wav -i musica.wav -i sfx.wav -filter_complex "
+  ffmpeg -v error -stats -y "${VIDEO[@]}" -i voz.wav -i musica.wav -i sfx.wav -i ambiente.wav -filter_complex "
     [1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9,apad[v];
     [v]asplit=2[voz][sc];
     [2:a]aresample=48000,aformat=channel_layouts=stereo,volume=${MUSICA_VOL}[m];
     [m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=25:release=450[mb];
     [3:a]aresample=48000,volume=${SFX_VOL},apad[fx];
-    [voz][mb][fx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.82:level=disabled[a]" \
+    [4:a]aresample=48000,volume=${AMBIENTE_VOL},apad[amb];
+    [voz][mb][fx][amb]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.82:level=disabled[a]" \
     -map 0:v -map "[a]" "${CODEC[@]}" reel_feedback.mp4
   OUT=reel_feedback.mp4
 else
   echo "   (no hay voz.wav: se monta solo con música)"
-  ffmpeg -v error -stats -y "${VIDEO[@]}" -i musica.wav -i sfx.wav -filter_complex \
-    "[1:a]aresample=48000,volume=${MUSICA_VOL},apad[m];[2:a]aresample=48000,volume=${SFX_VOL},apad[fx];[m][fx]amix=inputs=2:duration=first:normalize=0[a]" \
+  ffmpeg -v error -stats -y "${VIDEO[@]}" -i musica.wav -i sfx.wav -i ambiente.wav -filter_complex \
+    "[1:a]aresample=48000,volume=${MUSICA_VOL},apad[m];[2:a]aresample=48000,volume=${SFX_VOL},apad[fx];[3:a]aresample=48000,volume=${AMBIENTE_VOL},apad[amb];[m][fx][amb]amix=inputs=3:duration=first:normalize=0[a]" \
     -map 0:v -map "[a]" "${CODEC[@]}" reel_feedback_sin_voz.mp4
   OUT=reel_feedback_sin_voz.mp4
 fi

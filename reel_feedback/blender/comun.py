@@ -91,3 +91,46 @@ def renderizar():
         sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f'f_{f:04d}.png')
         bpy.ops.render.render(write_still=True)
         print('frame', f, flush=True)
+
+
+# ---------------------------------------------------------------------------
+# REALISMO (Nico, 12-dic: «escenas de Blender, sí»). Llamar a realismo(cam, objetivo) después de camara().
+# - Desenfoque de cámara suave (profundidad de campo) enfocado al objetivo.
+# - Luz de recorte por detrás que separa el objeto del fondo, y rebote cálido desde abajo.
+# - Materiales con micro-relieve: papel con fibra, madera con veta, cartón; usar mat_real(...) en vez de mat(...).
+# Sube las muestras a 40–48 si hay tiempo (render_tandas.sh: tercer argumento).
+# ---------------------------------------------------------------------------
+def realismo(cam, objetivo, fstop=2.8, recorte=True, luz=0.7):
+    """Mantiene la transformación de color de args() para que el fondo #2D3E36 salga igual que en los otros reels;
+    baja un poco la luz principal (luz=0.7) para que el papel no se queme con el rebote y el recorte."""
+    sc = bpy.context.scene
+    for n in ('sol', 'relleno'):
+        if n in bpy.data.lights: bpy.data.lights[n].energy *= luz
+    cam.data.dof.use_dof = True; cam.data.dof.focus_object = objetivo; cam.data.dof.aperture_fstop = fstop
+    sc.cycles.use_adaptive_sampling = True; sc.cycles.max_bounces = 6
+    if recorte:
+        rl = bpy.data.lights.new('recorte', 'AREA'); rl.energy = 220; rl.size = 3; rl.color = (1.0, 0.9, 0.75)
+        ro = bpy.data.objects.new('recorte', rl); bpy.context.collection.objects.link(ro); ro.location = (1.5, 4.5, 3.5)
+        tc = ro.constraints.new('TRACK_TO'); tc.target = objetivo; tc.track_axis = 'TRACK_NEGATIVE_Z'; tc.up_axis = 'UP_Y'
+        bl = bpy.data.lights.new('rebote', 'AREA'); bl.energy = 90; bl.size = 8; bl.color = (1.0, 0.85, 0.65)
+        bo = bpy.data.objects.new('rebote', bl); bpy.context.collection.objects.link(bo); bo.location = (0, -2, -1.5)
+        tc = bo.constraints.new('TRACK_TO'); tc.target = objetivo; tc.track_axis = 'TRACK_NEGATIVE_Z'; tc.up_axis = 'UP_Y'
+
+def mat_real(name, hexcolor, tipo='papel', rough=0.6, metal=0.0, escala=None, fuerza=None):
+    """tipo: 'papel' (fibra fina), 'madera' (veta), 'carton' (grano grueso), 'plastico' (casi liso), 'metal'."""
+    m = mat(name, hexcolor, rough, metal); nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    cfg = {'papel': (180, .08), 'madera': (6, .25), 'carton': (60, .18), 'plastico': (40, .03), 'metal': (90, .02)}[tipo]
+    esc, fz = escala or cfg[0], fuerza or cfg[1]
+    co = nt.nodes.new('ShaderNodeTexCoord')
+    if tipo == 'madera':
+        tx = nt.nodes.new('ShaderNodeTexWave'); tx.wave_type = 'BANDS'; tx.inputs['Scale'].default_value = esc
+        tx.inputs['Distortion'].default_value = 6; tx.inputs['Detail'].default_value = 4
+        mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
+        mix.inputs['Factor'].default_value = .25; mix.inputs['A'].default_value = hexc(hexcolor)
+        nt.links.new(tx.outputs['Color'], mix.inputs['B']); nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
+    else:
+        tx = nt.nodes.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value = esc; tx.inputs['Detail'].default_value = 8
+    nt.links.new(co.outputs['Object'], tx.inputs['Vector'])
+    bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = fz; bm.inputs['Distance'].default_value = .02
+    nt.links.new(tx.outputs['Fac'], bm.inputs['Height']); nt.links.new(bm.outputs['Normal'], b.inputs['Normal'])
+    return m

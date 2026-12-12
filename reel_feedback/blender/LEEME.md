@@ -9,3 +9,9 @@
   (si se empieza en un fotograma > 1, rellena los primeros con copias del primero para que el tiempo del clip cuadre).
 - Velocidad orientativa: 65 % y 32 muestras ≈ 30 s por fotograma; 55 % y 28 muestras ≈ 20 s (vale para escenas de
   colores planos). Planifica 2-3 escenas cortas (2-4 s) por reel, repartidas, y lánzalas en cuanto esté el guion.
+
+## Realismo (Nico, 12-dic)
+Después de `cam, obj = camara(...)`, llama a `realismo(cam, obj)`: desenfoque suave enfocado al objeto, luz de recorte por
+detrás y rebote cálido desde abajo. El fondo sigue siendo `#2D3E36`. Para los materiales usa
+`mat_real('hoja', '#F1EAD6', 'papel')`, `'madera'`, `'carton'`, `'plastico'` o `'metal'` en vez de `mat(...)`, porque llevan
+micro-relieve. Si hay tiempo, sube las muestras a 40–48.

@@ -104,6 +104,22 @@ del carrusel:
 - **Plantilla:** al empezar un reel, copia `reel_feedback/` (personajes v4 y logo NV real). Las piezas de Blender y de
   capturas (`video3d`, `setVideo`, `clipMap`, `shot`, `movil`) cógelas de `reel_2026-12-17/reel.html`.
 
+## Más reales (Nico, 12-dic; ya en la plantilla)
+- **Sin textura de cámara:** nada de grano, temblor de mano ni efectos de «filmado». Nico lo descartó.
+- **Luz que cambia:** `aula()` lleva por defecto haces de sol desde las ventanas y una nube que pasa (`luzVentana`/`drawLuz`).
+  Se quita con `{ luz: false }`.
+- **Personajes que andan por el aula:** con `camina(t, t0, d, { x, y, s })` dentro de `setPj` o `setMaestro`, el personaje
+  llega andando a su sitio (y negativa y s < 1 = desde el fondo del aula). La sombra va pegada al suelo. En cada reel, al
+  menos 2–3 entradas andando, y no siempre todos plantados en el centro: personajes a un lado, al fondo o cruzando.
+- **Variar el tipo de escena:** alternar aula general, pizarra, primer plano, fondos nuevos y Blender. Nunca dos escenas
+  seguidas con la misma composición.
+- **Boca más fina:** `setMaestro` abre la boca con sílabas irregulares y un fundido entre bocas.
+- **Ambiente de aula:** `ambiente.py` hace un tono de sala, un recreo lejano y algún sonido suelto, muy bajito.
+  `AMBIENTE_VOL=1.0` por defecto (0 = sin ambiente).
+- **Blender más real:** en cada escena, `realismo(cam, objetivo)` y `mat_real(nombre, color, 'papel'|'madera'|'carton'|…)`.
+- **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
+  de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
+
 ## Dinamismo (lo que lo hace viral)
 - Nunca una pantalla quieta más de 2 s. Cada frase entra animada (deslizar, rebote, zoom, caída o sello).
 - La palabra clave aparece grande y resaltada **en el instante exacto en que se dice**, con un subrayado que se

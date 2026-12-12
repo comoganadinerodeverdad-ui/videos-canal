@@ -44,6 +44,18 @@ estética de ninguna cuenta: se toma solo la mecánica. Usar una por reel, cuand
 También se puede valorar, si Nico quiere, sacar de cada reel un **carrusel** de 6 a 9 imágenes con los mismos dibujos
 y la misma marca (la portada con el gancho, un paso por imagen y la tarjeta final). Pendiente de su sí.
 
+## 5. Más reales (Nico, 12-dic)
+| Mejora | Decisión de Nico | Estado |
+|---|---|---|
+| Textura de cámara (grano, temblor de mano) | **NO** | descartado, no proponer más |
+| Luz que cambia: haces de sol de la ventana y una nube que pasa (`luzVentana`/`drawLuz`, va sola en `aula()`) | «bien, puede estar bien» | hecho en la plantilla |
+| Escenas de Blender más realistas: `realismo(cam, objetivo)` y `mat_real(...)` en `blender/comun.py` (desenfoque, luz de recorte, rebote cálido, papel, madera y cartón con relieve) | «sí» | hecho; usar en cada escena nueva |
+| Ambiente de aula muy bajito (`ambiente.py`, `AMBIENTE_VOL` en `montar.sh`) | «pruébalo» | hecho; prueba para que Nico lo valide |
+| Boca del avatar más fina (sílabas irregulares, fundido entre bocas y boca abierta que se estira) | «si quieres» | hecho en `setMaestro` |
+| Personajes que **andan por el aula** (`camina(t, t0, d, {x, y, s})`), no siempre plantados en el centro | idea de Nico | hecho; usar en cada reel |
+| Variar el tipo de escena: no repetir siempre la misma composición (planos distintos, fondos nuevos, Blender, primer plano) | idea de Nico | regla fija |
+| Clips cortos que graba Nico cuando se los pida (manos, materiales, sonidos) | «en algún momento puntual» | pedir solo cuando haga falta, con una lista concreta |
+
 ## Textos para Gemini (listos para copiar)
 PETICIÓN 1 — Que tu personaje hable
 Usa exactamente este personaje (adjunto la imagen). Hazme una hoja 2×2 sobre fondo blanco liso, mismo estilo 3D de dibujos, con SOLO LA CABEZA de frente, idéntica en tamaño, ángulo y posición en las 4 casillas: 1) boca cerrada sonriendo, 2) boca entreabierta hablando, 3) boca muy abierta (como diciendo «a»), 4) ojos cerrados (parpadeo). Sin cuerpo, sin sombras en el suelo, sin texto.

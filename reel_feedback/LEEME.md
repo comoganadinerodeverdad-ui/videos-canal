@@ -49,3 +49,9 @@ Requisitos: Node con Playwright y Chromium, Python 3 con numpy y ffmpeg.
   8 palabras (versión corta si el gancho es largo). `fitPortada()` ajusta la letra entre 120 y 170 px.
 - El maestro, el sello y Pizarrín van pequeños y a los lados. El `reel_feedback.mp4` guardado es el de antes de esta regla.
 - `montar.sh` saca `portada.jpg` y `portada_miniatura.png` (200 px y recorte 3:4). Enséñasela a Nico al entregar.
+
+## Más reales (Nico, 12-dic)
+- `camina(t, t0, d, { x, y, s })` dentro de `setPj` o `setMaestro`: el personaje llega andando (ejemplo en las escenas s3 y s6b).
+- La luz de las ventanas cambia sola en `aula()` (`{ luz: false }` la quita).
+- La boca del avatar es más fina. `ambiente.py` pone un ambiente de aula muy bajito (`AMBIENTE_VOL`).
+- Sin textura de cámara: Nico lo descartó.
