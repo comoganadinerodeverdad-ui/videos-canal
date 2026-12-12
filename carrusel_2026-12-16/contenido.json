@@ -1,0 +1,204 @@
+{
+ "area": "Mates",
+ "curso": "6.º",
+ "criterio": "7.2",
+ "portada": {
+  "pregunta": [
+   "“Yo no valgo",
+   "para las mates.”",
+   "¿Y ahora qué?"
+  ],
+  "oro": [
+   2
+  ],
+  "icono": "hoja_error"
+ },
+ "literal": {
+  "texto": "Elegir actitudes positivas ante retos matemáticos, tales como la perseverancia y la responsabilidad, valorando el error como una oportunidad de aprendizaje.",
+  "claves": [
+   "Elegir actitudes positivas",
+   "perseverancia",
+   "responsabilidad",
+   "error",
+   "oportunidad de aprendizaje"
+  ],
+  "fuente": "Decreto 66/2022, Cantabria · BOC n.º 135 · Matemáticas, tercer ciclo, criterio 7.2",
+  "proceso": [
+   "Atasco",
+   "Pista",
+   "Nuevo intento"
+  ],
+  "iconos": [
+   "regla",
+   "lapiz"
+  ],
+  "alto": 290,
+  "tam": 25
+ },
+ "piezas": [
+  {
+   "t": "ELEGIR ACTITUDES POSITIVAS",
+   "d": "",
+   "icono": "diana"
+  },
+  {
+   "t": "RETOS MATEMÁTICOS",
+   "d": "",
+   "icono": "pieza_amarillo"
+  },
+  {
+   "t": "PERSEVERANCIA",
+   "d": "",
+   "icono": "escalera"
+  },
+  {
+   "t": "RESPONSABILIDAD",
+   "d": "",
+   "icono": "cuaderno_check"
+  },
+  {
+   "t": "VALORAR EL ERROR",
+   "d": "",
+   "icono": "lupa"
+  },
+  {
+   "t": "OPORTUNIDAD DE APRENDIZAJE",
+   "d": "",
+   "icono": "bombilla"
+  }
+ ],
+ "clave": {
+  "palabras": [
+   {
+    "t": "ELEGIR",
+    "d": "El alumno decide qué hace cuando se atasca",
+    "icono": "diana"
+   },
+   {
+    "t": "ERROR",
+    "d": "Se usa, no se borra",
+    "icono": "hoja_error"
+   }
+  ]
+ },
+ "decreto": {
+  "cita": "…aceptando el error como parte del proceso de aprendizaje…",
+  "pasos": [
+   {
+    "t": "Atasco",
+    "icono": "reloj"
+   },
+   {
+    "t": "Pista",
+    "icono": "bombilla"
+   },
+   {
+    "t": "Nuevo intento",
+    "icono": "grafica"
+   }
+  ],
+  "aviso": "Si solo felicitas el acierto, no estás trabajando este criterio.",
+  "fuente": "Competencia específica 7 · Decreto 66/2022 (Cantabria)"
+ },
+ "clase": {
+  "pasos": [
+   {
+    "t": "RETO",
+    "d": "Pon un reto abierto",
+    "icono": "pieza_amarillo"
+   },
+   {
+    "t": "ATASCO",
+    "d": "Deja un rato de atasco",
+    "icono": "reloj"
+   },
+   {
+    "t": "¿DÓNDE?",
+    "d": "Pide que señalen dónde",
+    "icono": "lupa"
+   },
+   {
+    "t": "PISTA",
+    "d": "Buscad la pista del error",
+    "icono": "bombilla"
+   },
+   {
+    "t": "2.º INTENTO",
+    "d": "Segundo intento",
+    "icono": "grafica"
+   }
+  ]
+ },
+ "actividad": {
+  "titulo": "Detectives del error",
+  "icono": "documento_lupa",
+  "observa": [
+   "resuelve un reto",
+   "rodea el paso que falla",
+   "escribe qué pista te da",
+   "y repite"
+  ],
+  "observas": "Observas: señala dónde falló, explica la pista y lo intenta de otra forma."
+ },
+ "miras": {
+  "ejemplo": "Detectives del error",
+  "filas": [
+   {
+    "t": "ACTITUD",
+    "d": "Elige seguir probando en vez de abandonar"
+   },
+   {
+    "t": "RETO",
+    "d": "Se enfrenta a uno que no sale a la primera"
+   },
+   {
+    "t": "PERSEVERANCIA",
+    "d": "Prueba más de una estrategia"
+   },
+   {
+    "t": "RESPONSABILIDAD",
+    "d": "Hace su parte y revisa lo suyo"
+   },
+   {
+    "t": "ERROR",
+    "d": "Lo señala sin borrarlo"
+   },
+   {
+    "t": "APRENDIZAJE",
+    "d": "Dice qué hará distinto"
+   }
+  ]
+ },
+ "mas": {
+  "actividades": [
+   {
+    "t": "Mi escalera de intentos",
+    "d": "Anota cada estrategia antes de pedir ayuda."
+   },
+   {
+    "t": "El reto en pareja",
+    "d": "Reparten tareas, prueban y revisan."
+   }
+  ],
+  "web_t": "¿Quieres más ejemplos de actividades para evaluar este criterio?",
+  "web_d": "Los iré subiendo a la web (enlace en mi perfil)."
+ },
+ "cierre": {
+  "pregunta": [
+   "¿Qué frase oyes",
+   "más cuando",
+   "algo no sale?",
+   "¿Y qué respondes?"
+  ],
+  "oro": [
+   3
+  ],
+  "tam": 44,
+  "tarjeta": "Elige una pieza y trabájala esta semana",
+  "fuente": "Criterio: Decreto 66/2022 (Cantabria).",
+  "credito": "Me inspiro en Jo Boaler, «Mentalidades matemáticas». Actividades: idea propia.",
+  "top_tarjeta": 300,
+  "top_libros": 262,
+  "top_piz": 420
+ }
+}

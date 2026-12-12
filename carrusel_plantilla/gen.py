@@ -45,7 +45,7 @@ S.append(f'''<div class=tit style="top:18px;font-size:36px;text-align:left;left:
 <div class=lbl style="top:108px;left:34px">TEXTO LITERAL</div>
 <div class="papel cita" style="top:144px;height:{L.get('alto', 330)}px;font-size:{L.get('tam', 17)}px">“{marcar(L['texto'], L['claves'])}”
 <div class=fuente>{e(L['fuente'])}</div></div>
-{IC('hojas', 190, 'left:8px;top:470px;transform:rotate(-8deg)')}{IC('lapiz', 210, 'left:150px;top:458px')}
+{IC(L.get('iconos', ['hojas', 'lapiz'])[0], 190, 'left:8px;top:470px;transform:rotate(-8deg)')}{IC(L.get('iconos', ['hojas', 'lapiz'])[1], 210, 'left:150px;top:458px')}
 <div class=nota style="left:356px;top:490px">{''.join(f'<div>{e(x)}</div>' for x in L['proceso'])}</div>''')
 
 # 3 · SEIS PIEZAS
@@ -63,7 +63,7 @@ for i, q in enumerate(K['palabras']):
     kk += f'''<div class="papel kc" style="left:{30 + i * 246}px"><div class=kh style="background:{c}">{e(q['t'])}</div>
 {IC(q['icono'], 196, 'display:block;margin:6px auto 0')}<div class=kd>{e(q['d'])}</div></div>'''
 S.append(f'''<div class=lbl style="top:16px;left:50%;transform:translateX(-50%)">La pizarra de Nico</div>
-{titulo('La clave está en', 'dos palabras', 48, 40)}{kk}''')
+{titulo('La clave está en', K.get('titulo2', 'dos palabras'), 48, 40)}{kk}''')
 
 # 5 · LO DICE EL DECRETO
 D = C['decreto']
@@ -90,8 +90,7 @@ S.append(f'''{titulo('Cómo trabajarlo', 'en clase', 14, 40)}{cc}''')
 # 7 · ACTIVIDAD
 A = C['actividad']
 ch = ''.join(f'<li><em>✓</em>{e(x)}</li>' for x in A['observa'])
-S.append(f'''<div class=num style="left:26px;top:16px;width:34px;height:34px;font-size:18px">7</div>
-{titulo('Una actividad que', 'evalúa justo lo que pide', 52, 33)}
+S.append(f'''{titulo('Una actividad que', 'evalúa justo lo que pide', 52, 33)}
 <div class="papel act">{e(A['titulo'])}</div>{IC(A['icono'], 176, 'left:338px;top:140px;transform:rotate(6deg)')}
 <ul class="papel chk">{ch}</ul>
 <div class=obs>{e(A['observas'])}</div>''')
@@ -114,9 +113,9 @@ Z = C['cierre']
 lin = ''.join(f'<div class="{"oro" if i in Z.get("oro", []) else ""}">{e(l)}</div>' for i, l in enumerate(Z['pregunta']))
 S.append(f'''{etiqueta('LA PIZARRA DE NICO')}
 <div class=preg style="top:44px;font-size:{Z.get('tam', 52)}px">{lin}</div>
-<div class="papel fin"><h3>{e(Z['tarjeta'])}</h3><p>Cuéntamelo en comentarios</p></div>
+<div class="papel fin" style="top:{Z.get('top_tarjeta', 410)}px"><h3>{e(Z['tarjeta'])}</h3><p>Cuéntamelo en comentarios</p></div>
 {IC('libros', 150, 'left:338px;top:{0}px'.format(Z.get('top_libros', 380)))}{IC('cuaderno_check', 110, 'left:418px;top:{0}px;transform:rotate(8deg)'.format(Z.get('top_libros', 380) + 40))}
-<div class=pie style="bottom:46px;left:30px">{e(Z['fuente'])}</div>''')
+<div class=pie style="bottom:{58 if Z.get('credito') else 46}px;left:30px;right:{30 if Z.get('credito') else 150}px;font-size:11.5px;line-height:1.45">{e(Z['fuente'])}{('<br>' + e(Z['credito'])) if Z.get('credito') else ''}</div>''')
 
 # --- línea de tiza que cruza TODAS las diapositivas (idea «sigue la línea»: invita a deslizar)
 import math
@@ -131,8 +130,8 @@ css = css.replace('FUENTES/', R('fonts') + '/').replace('PIZARRA', R('assets/piz
 out = f'<!doctype html><meta charset=utf-8><style>{css}</style><body>'
 for i, b in enumerate(S):
     pizarrin = ''
-    if i == 0: pizarrin = IMG('mascot.png', 'left:182px;top:548px;width:112px;z-index:6;transform:rotate(-5deg)')
-    if i == 9: pizarrin = IMG('mascot.png', 'left:346px;top:556px;width:108px;z-index:6')
+    if i == 0: pizarrin = IMG('mascot.png', 'left:168px;top:520px;width:150px;z-index:6;transform:rotate(-5deg)')
+    if i == 9: pizarrin = IMG('mascot.png', 'left:368px;top:{0}px;width:140px;z-index:6'.format(C['cierre'].get('top_piz', 440)))
     linea = f'<svg class=linea viewBox="{i * 540} 0 540 675">{LINEA}</svg>'
     out += f'<div class=s id=s{i + 1}>{linea}{b}{pizarrin}<div class=nv></div></div>'
 open(os.path.join(CAR, 'slides.html'), 'w', encoding='utf-8').write(out)

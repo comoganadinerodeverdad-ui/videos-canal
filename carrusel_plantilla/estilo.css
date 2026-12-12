@@ -55,7 +55,7 @@
 .obs{position:absolute;left:30px;right:30px;top:510px;height:82px;background:#C4A470;border-radius:16px;font-family:Lora,serif;font-weight:700;font-size:18px;line-height:1.3;padding:0 18px;display:flex;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.16),0 10px 20px rgba(0,0,0,.28)}
 .sub2{position:absolute;left:0;right:0;top:102px;text-align:center;color:#C4A470;font-weight:600;font-size:14px}
 .filas{position:absolute;left:30px;right:30px;top:134px;display:flex;flex-direction:column;gap:8px}
-.fila{border-radius:12px;padding:7px 14px;background-image:url(PAPEL)!important;background-blend-mode:multiply;box-shadow:0 3px 0 rgba(0,0,0,.15),0 6px 12px rgba(0,0,0,.22)}
+.fila{border-radius:12px;padding:10px 14px;background-image:url(PAPEL)!important;background-blend-mode:multiply;box-shadow:0 3px 0 rgba(0,0,0,.15),0 6px 12px rgba(0,0,0,.22)}
 .fila b{display:block;font-weight:800;font-size:13.5px;letter-spacing:.3px}.fila span{display:block;font-size:11.5px;font-weight:600;color:#33433a;line-height:1.3;margin-top:1px}
 .pie2{position:absolute;left:34px;bottom:34px;color:#C4A470;font-weight:700;font-size:13.5px}
 .mas{position:absolute;left:30px;right:30px;top:126px;display:flex;flex-direction:column;gap:14px}

@@ -200,10 +200,8 @@ def i_libros():
     for i, (c, w, dx, r) in enumerate([('verde', 1.9, 0.0, 0), ('coral', 1.75, 0.08, -3), ('azul', 1.8, -0.05, 2)]):
         z = -0.55 + i * 0.42
         caja((w, 0.9, 0.38), (dx, 0.2, z), c, rot=(0, r, 0), bevel=0.04)
-        caja((w - 0.12, 0.9, 0.3), (dx + 0.08, 0.15, z), 'blanco', rot=(0, r, 0), bevel=0.02)
-        caja((w, 0.9, 0.38), (dx - 0.02, 0.3, z), c, rot=(0, r, 0), bevel=0.04)
+        caja((0.16, 0.92, 0.28), (dx + w / 2 - 0.1, 0.2, z), 'blanco', rot=(0, r, 0), bevel=0.02)
         caja((0.1, 0.05, 0.3), (dx - w / 2 + 0.35, -0.27, z), 'dorado', rot=(0, r, 0), bevel=0.01)
-    cil(0.05, 0.6, (0.4, -0.1, 0.1), 'oscuro', rot=(0, 0, 0))
 
 def i_cuaderno_check():
     caja((1.55, 0.1, 1.9), (0, 0.1, 0), 'blanco', rot=(0, -6, 0), bevel=0.04)
@@ -257,12 +255,12 @@ def i_estrella():
     prisma(estrella_pts(1.0, 0.45), 0.3, 'amarillo', bevel=0.09)
 
 def i_pieza():
-    r = 0.22; pts = []
-    for x, z in [(-0.75, -0.75), (0.75, -0.75)]: pts.append((x, z))
-    # lado derecho con saliente
-    pts += [(0.75, -0.18)] + [(0.75 + r * 1.1 * math.cos(a(t)) + r * 1.0, r * math.sin(a(t))) for t in range(-150, 151, 15)] + [(0.75, 0.18)]
-    pts += [(0.75, 0.75), (0.18, 0.75)] + [(r * math.sin(a(t)) * -1, 0.75 + r * 1.0 + r * 1.1 * math.cos(a(t)) * -1) for t in range(-150, 151, 15)][::-1] + [(-0.18, 0.75), (-0.75, 0.75)]
-    pts += [(-0.75, 0.18)] + [(-0.75 + r * 1.0 - r * 1.1 * math.cos(a(t)), r * math.sin(a(t)) * -1) for t in range(-150, 151, 15)] + [(-0.75, -0.18)]
+    r = 0.24; pts = [(-0.75, -0.75), (0.75, -0.75)]
+    pts += [(0.97 + r * math.cos(a(t)), r * math.sin(a(t))) for t in range(-156, 157, 12)]
+    pts += [(0.75, 0.75)]
+    pts += [(r * math.cos(a(t)), 0.97 + r * math.sin(a(t))) for t in range(-66, 247, 12)]
+    pts += [(-0.75, 0.75)]
+    pts += [(-0.75 + 0.22 * math.cos(a(t)), 0.22 * math.sin(a(t))) for t in range(90, -91, -12)]
     prisma(pts, 0.28, PIEZA_COLOR, bevel=0.06, rot=-12)
 
 def i_tiza():
@@ -292,7 +290,23 @@ def i_movil():
     caja((1.0, 0.12, 1.9), (0, 0.05, 0), 'oscuro', bevel=0.12); caja((0.84, 0.05, 1.62), (0, -0.02, 0.02), 'azul', bevel=0.04)
     for i, c in enumerate(['amarillo', 'coral', 'menta', 'blanco']): caja((0.3, 0.03, 0.3), (-0.18 + (i % 2) * 0.36, -0.06, 0.45 - (i // 2) * 0.4), c, bevel=0.05)
 
-ICONOS = dict(lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
+def i_hoja_error():
+    hoja(1.55, 1.95, (-0.15, 0.1, 0.0), 'blanco', rot=-5)
+    for i, w in enumerate([0.9, 0.75, 0.95, 0.6, 0.85]):
+        z = 0.65 - i * 0.32
+        caja((w, 0.03, 0.09), (-0.3 - (0.9 - w) / 2, 0.04, z), 'azulosc' if i != 2 else 'oscuro', rot=(0, -5, 0), bevel=0.03)
+        caja((0.12, 0.03, 0.09), (0.32, 0.04, z - 0.03), 'menta' if i != 2 else 'coral', rot=(0, -5, 0), bevel=0.03)
+    o = toro(0.62, 0.05, (-0.12, -0.06, 0.02), 'rojo'); o.scale = (1.05, 1, 0.42)
+    prisma([(-0.95, -0.17), (0.72, -0.17), (0.72, 0.17), (-0.95, 0.17)], 0.3, 'amarillo', y=-0.25, bevel=0.05, rot=55, dx=0.6, dz=-0.55)
+    prisma([(0.72, -0.17), (1.08, -0.05), (1.08, 0.05), (0.72, 0.17)], 0.26, 'madera', y=-0.25, bevel=0.02, rot=55, dx=0.6, dz=-0.55)
+    prisma([(-1.25, -0.17), (-0.95, -0.17), (-0.95, 0.17), (-1.25, 0.17)], 0.3, 'coral', y=-0.25, bevel=0.07, rot=55, dx=0.6, dz=-0.55)
+
+def i_escalera():
+    for i in range(4):
+        caja((0.55, 0.7, 0.32 * (i + 1)), (-0.85 + i * 0.55, 0.1, -0.9 + 0.16 * (i + 1)), ['menta', 'azul', 'amarillo', 'coral'][i], bevel=0.04)
+    prisma(estrella_pts(0.3, 0.13), 0.14, 'amarillo', y=-0.2, bevel=0.03, dx=0.8, dz=0.55)
+
+ICONOS = dict(hoja_error=i_hoja_error, escalera=i_escalera, lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
               libro_abierto=i_libro_abierto, bombilla=i_bombilla, engranaje=i_engranaje, bocadillos=i_bocadillos, sobre=i_sobre,
               sobre_cerrado=i_sobre_cerrado, libros=i_libros, cuaderno_check=i_cuaderno_check, grafica=i_grafica, regla=i_regla,
               matraz=i_matraz, planta=i_planta, reloj=i_reloj, termometro=i_termometro, estrella=i_estrella, tiza=i_tiza,
