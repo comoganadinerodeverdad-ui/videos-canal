@@ -9,6 +9,7 @@ Estado: Nico eligió la propuesta A (12-dic). Formato y estructura: `produccion/
 - **Enfoque:** la actitud se trabaja dando algo concreto que hacer cuando no sale. No basta con decir «ánimo».
 - **Autora:** Jo Boaler, «Mentalidades matemáticas» (Sirio, 2020). Actividades: idea propia.
 - **Fichas:** en `fichas/` (guía general + 3 retos).
+- **Color (Nico, 12-dic):** sin rosa, coral ni dorado tostado, tampoco en las diapositivas. Usar amarillo `#F0CD5A`, menta y azul.
 
 ## Las diez diapositivas
 1. **Portada:** «“Yo no valgo para las mates.” ¿Y ahora qué?» + «Mates 6.º · Criterio 7.2».
@@ -17,7 +18,7 @@ Estado: Nico eligió la propuesta A (12-dic). Formato y estructura: `produccion/
 4. **La clave está en dos palabras:** «Elegir» (el alumno decide qué hace cuando se atasca) y «Error» (se usa, no se borra).
 5. **Lo dice el propio decreto:** «aceptando el error como parte del proceso de aprendizaje» (competencia específica 7). Flujo: atasco → pista → nuevo intento. Advertencia: «Si solo felicitas el acierto, no estás trabajando este criterio».
 6. **Cómo trabajarlo en clase:** 1 Pon un reto abierto · 2 Deja un rato de atasco · 3 Pide que señalen dónde · 4 Buscad la pista del error · 5 Segundo intento.
-7. **Actividad principal, «Detectives del error»:** resuelve un reto, rodea el paso que falla, escribe qué pista te da y repite. Se observa: señala dónde falló, explica la pista, lo intenta de otra forma.
+7. **Actividad principal, «Detectives del error»:** tres soluciones inventadas con fallos típicos (la hora 18:95, 1/2 + 1/3 = 2/5 y la camiseta que sube y baja un 10 %). El alumnado señala el paso que falla, explica la pista y lo arregla. Se observa: encuentra el error, explica por qué pasa, lo intenta de otra forma.
 8. **Qué miras en cada pieza:**
    - Actitud: elige seguir probando en vez de abandonar.
    - Reto: se enfrenta a uno que no sale a la primera.
@@ -25,7 +26,7 @@ Estado: Nico eligió la propuesta A (12-dic). Formato y estructura: `produccion/
    - Responsabilidad: hace su parte y revisa lo suyo.
    - Error: lo señala sin borrarlo.
    - Aprendizaje: dice qué hará distinto.
-9. **Dos actividades más:** «Mi escalera de intentos» (anota cada estrategia antes de pedir ayuda) y «El reto en pareja» (reparten tareas, prueban y revisan). «Los iré subiendo a la web (enlace en mi perfil)».
+9. **Dos actividades más:** «Mi escalera de intentos» (bicicletas y triciclos, con niveles) y «El reto en pareja: el huerto» (24 m de valla, con un giro cuando aparece una pared). «Los iré subiendo a la web (enlace en mi perfil)».
 10. **Cierre:** «¿Qué frase oyes más cuando algo no sale? ¿Y qué respondes?» + «Criterio: Decreto 66/2022 (Cantabria)» + «Me inspiro en Jo Boaler, “Mentalidades matemáticas”. Actividades: idea propia.»
 
 ## Estrategia
