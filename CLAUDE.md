@@ -152,7 +152,7 @@ del carrusel:
   - `window.listo` espera al `loadeddata` de los vídeos.
   - Sincroniza el momento clave del clip (como el `TICKET`) con la palabra que lo dice.
 - **Escenas nuevas casi siempre (Nico, 12-dic: «lo que mejora siempre es la innovación»):** en cada reel, las escenas de
-  Blender se hacen NUEVAS. Reutilizar una de la biblioteca (`produccion/biblioteca_blender/CATALOGO.md`) es solo para casos
+  Blender se hacen NUEVAS. Reutilizar una de la biblioteca (`produccion/biblioteca_blender/CATALOGO.md`) es SOLO si de verdad hace falta y para casos
   muy puntuales: como mucho una vez de vez en cuando, nunca en reels seguidos y nunca como norma. Cada escena nueva se guarda
   en la biblioteca al entregar (`clip.webm`, `clip.mp4`, `escena.py`, `tira.jpg` y una fila en el catálogo), sobre todo para
   aprender de su código y hacer la siguiente mejor.

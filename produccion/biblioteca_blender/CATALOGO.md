@@ -10,7 +10,7 @@ cosas nuevas y mejores.
 ## Cómo se usa
 1. **Por defecto, cada reel lleva escenas de Blender nuevas**, con objetos, metáforas y movimientos que no se hayan visto.
    Para no repetirse sin querer, mira antes qué hay en el catálogo.
-2. **Reutilizar una escena tal cual es la excepción:** solo de vez en cuando, como mucho una en ese reel, nunca en reels
+2. **Reutilizar una escena tal cual es la excepción:** SOLO si de verdad hace falta (si no, no) y muy de vez en cuando, como mucho una en ese reel, nunca en reels
    seguidos y nunca como norma. Se copia `clip.webm` y se sincroniza su momento clave con la palabra
    (`clipMap(GT, inicio, 0, segundo_de_la_palabra, MOMENTO_CLAVE)`, como en `reel_2026-12-17/reel.html`).
 3. El código `escena.py` sí se aprovecha siempre: sirve de punto de partida para escenas nuevas (`comun.py` y `logo_nv.png`
