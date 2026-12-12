@@ -12,7 +12,7 @@ Referencias reales: `ejemplos/lengua/` (Lengua 6.º, criterio 5.1; 10 diapositiv
 - Imágenes: ilustraciones propias (SVG/iconos, Pizarrín). Nada de personas reales, nada de datos de alumnado, centro ni tutor. Nunca la palabra «IA» en las diapositivas.
 
 ## Estructura de 10 diapositivas (la del carrusel aprobado de Lengua)
-1. **Portada:** pregunta-gancho grande + «Lengua 6.º · Criterio 5.1» (área, curso, criterio). Primer vistazo = lo que hace que paren.
+1. **Portada (título MUY grande, ver sección «PORTADA CON TÍTULO GRANDE» de COLA.md):** pregunta-gancho grande + «Lengua 6.º · Criterio 5.1» (área, curso, criterio). Primer vistazo = lo que hace que paren.
 2. **Texto literal** del criterio (Decreto 66/2022, Cantabria, BOC n.º 135; verificado en el BOC CVE-2022-5545) con las palabras clave subrayadas y la fuente.
 3. **«Desmontado en seis piezas»**: seis tarjetas de colores numeradas con icono.
 4. **La clave está en dos palabras** (las dos expresiones del criterio que más pesan, explicadas).

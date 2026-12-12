@@ -56,6 +56,14 @@ Lee `produccion/carruseles/LEEME.md` (formato, estructura de 10 diapositivas, ej
 Encargo original de Nico (11-dic 19:27):
 Lee `produccion/web_v2/ENCARGO.md`: analiza https://fichasadaptadas.com/ y reforma nuestra web (portada con promesa, entrada por curso, ficha de muestra, cifras, miniaturas, novedades, buscador, «Cómo funciona») y prepara el selector de fichas adaptadas por tipo de alumno. Todo gratis; entrega en `entregas` (`produccion/web_v2/`), nunca a `main`.
 
+## PORTADA CON TÍTULO GRANDE (orden de Nico, 12-dic 10:04) — vale para todos los reels y carruseles nuevos
+En el perfil la portada se ve como una miniatura muy pequeña y la gente no lee el título (pasó con «La risa también enseña»). Por eso, en el primer fotograma del reel y en la diapositiva 1 de cada carrusel:
+- **El título (el gancho) es lo más grande de la pantalla:** ocupa casi todo el ancho de la tarjeta, letra Lora en negrita, mínimo unos 120 px de alto de letra en 1080×1920 (en carrusel 1080×1350, igual de grande) y como mucho 6–8 palabras en 2–4 líneas. Si el gancho es más largo, usa una versión corta SOLO para la portada y la frase completa la dices con la voz.
+- **Que se lea en miniatura:** pruébalo reduciendo la portada a 200 px de ancho; si no se lee, es pequeña. Contraste alto (texto oscuro sobre tarjeta crema, o crema/dorado sobre verde).
+- **Zona segura para la cuadrícula del perfil:** en la cuadrícula Instagram recorta la portada al centro en formato 3:4; pon el título y lo importante en el centro, lejos de los bordes (respeta también las zonas seguras de siempre).
+- Menos adornos alrededor del título: Pizarrín o el personaje, pequeños y a un lado; nada que compita con el texto.
+Compruébalo y enseña la portada en miniatura junto al vídeo cuando entregues.
+
 ## Blender: AL MENOS 2 escenas 3D por reel (regla de Nico, 11-dic, reforzada)
 Nico tiene días de sobra: en CADA reel haz AL MENOS DOS escenas con Blender (módulo `bpy`, sin tarjeta gráfica), repartidas a lo largo del vídeo (no las dos juntas), con un objeto o metáfora de lo que dice la voz (un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave...). Pueden ser más de dos si encaja. Nunca menos de dos. El resto del reel sigue con tu sistema de personajes 3D y cámara viva.
 - Ejemplo y guía: `produccion/assets/blender/` (escena_libro_cine.py y LEEME.md). Ya hay una escena de prueba aprobada por Nico: `produccion/cola/2026-12-15/clips/escena3d_libro_entrada_cine.mp4` (libro + entrada de cine); úsala en el reel del cine hacia las frases 3 y 4 («Pues con los libros lo hacemos» / «A la salida del cine nadie examina»), o haz una mejor con más tiempo de render.
