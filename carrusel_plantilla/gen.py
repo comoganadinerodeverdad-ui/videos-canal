@@ -33,7 +33,7 @@ p = C['portada']
 lin = ''.join(f'<div class="{"oro" if i in p.get("oro", []) else ""}">{e(l)}</div>' for i, l in enumerate(p['pregunta']))
 S.append(f'''{etiqueta('LA PIZARRA DE NICO')}
 <div class=preg style="top:52px">{lin}</div>
-<div class=pildora style="top:{p.get('top_pildora', 238)}px">{e(C['area']).upper()} {e(C['curso'])}<br>CRITERIO {e(C['criterio'])}</div>
+<div class=pildora style="top:{p.get('top_pildora', 238)}px">{e(C['area']).upper()} {e(C['curso']).upper()}<br>CRITERIO {e(C['criterio'])}</div>
 {IC(p.get('icono', 'documento_lupa'), 250, 'left:4px;top:356px;transform:rotate(-6deg)')}
 {IMG('maestro_senala.png', 'left:300px;top:352px;height:330px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))')}
 <div class=desliza style="left:26px;top:622px">DESLIZA <b>→</b></div>''')
