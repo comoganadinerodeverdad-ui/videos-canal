@@ -12,6 +12,7 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
   Solo se quitan las tomas repetidas (se queda la última) y los silencios largos.
 - Vertical 1080×1920, **unos 45 s**, H.264 + AAC.
 - Primer fotograma: tarjeta con el gancho, que hace de portada. Marca NV pequeña abajo a la derecha.
+- **PORTADA CON TÍTULO GRANDE** (regla de Nico, 12-dic; reels y carruseles nuevos): ver la sección «Portada» más abajo.
 - Mucho movimiento, ilustraciones o personajes 3D de dibujos, poco texto en pantalla y música propia suave por
   debajo de la voz.
 - Final: tarjeta de crédito «Me inspiro en …» (ver Reglas de contenido).
@@ -46,6 +47,26 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - Texto en pantalla corto, de tamaño pequeño o mediano, sin párrafos ni subtítulos grandes.
 - La mascota **Pizarrín** (una pizarra con ojos, brazos y piernas, dibujada en SVG) aparece en todas las escenas: mira,
   salta, camina y saluda.
+
+## Portada con título grande (regla de Nico, 12-dic; vale para todos los reels y carruseles nuevos)
+En el perfil la portada se ve diminuta y la gente no leía el título. En el primer fotograma del reel y en la diapositiva 1
+del carrusel:
+- **El gancho es lo más grande de la pantalla:** casi todo el ancho de la tarjeta, Lora negrita, mínimo unos 120 px de letra
+  (en 1080×1920 y en 1080×1350), con un máximo de 6 a 8 palabras en 2 a 4 líneas. Si el gancho es más largo, pon una versión
+  corta SOLO en la portada; la frase completa la dice la voz. Es la única excepción a «no cambiar el texto en pantalla».
+- Contraste alto: texto oscuro `#1B261F` sobre tarjeta crema, y la palabra clave en coral o rojo.
+- Centrado: la cuadrícula del perfil recorta a 3:4. Al reel le quita unos 240 px arriba y abajo, y al carrusel unos 34 px
+  por cada lado. El título va en el centro, lejos de los bordes, respetando las zonas seguras.
+- Pocos adornos: Pizarrín y el personaje, pequeños y a un lado. El sello del gancho, pequeño y debajo de la tarjeta.
+- Cómo está hecho:
+  - Reel: clase `.portada` con `portada([líneas])` en `reel_feedback/reel.html`. `fitPortada()` ajusta la letra entre
+    120 y 170 px.
+  - Carrusel: `.portada` en `carrusel_plantilla/gen.py`. El script AJUSTE la deja entre 60 y 86 px CSS, que son 120–172 px
+    en el JPG.
+  - Las dos avisan si el título no cabe.
+- **Comprobación obligatoria:** `produccion/herramientas/miniatura.py portada.jpg` hace la portada a 200 px y el recorte 3:4.
+  `montar.sh` y el `capturar.js` del carrusel la generan solos: `portada_miniatura.png`. Si no se lee a 200 px, es pequeña.
+  **Al entregar, enséñale a Nico la miniatura junto al vídeo o el carrusel** (SendUserFile).
 
 ## Personajes y aula (versión 3: la aprobada)
 - Fondo: foto del aula generada con Gemini (`personaje/aula.jpg`), con tres planos: `aula` (general), `pizarra`
@@ -141,6 +162,7 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 - `node capturar.js --solo t1,t2,…` para ver instantes concretos. Revisa después la hoja de contactos de todo el vídeo
   a 2 fps (`ffmpeg -vf fps=2,scale=150:-1,tile=…`).
 - Comprueba que hay al menos 2 escenas de Blender separadas entre sí en la hoja de contactos.
+- Comprueba que la portada se lee en `portada_miniatura.png` (200 px y recorte 3:4) y envíasela a Nico con la entrega.
 - Comprueba con ffprobe la duración, la resolución, los fps y los códecs. Comprueba también que la voz suena desde el
   segundo 0, que la música queda claramente por debajo, que el pico de volumen no pasa de −1 dB, que ninguna imagen
   está quieta 2 s o más y que la marca NV es visible en todos los fotogramas.

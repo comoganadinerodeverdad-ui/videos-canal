@@ -47,3 +47,8 @@ fi
 
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact "$OUT"
 echo "Hecho: $OUT"
+
+# PORTADA CON TÍTULO GRANDE (regla de Nico, 12-dic): portada en miniatura (200 px y recorte 3:4 de la cuadrícula)
+# para revisarla y enseñársela a Nico junto al vídeo.
+ffmpeg -v error -y -i "$OUT" -frames:v 1 -q:v 2 portada.jpg
+python3 "$(dirname "$0")/../produccion/herramientas/miniatura.py" portada.jpg portada_miniatura.png || true

@@ -42,3 +42,10 @@ Requisitos: Node con Playwright y Chromium, Python 3 con numpy y ffmpeg.
 - `personaje/recortar2.py`: recorta las hojas `maestro_poses3.png`, `nina_poses.png` y `nino_poses.png` (4 poses cada una) y escribe `personaje/poses.js` con sus proporciones.
 - `pj(id, pose, x, pies, alto)` coloca un recorte y `poseOn(t, desde, hasta)` cambia de pose con un pequeño rebote.
 - `sfx.py`: efectos de sonido sintetizados a partir de `eventos.json` (los genera la captura).
+
+
+## Portada con título grande (regla de Nico, 12-dic)
+- La tarjeta del gancho es `O('s1_card', 510, 800, portada([...líneas]), 'portada')`: de 2 a 4 líneas, con un máximo de 6 a
+  8 palabras (versión corta si el gancho es largo). `fitPortada()` ajusta la letra entre 120 y 170 px.
+- El maestro, el sello y Pizarrín van pequeños y a los lados. El `reel_feedback.mp4` guardado es el de antes de esta regla.
+- `montar.sh` saca `portada.jpg` y `portada_miniatura.png` (200 px y recorte 3:4). Enséñasela a Nico al entregar.

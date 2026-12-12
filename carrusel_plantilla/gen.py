@@ -28,15 +28,18 @@ def etiqueta(t, top=20): return f'<div class=etq style="top:{top}px"><i></i><spa
 def titulo(a, b, top=22, tam=40): return f'<div class=tit style="top:{top}px;font-size:{tam}px">{e(a)}<br><em>{e(b)}</em></div>'
 S = []
 
-# 1 · PORTADA
+# 1 · PORTADA CON TÍTULO GRANDE (regla de Nico, 12-dic): el gancho es lo más grande, oscuro sobre tarjeta crema,
+# 6–8 palabras en 2–4 líneas, centrado (la cuadrícula del perfil recorta los lados a 3:4) y legible a 200 px de ancho.
+# Si el gancho es largo, pon en portada.pregunta una versión corta. La letra la ajusta el script AJUSTE (60–86 px CSS = 120–172 px reales).
 p = C['portada']
-lin = ''.join(f'<div class="{"oro" if i in p.get("oro", []) else ""}">{e(l)}</div>' for i, l in enumerate(p['pregunta']))
+lin = ''.join(f'<div class="ln{" oro" if i in p.get("oro", []) else ""}">{e(l)}</div>' for i, l in enumerate(p['pregunta']))
 S.append(f'''{etiqueta('LA PIZARRA DE NICO')}
-<div class=preg style="top:52px">{lin}</div>
-<div class=pildora style="top:{p.get('top_pildora', 238)}px">{e(C['area']).upper()} {e(C['curso']).upper()}<br>CRITERIO {e(C['criterio'])}</div>
-{IC(p.get('icono', 'documento_lupa'), 250, 'left:4px;top:356px;transform:rotate(-6deg)')}
-{IMG('maestro_senala.png', 'left:300px;top:352px;height:330px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))')}
-<div class=desliza style="left:26px;top:622px">DESLIZA <b>→</b></div>''')
+<div class=portada-col>
+ <div class="papel portada">{lin}</div>
+ <div class=pildora-p>{e(C['area']).upper()} {e(C['curso']).upper()} · CRITERIO {e(C['criterio'])}</div>
+</div>
+{IMG('maestro_senala.png', 'right:88px;bottom:0;height:236px;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))')}
+<div class=desliza style="left:150px;bottom:40px">DESLIZA <b>→</b></div>''')
 
 # 2 · TEXTO LITERAL
 L = C['literal']
@@ -130,9 +133,20 @@ css = css.replace('FUENTES/', R('fonts') + '/').replace('PIZARRA', R('assets/piz
 out = f'<!doctype html><meta charset=utf-8><style>{css}</style><body>'
 for i, b in enumerate(S):
     pizarrin = ''
-    if i == 0: pizarrin = IMG('mascot.png', 'left:168px;top:520px;width:150px;z-index:6;transform:rotate(-5deg)')
+    if i == 0: pizarrin = IMG('mascot.png', 'left:36px;bottom:16px;width:104px;z-index:6;transform:rotate(-5deg)')
     if i == 9: pizarrin = IMG('mascot.png', 'left:368px;top:{0}px;width:140px;z-index:6'.format(C['cierre'].get('top_piz', 440)))
     linea = f'<svg class=linea viewBox="{i * 540} 0 540 675">{LINEA}</svg>'
     out += f'<div class=s id=s{i + 1}>{linea}{b}{pizarrin}<div class=nv></div></div>'
+# AJUSTE: cada línea del título de portada llena el ancho de la tarjeta, entre 60 y 86 px CSS (120–172 px en el JPG).
+out += '''<script>document.fonts.ready.then(() => {
+  document.querySelectorAll('.portada').forEach(c => {
+    c.style.fontSize = '86px';
+    const caja = c.clientWidth - 32, ancho = caja * .97, max = Math.max(...[...c.querySelectorAll('.ln')].map(l => l.scrollWidth));
+    const fs = Math.max(60, Math.min(86, Math.floor(86 * ancho / max)));
+    c.style.fontSize = fs + 'px';
+    if (max * fs / 86 > caja) console.log('PORTADA: el título no cabe ni a 60 px; acórtalo o pártelo en más líneas');
+  });
+  window.ajustado = true;
+});</script>'''
 open(os.path.join(CAR, 'slides.html'), 'w', encoding='utf-8').write(out)
 print('slides.html', len(S), 'diapositivas')

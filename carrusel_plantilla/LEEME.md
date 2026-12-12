@@ -32,3 +32,12 @@ Norma completa: `produccion/carruseles/LEEME.md` en la rama `entregas`. Ejemplos
 - Otros trucos posibles, cuando el tema lo pida: un objeto que va cambiando un poco en cada diapositiva (un sobre
   que se abre), un icono que viaja por la línea, una palabra borrosa que se aclara al final o el zoom hacia un detalle.
 - Nunca: logotipos de marcas, personas reales (salvo el avatar de Nico), datos de alumnado o del centro, ni la palabra «IA».
+
+
+## Portada con título grande (regla de Nico, 12-dic)
+- En `contenido.json`, `portada.pregunta` lleva el gancho en 2 a 4 líneas, con un máximo de 6 a 8 palabras. Si es largo,
+  pon una versión corta. `portada.oro` marca la línea que va en rojo.
+- El título va oscuro sobre una tarjeta crema, centrado, con la letra ajustada sola (60–86 px CSS, es decir, 120–172 px
+  reales). Debajo va la píldora del área, el curso y el criterio. El avatar y Pizarrín van pequeños abajo.
+- `capturar.js` genera `portada_miniatura.png`, con la portada a 200 px y el recorte 3:4 de la cuadrícula. Se la enseñas a
+  Nico al entregar. Si sale el aviso «PORTADA: el título no cabe», acorta el título o pártelo en más líneas.

@@ -29,6 +29,12 @@
   .card { width: 790px; box-sizing: border-box; padding: 42px 50px 48px; background: #F1EAD6;
           border: 6px solid #1B261F; border-radius: 40px; box-shadow: 0 12px 0 #1B261F;
           font-family: Lora; font-weight: 700; font-size: 72px; line-height: 1.16; color: #1B261F; text-align: center; }
+  /* PORTADA CON TÍTULO GRANDE (regla de Nico, 12-dic): el gancho es lo más grande, legible a 200 px de ancho,
+     centrado dentro del recorte 3:4 de la cuadrícula (y 240–1680). fitPortada() ajusta la letra al ancho. */
+  .portada { width: 860px; box-sizing: border-box; padding: 40px 34px 50px; background: #F1EAD6;
+             border: 8px solid #1B261F; border-radius: 46px; box-shadow: 0 14px 0 #1B261F;
+             font-family: Lora; font-weight: 700; font-size: 150px; line-height: 1.04; color: #1B261F; text-align: center; }
+  .portada .ln { display: table; margin: 0 auto; white-space: nowrap; }
   .pill { font-family: Poppins; font-weight: 700; font-size: 34px; color: #1B261F; background: #C4A470;
           border: 5px solid #1B261F; border-radius: 999px; padding: 10px 34px; box-shadow: 0 7px 0 #1B261F; white-space: nowrap; }
   .kw { font-family: Lora; font-weight: 700; text-transform: uppercase; white-space: nowrap; position: relative;
@@ -146,6 +152,17 @@ const O = (id, x, y, inner, cls = '', style = '') =>
 const U = id => `<svg class="u" viewBox="0 0 100 14" preserveAspectRatio="none"><path id="${id}_u" pathLength="1" d="M2 9 Q 26 3 50 8 T 98 6"/></svg>`;
 const hl = (id, txt) => `<span class="hl" id="${id}">${txt}${U(id)}</span>`;
 const kw = (id, x, y, txt, col, size) => O(id, x, y, `<span class="kw" style="color:${col};font-size:${size}px">${txt}${U(id + 'k')}</span>`);
+const portada = lineas => lineas.map(l => `<span class="ln">${l}</span>`).join('');
+// Ajusta la letra de cada tarjeta de portada para que la línea más larga llene el ancho (tope 170 px, mínimo 120 px).
+function fitPortada() {
+  document.querySelectorAll('.portada').forEach(c => {
+    c.style.fontSize = '170px';
+    const ancho = (c.clientWidth - 68) * .9, max = Math.max(...[...c.querySelectorAll('.ln')].map(l => l.scrollWidth));
+    const fs = Math.max(120, Math.min(170, Math.floor(170 * ancho / max)));
+    c.style.fontSize = fs + 'px';
+    if (fs === 120 && max * 120 / 170 > ancho) console.warn('PORTADA: el título no cabe ni a 120 px; acórtalo o pártelo en más líneas');
+  });
+}
 const svgFull = inner => `<svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920">${inner}</svg>`;
 
 function arrow(id, x0, y0, cx, cy, x1, y1, col, w = 9) {
@@ -405,32 +422,29 @@ ESC.push({
   id: 's1_gancho', cola: .4,
   frase: '¿Y si la nota no es lo que más ayuda a aprender?',
   claves: { nota: 'nota', aprender: 'ayuda a aprender' },
+  // Portada: versión corta del gancho (máx. 6–8 palabras, 2–4 líneas). La frase completa la dice la voz.
   html: () => aula('s1_a', { vista: 'aula' }) +
-    maestro('s1_m', 'saludo', 270, 1545, 790) +
-    pj('s1_boy', 'nino_triste', 770, 1565, 440) +
-    O('s1_sheet', 700, 890, sheet('s1_sh', { grade: 5, w: 200 })) +
-    pizShadow('s1_ps', 540, 1580, 160) + O('s1_piz', 540, 1580 - PIZ_FEET(160), piz('s1_p', 160)) +
-    O('s1_q', 900, 1050, `<div style="font-family:Lora;font-weight:700;font-size:130px;color:${C.yellow};text-shadow:0 7px 0 ${C.dark}">?</div>`) +
+    maestro('s1_m', 'saludo', 190, 1640, 560) +
+    O('s1_sheet', 860, 1290, sheet('s1_sh', { grade: 5, w: 150 })) +
+    pizShadow('s1_ps', 850, 1640, 120) + O('s1_piz', 850, 1640 - PIZ_FEET(120), piz('s1_p', 120)) +
     O('s1_label', 540, 214, 'LA PIZARRA DE NICO', 'label') +
-    O('s1_card', 528, 462, `¿Y si la ${hl('s1_hn', 'nota')} no es<br>lo que más <span style="white-space:nowrap">${hl('s1_ha', 'ayuda a aprender')}?</span>`, 'card') +
-    svgFull(arrow('s1_arr', 430, 650, 500, 760, 580, 830, C.coral)),
+    O('s1_card', 510, 800, portada([`¿La ${hl('s1_hn', 'nota')}`, 'ayuda a', hl('s1_ha', 'aprender?')]), 'portada') +
+    svgFull(arrow('s1_arr', 660, 1130, 730, 1190, 800, 1225, C.coral)),
   draw(t, D, K) {
     drawAula('s1_a', t, GT);
     // Portada: todo visible desde el fotograma 0
     S('s1_label', sway(t, 1, .5));
-    S('s1_card', breathe(t, .01, .6), sway(t, .5, .35, 1));
+    S('s1_card', breathe(t, .008, .6), sway(t, .3, .35, 1));
     HL('s1_hn', t, K.nota, C.coral, .22);
     HL('s1_ha', t, K.aprender, C.red, .12);
     setMaestro('s1_m', t);
-    setPj('s1_boy', t, 0, shake(t, HOOK + .3, 5, .5), hop(t, K.nota + .3, 14, .35));
     S('s1_sheet', { r: 8 }, bob(t, 10, .6), shake(t, HOOK + .3, 12, .5), shake(t, K.nota + .4, 10, .6));
     A('s1_sh_g', 222, 128, E(t, HOOK, 'stamp', .35), pulse(t, K.nota + .4, .3, .55));
     arrowAt('s1_arr', t, K.nota + .05, .45);
     setPiz('s1_p', t, { look: t > K.nota + .1 && t < K.aprender ? [-7, -8] : t >= K.aprender ? [5, -9] : [-4, -4],
       armR: t > K.aprender ? -95 - 10 * Math.sin(TAU * 1.5 * t) : 0, mouth: t > K.aprender ? -.6 : 1, ph: .8,
       wow: t > HOOK + .3 && t < HOOK + 1 ? 1 : 0 });
-    S('s1_piz', bob(t, 4, .9), hop(t, HOOK + .3, 45, .35), hop(t, K.aprender, 35, .4));
-    S('s1_q', E(t, K.aprender + .1, 'pop', .6), sway(t, 12, .9));
+    S('s1_piz', bob(t, 4, .9), hop(t, HOOK + .3, 30, .35), hop(t, K.aprender, 24, .4));
   }
 });
 
@@ -929,7 +943,7 @@ function renderAt(t) {
 }
 calcTimes(); build(); renderAt(0);
 window.renderAt = renderAt;
-window.listo = Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })));
+window.listo = document.fonts.ready.then(() => { fitPortada(); renderAt(0); }).then(() => Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))));
 
 // Vista previa: ?play reproduce en tiempo real, ?t=12.3 congela un instante
 const q = new URLSearchParams(location.search);
