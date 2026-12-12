@@ -239,7 +239,7 @@ th = '<tr><th style="width:19%;background:#2D3E36;color:#fff">Pieza</th>' + ''.j
 tr = ''.join(f'<tr style="height:100px"><td style="background:#2D3E36;color:#fff"><b>{i}. {r[0]}</b><br><small>Reto {r[1]}</small></td>' + ''.join(f'<td>{x}</td>' for x in r[2:]) + '</tr>' for i,r in enumerate(rub,1))
 g2 = (f'<table>{th}{tr}</table><p><b>Cómo usarla:</b> marca un nivel por pieza en cada reto y quédate con el que más se repite.</p>'
       '<div class="tres"><div class="card">Actividad: ______</div><div class="card">Fecha: ______</div><div class="card">Nivel que más se repite: ____</div></div>')
-guia = pag('Matemáticas · 6.º de primaria · Guía general', 'El error también enseña', g1) + pag('Rúbrica', 'Rúbrica del criterio 7.2', g2)
+guia = pag('Matemáticas · 5.º y 6.º de primaria · Guía general', 'El error también enseña', g1) + pag('Rúbrica', 'Rúbrica del criterio 7.2', g2)
 
 docs = {'mates-7-2-reto1-detectives-del-error': r1, 'mates-7-2-reto2-mi-escalera-de-intentos': r2, 'mates-7-2-reto3-el-huerto-en-pareja': r3, 'mates-7-2-guia-general': guia}
 with sync_playwright() as p:

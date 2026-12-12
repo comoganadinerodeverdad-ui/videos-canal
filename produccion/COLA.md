@@ -91,10 +91,18 @@ El enlace de la web va en un BLOQUE APARTE, bien visible, entre líneas separado
 `━━━━━━━━━━━━━━━` / `👉 FICHAS PARA DESCARGAR, GRATIS 👈` / `🌐 lapizarradenico.netlify.app` / `(enlace también en mi perfil)` / `━━━━━━━━━━━━━━━`.
 En YouTube además va el enlace completo con https:// para que sea clicable. Vale para reels, carruseles y Shorts. Solo si hay material en la web.
 
+## Lote web del lunes 14-dic: aprobado por Nico (12-dic)
+Nico respondió en el chat del análisis: «Si. Aprobado todo». Incluye:
+1. **Fichas Lengua 7.2** (`cola/2026-12-15/fichas/`) y **Mates 7.2** (`cola/2026-12-16/fichas/`): tienen su «ok». Van enlazadas en su criterio (las de Lengua, antes del 15-dic 08:00).
+2. **10 PDF ya publicados, corregidos** (en Android se veían bloques rosa): copiar `produccion/web_pendiente/materiales/*.pdf` encima de `docs/materiales/`. Mismos nombres y mismo contenido; no hay que tocar enlaces.
+3. Archivos de Google (ver arriba) y la app instalable sobre el `docs/` actual (la web v2 sigue EN PAUSA).
+
+Para publicar el lote: enseñar la vista previa el lunes y publicar con su respuesta, recordándole que ya lo aprobó el 12-dic.
+
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
 | — | Web v2 (encargo `produccion/web_v2/ENCARGO.md`: portada, cursos, cifras, buscador, PWA y fichas adaptadas) | EN PAUSA (12-dic: Nico no la aprueba todavía; «se puede mejorar mucho», se retoma más adelante). NO publicar ni mezclar en el lote web: el lote sigue con el `docs/` actual de main (+ PWA y archivos de Google ya preparados). Nueva web, sin prisa: cuando Nico la retome, partir de `produccion/web_v2/` y sus notas |
 | 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | programado (publica la tarea de Claude en mar 15-dic 08:00 Madrid; el asistente de recogida NO debe volver a programarlo) |
 | 2026-12-17 | Reel «Cómo funciona mi web» (idea propia, sin autor) | programado (publica la tarea de Claude el jue 17-dic 08:00 Madrid, solo si la web con app instalable está publicada; el asistente de recogida NO debe volver a programarlo) |
-| 2026-12-16 | Carrusel Mates 5.º y 6.º, criterio 7.2: el error (Jo Boaler). Spec en `produccion/cola/2026-12-16/carrusel.md`. Fichas en `fichas/` pendientes del «ok» de Nico (van al lote web del lun 14) | aprobado (12-dic, Nico: curso «5.º y 6.º»; `2026-12-16/carrusel/01-10.jpg` + `caption.txt`) |
+| 2026-12-16 | Carrusel Mates 5.º y 6.º, criterio 7.2: el error (Jo Boaler). Spec en `produccion/cola/2026-12-16/carrusel.md`. Fichas en `fichas/` con el «ok» de Nico (12-dic), van al lote web del lun 14 | aprobado (12-dic, Nico: curso «5.º y 6.º»; `2026-12-16/carrusel/01-10.jpg` + `caption.txt`) |
