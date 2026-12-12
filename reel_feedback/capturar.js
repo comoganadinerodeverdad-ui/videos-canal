@@ -56,7 +56,7 @@ async function openPage(browser) {
   await Promise.all(pages.map(async page => {
     while (next < jobs.length) {
       const job = jobs[next++];
-      await page.evaluate(t => window.renderAt(t), job.t);
+      await page.evaluate(async t => { window.renderAt(t); if (window.esperaFrame) await window.esperaFrame(); }, job.t);
       await page.screenshot({ path: job.file, type: 'jpeg', quality: 94 });
       if (++done % 150 === 0) console.log(`  ${done}/${jobs.length} fotogramas (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     }
