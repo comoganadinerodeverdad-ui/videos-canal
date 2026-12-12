@@ -151,6 +151,10 @@ del carrusel:
   - `window.esperaFrame()` espera a los `seeked` y dos rAF. `capturar.js` lo llama tras cada `renderAt`.
   - `window.listo` espera al `loadeddata` de los vídeos.
   - Sincroniza el momento clave del clip (como el `TICKET`) con la palabra que lo dice.
+- **Biblioteca de escenas (Nico, 12-dic):** `produccion/biblioteca_blender/CATALOGO.md`. Antes de crear una escena, mira
+  si alguna sirve y reutilízala (como mucho una reutilizada por reel, y nunca en reels seguidos). Cuando la escena es
+  nueva, la creas, y al entregar la añades a la biblioteca: `clip.webm`, `clip.mp4`, `escena.py`, `tira.jpg` y una fila
+  en el catálogo.
 - Une cada escena 3D con el resto mediante una transición (cortinilla, zoom a través del objeto) y guarda el mp4 del
   clip en el proyecto.
 
