@@ -9,52 +9,41 @@ F = REPO/'reel_feedback'/'fonts'
 def face(fam, f, w): return f"@font-face{{font-family:'{fam}';src:url(data:font/ttf;base64,{b64(F/f)});font-weight:{w}}}"
 FONTS = face('Lora','Lora.ttf','400 700')+face('Pop','Poppins-Regular.ttf',400)+face('Pop','Poppins-SemiBold.ttf',600)+face('Pop','Poppins-Bold.ttf',700)
 
-PIZ = '''<svg class="piz" viewBox="0 0 90 120"><rect x="6" y="4" width="78" height="88" rx="9" fill="#F0CD5A"/><rect x="13" y="11" width="64" height="70" rx="4" fill="#3C5548"/>
+PIZ = '''<svg class="piz" viewBox="0 0 90 120"><rect x="6" y="4" width="78" height="88" rx="9" fill="#C4A470"/><rect x="13" y="11" width="64" height="70" rx="4" fill="#3C5548"/>
 <circle cx="33" cy="33" r="10" fill="#fff"/><circle cx="57" cy="33" r="10" fill="#fff"/><circle cx="35" cy="34" r="4.5" fill="#1B261F"/><circle cx="55" cy="34" r="4.5" fill="#1B261F"/>
-<path d="M32 54q13 12 26 0" fill="none" stroke="#F1EAD6" stroke-width="3.5" stroke-linecap="round"/><path d="M33 92v16M57 92v16" stroke="#F0CD5A" stroke-width="5"/>
-<ellipse cx="29" cy="111" rx="10" ry="5" fill="#F0CD5A"/><ellipse cx="61" cy="111" rx="10" ry="5" fill="#F0CD5A"/></svg>'''
+<path d="M32 54q13 12 26 0" fill="none" stroke="#F1EAD6" stroke-width="3.5" stroke-linecap="round"/><path d="M33 92v16M57 92v16" stroke="#C4A470" stroke-width="5"/>
+<ellipse cx="29" cy="111" rx="10" ry="5" fill="#C4A470"/><ellipse cx="61" cy="111" rx="10" ry="5" fill="#C4A470"/></svg>'''
 ICO = '''<svg class="ico" viewBox="0 0 90 70"><rect x="5" y="6" width="58" height="58" rx="10" fill="#F1EAD6"/><path d="M20 24h14M27 17v14M40 24h14M20 48h14M40 43h14M40 53h14" stroke="#2D3E36" stroke-width="4.5" stroke-linecap="round"/><circle cx="72" cy="20" r="14" fill="#F0CD5A"/><path d="M67 16q1-7 8-5q5 4-3 9v3M72 28v1" fill="none" stroke="#1B261F" stroke-width="3" stroke-linecap="round"/></svg>'''
 
 CSS = FONTS + '''
 @page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:'Pop';color:#1B261F;font-size:13px;line-height:1.45}
 .pag{width:210mm;height:297mm;background:#F1EAD6;display:flex;flex-direction:column;overflow:hidden;page-break-after:always}
-header{background:#2D3E36;color:#F1EAD6;border-bottom:7px solid #F0CD5A;padding:20px 40px 16px;position:relative;min-height:128px}
-header .tag{display:inline-block;background:#F0CD5A;color:#1B261F;border-radius:20px;padding:3px 14px;font-weight:700;font-size:12px}
+header{background:#2D3E36;color:#F1EAD6;border-bottom:7px solid #C4A470;padding:20px 40px 16px;position:relative;min-height:128px}
+header .tag{display:inline-block;background:#C4A470;color:#1B261F;border-radius:20px;padding:3px 14px;font-weight:700;font-size:12px}
 header h1{font-family:'Lora';font-size:29px;line-height:1.15;margin-top:10px;max-width:520px}
 header .piz{position:absolute;right:36px;top:16px;width:70px}header .ico{position:absolute;right:130px;top:36px;width:76px}
 main{flex:1;padding:14px 40px 10px;display:flex;flex-direction:column;gap:11px;min-height:0}
 footer{background:#2D3E36;color:#F1EAD6;font-size:10.5px;padding:9px 40px;display:flex;justify-content:space-between;align-items:center}
-footer b{color:#F0CD5A}.nv{width:28px;height:28px;border-radius:50%;background:#F0CD5A;color:#1B261F;font-weight:700;display:flex;align-items:center;justify-content:center}
+footer b{color:#F0CD5A}.nv{width:28px;height:28px;border-radius:50%;background:#C4A470;color:#1B261F;font-weight:700;display:flex;align-items:center;justify-content:center}
 .nf{display:flex;gap:40px;font-weight:600}.nf div{border-bottom:2px solid #1B261F;padding-bottom:3px}.nf div:first-child{flex:1}.nf div:last-child{width:210px}
-.card{background:#fff;border-radius:12px;padding:11px 15px}.borde{border:2px solid #F0CD5A}
+.card{background:#fff;border-radius:12px;padding:11px 15px}.borde{border:2px solid #C4A470}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 h3{font-family:'Lora';font-size:16px;line-height:1.25;margin-bottom:3px}
-.paso{display:flex;gap:12px}.num{flex:none;width:32px;height:32px;border-radius:50%;background:#F0CD5A;border:2px solid #1B261F;font-weight:700;display:flex;align-items:center;justify-content:center}
+.paso{display:flex;gap:12px}.num{flex:none;width:32px;height:32px;border-radius:50%;background:#C4A470;border:2px solid #1B261F;font-weight:700;display:flex;align-items:center;justify-content:center}
 .crece{flex:1;display:flex;flex-direction:column;min-height:0}.chips span{display:inline-block;background:#2D3E36;color:#F1EAD6;border-radius:14px;padding:3px 13px;margin-left:8px;font-size:12px}
 ul.v{list-style:none}ul.v li:before{content:"✓ ";font-weight:700;color:#2D3E36}ul,ol{padding-left:18px}ul.v{padding-left:0}
-.caja{border:1.8px dashed #6f8a7c;border-radius:10px;padding:7px 11px;font-weight:600;flex:1}.caja small{display:block;font-weight:400;font-size:11.5px;color:#4a5a50}
+.caja{border:1.8px dashed #9a8a68;border-radius:10px;padding:7px 11px;font-weight:600;flex:1}.caja small{display:block;font-weight:400;font-size:11.5px;color:#4a5a50}
 .rejilla{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;margin-top:9px;min-height:0}
-.renglones{flex:1;margin-top:8px;min-height:60px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#b9b9b9 31px,#b9b9b9 32.5px)}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:12px}th{background:#F0CD5A;text-align:left}th,td{border:1.5px solid #1B261F;padding:6px 8px;vertical-align:top}
+.renglones{flex:1;margin-top:8px;min-height:60px;}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:12px}th{background:#C4A470;text-align:left}th,td{border:1.5px solid #1B261F;padding:6px 8px;vertical-align:top}
 .antes{background:#2D3E36;color:#F1EAD6;border-radius:12px;padding:10px 16px;display:grid;grid-template-columns:130px 1fr 1fr;gap:4px 12px;font-size:12px}
 .antes h3{color:#F0CD5A;grid-row:span 3}.antes span:before{content:"☐ ";font-size:15px}
 .osc{background:#2D3E36;color:#F1EAD6;border-radius:12px;padding:9px 13px}.osc h3{color:#F0CD5A;font-size:14px}
 .pill{background:#2D3E36;color:#fff;border-radius:10px;font-size:10px;padding:1px 9px;margin-left:6px;font-family:'Pop'}
 '''
 
-def _logo():
-    import io
-    from PIL import Image
-    im = Image.open(REPO/'produccion'/'assets'/'logo_nv.png').convert('RGBA')
-    osc, ama = (45,62,54), (240,205,90)
-    lum = lambda c: 0.299*c[0]+0.587*c[1]+0.114*c[2]
-    def tono(c):
-        t = max(0.0, min(1.0, (lum(c)-lum(osc))/(lum((224,184,124))-lum(osc))))
-        return tuple(round(o+t*(a-o)) for o,a in zip(osc,ama)) + (c[3],)
-    im.putdata([tono(c) for c in (im.get_flattened_data() if hasattr(im,'get_flattened_data') else im.getdata())])
-    buf = io.BytesIO(); im.save(buf, 'PNG'); return base64.b64encode(buf.getvalue()).decode()
-NVIMG = f'<img src="data:image/png;base64,{_logo()}" style="width:30px;height:30px">'
+NVIMG = f'<img src="data:image/png;base64,{b64(REPO/"produccion"/"assets"/"logo_nv.png")}" style="width:30px;height:30px">'
 PIE = f'<footer><span><b>La pizarra de Nico</b> · @la.pizarra.de.nico · Criterio: Decreto 66/2022 (Cantabria), BOC n.º 135</span>{NVIMG}</footer>'
 CRED = 'Me inspiro en Jo Boaler, «Mentalidades matemáticas». Aplicación a primaria: idea propia.'
 CRIT = 'Elegir actitudes positivas ante retos matemáticos, tales como la perseverancia y la responsabilidad, valorando el error como una oportunidad de aprendizaje.'
@@ -212,7 +201,7 @@ r3 = pag(t(3,'1 de 4: El encargo'), T3, NF + intro(
     + linea('Antes de calcular: ¿todos los huertos de 24 m tienen la misma superficie? Sí / No. ¿Por qué?') + RENG))
 r3 += pag(t(3,'2 de 4: Probamos huertos'), T3, NF + paso(2,'Apuntad todos los intentos','Largo + ancho + largo + ancho tiene que dar 24. Si no da, no borréis: marcad qué ha pasado.',
     mt(tabla([('Largo','14%'),('Ancho','14%'),('Valla (m)','18%'),('Superficie (m²)','22%'),('¿Qué aprendemos?','32%')], [['']*5 for _ in range(6)], 40)), False)
-    + paso(2,'Dibujad el mejor','Cada cuadrito es un metro. ¿Qué forma tiene?','<div style="flex:1;margin-top:8px;min-height:170px;background-image:linear-gradient(#c9c9c9 1px,transparent 1px),linear-gradient(90deg,#c9c9c9 1px,transparent 1px);background-size:22px 22px"></div>'))
+    + paso(2,'Dibujad el mejor','Cada cuadrito es un metro. ¿Qué forma tiene?','<div class="cuadricula" style="flex:1;margin-top:8px;min-height:170px"></div>'))
 r3 += pag(t(3,'3 de 4: Revisamos con otra pareja'), T3, NF + revision(['¿Todos los huertos válidos gastan 24 m?','¿Se distingue la valla (m) de la superficie (m²)?','¿Cada persona ha hecho su tarea?','¿Se entiende por qué eligen ese huerto?'],'Intercambiad las hojas con otra pareja. La otra pareja marca.'))
 r3 += pag(t(3,'4 de 4: ¡El giro!'), T3, NF + paso(4,'Ahora hay una pared','El huerto va pegado a una pared, así que la valla solo cubre tres lados. Seguís teniendo 24 m. <b>Cambiad de tarea.</b> ¿Gana la misma forma? Apostamos: Sí / No.',
     PARED + mt(tabla([('a (m)','20%'),('b = 24 − a − a','30%'),('Superficie a × b (m²)','50%')], [['4','16','64'],['5','',''],['6','',''],['7','',''],['8','','']], 30)), False)
@@ -231,7 +220,7 @@ r3 += maestro(T3, 'Problema abierto de perímetro y superficie con un giro: al a
     ['Si mezclan perímetro y superficie: contar cuadritos y rodear con cuerda.','Con pared, si suman cuatro lados: señalar cuál no lleva valla.','Si una persona lo hace todo: cambiar ya las tareas.'])
 
 # ---------- GUÍA GENERAL ----------
-col = ['#F0CD5A','#8FCFAE','#8DBBD6','#F0CD5A','#8FCFAE','#8DBBD6']
+col = ['#C4A470','#8FCFAE','#8DBBD6','#F0CD5A','#F1EAD6','#C4A470']
 piezas = [('Elegir actitudes positivas','Decide seguir, probar o pedir ayuda concreta.'),('Ante retos matemáticos','Problemas que no salen a la primera.'),
           ('Perseverancia','Cambia de estrategia y continúa.'),('Responsabilidad','Hace su parte y revisa lo que hace.'),
           ('Valorar el error','No lo esconde: lo mira.'),('Oportunidad de aprendizaje','Usa lo que ha visto en el siguiente intento.')]
@@ -239,14 +228,14 @@ g1 = (f'<div class="card borde"><b>Criterio 7.2 (tercer ciclo), literal.</b> «{
       '<div class="card"><h3>Qué es este criterio</h3>No pide solo resultados. Pide observar qué hace el alumnado cuando un problema cuesta y qué hace con sus errores. Decir «ánimo» no basta: estas actividades le dan algo concreto que hacer cuando no sale.</div>'
       '<h3>Las piezas que se observan</h3><div class="dos">' + ''.join(f'<div class="card"><div class="paso"><span class="num" style="background:{col[i]}">{i+1}</span><div><b>{a}</b><br>{b}</div></div></div>' for i,(a,b) in enumerate(piezas)) + '</div>'
       '<div class="tres"><div class="osc"><h3>1. Cuenta el reto</h3>Lee en voz alta el reto de la ficha.</div><div class="osc"><h3>2. Deja atascarse</h3>Espera antes de ayudar.</div><div class="osc"><h3>3. Observa</h3>Mira las piezas y usa la rúbrica.</div></div>'
-      f'<div class="tres"><div class="card" style="background:#F0CD5A"><h3>1 · {T1}</h3>Piezas 1 · 5 · 6</div><div class="card" style="background:#8FCFAE"><h3>2 · {T2}</h3>Piezas 2 · 3 · 4</div><div class="card" style="background:#8DBBD6"><h3>3 · El reto en pareja</h3>Piezas 3 · 4 · 5</div></div><p><i>{CRED}</i></p>')
+      f'<div class="tres"><div class="card" style="background:#C4A470"><h3>1 · {T1}</h3>Piezas 1 · 5 · 6</div><div class="card" style="background:#8FCFAE"><h3>2 · {T2}</h3>Piezas 2 · 3 · 4</div><div class="card" style="background:#8DBBD6"><h3>3 · El reto en pareja</h3>Piezas 3 · 4 · 5</div></div><p><i>{CRED}</i></p>')
 rub = [('Actitud','1','Abandona si no se le acompaña.','Sigue cuando se le anima.','Elige por sí mismo seguir o pedir ayuda concreta.','Además anima a otros a seguir.'),
        ('Retos','2','Espera a que se lo expliquen.','Empieza con una pista.','Empieza aunque no conozca el camino.','Busca variantes del reto.'),
        ('Perseverancia','2 · 3','Hace un solo intento.','Repite con pequeños cambios.','Cambia de estrategia cuando no sale.','Compara estrategias y explica cuál conviene.'),
        ('Responsabilidad','2 · 3','No termina su parte.','Hace su parte si se le recuerda.','Hace su parte y la comprueba.','Ayuda a organizar y revisar el trabajo.'),
        ('Valorar el error','1 · 3','Lo borra o lo esconde.','Ve que hay un fallo.','Señala dónde está y explica por qué.','Saca una regla útil para otros problemas.'),
        ('Aprendizaje','1','Repite el mismo fallo.','Lo corrige con ayuda.','Usa la pista en el siguiente intento.','La aplica a un problema distinto.')]
-th = '<tr><th style="width:19%;background:#2D3E36;color:#fff">Pieza</th>' + ''.join(f'<th style="width:20.25%;background:{c}">{n}</th>' for n,c in [('1 · Empiezo','#FBEAB0'),('2 · Avanzo','#F0CD5A'),('3 · Lo consigo','#8FCFAE'),('4 · Brillo','#8DBBD6')]) + '</tr>'
+th = '<tr><th style="width:19%;background:#2D3E36;color:#fff">Pieza</th>' + ''.join(f'<th style="width:20.25%;background:{c}">{n}</th>' for n,c in [('1 · Empiezo','#C4A470'),('2 · Avanzo','#F0CD5A'),('3 · Lo consigo','#8FCFAE'),('4 · Brillo','#8DBBD6')]) + '</tr>'
 tr = ''.join(f'<tr style="height:100px"><td style="background:#2D3E36;color:#fff"><b>{i}. {r[0]}</b><br><small>Reto {r[1]}</small></td>' + ''.join(f'<td>{x}</td>' for x in r[2:]) + '</tr>' for i,r in enumerate(rub,1))
 g2 = (f'<table>{th}{tr}</table><p><b>Cómo usarla:</b> marca un nivel por pieza en cada reto y quédate con el que más se repite.</p>'
       '<div class="tres"><div class="card">Actividad: ______</div><div class="card">Fecha: ______</div><div class="card">Nivel que más se repite: ____</div></div>')
@@ -258,6 +247,10 @@ with sync_playwright() as p:
     for nombre, cuerpo in docs.items():
         h = f'<!doctype html><meta charset="utf-8"><style>{CSS}</style>{cuerpo}'
         pg.set_content(h); pg.evaluate('document.fonts.ready'); pg.emulate_media(media='print')
+        pg.evaluate('''()=>{const raya=(p,css)=>{const d=document.createElement('div');d.style.cssText='position:absolute;'+css;p.appendChild(d)};
+          document.querySelectorAll('.renglones,.cuadricula').forEach(e=>{e.style.position='relative';e.style.overflow='hidden';const h=e.clientHeight,w=e.clientWidth;
+          if(e.classList.contains('renglones')){for(let y=31;y<h;y+=32)raya(e,`left:0;right:0;top:${y}px;border-top:1.5px solid #b9b9b9`)}
+          else{for(let y=0;y<h;y+=22)raya(e,`left:0;right:0;top:${y}px;border-top:1px solid #c9c9c9`);for(let x=0;x<w;x+=22)raya(e,`top:0;bottom:0;left:${x}px;border-left:1px solid #c9c9c9`)}})}''')
         mal = pg.evaluate('''()=>[...document.querySelectorAll('.pag')].map((s,i)=>{const m=s.querySelector('main');let max=0;
           m.querySelectorAll('*').forEach(e=>{if(!e.closest('svg'))max=Math.max(max,e.getBoundingClientRect().bottom)});
           const o=[...m.querySelectorAll('.card,.rejilla,.caja')].some(e=>e.scrollHeight>e.clientHeight+3);

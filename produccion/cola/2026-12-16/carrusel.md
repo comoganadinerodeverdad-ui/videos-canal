@@ -9,7 +9,6 @@ Estado: Nico eligió la propuesta A (12-dic). Formato y estructura: `produccion/
 - **Enfoque:** la actitud se trabaja dando algo concreto que hacer cuando no sale. No basta con decir «ánimo».
 - **Autora:** Jo Boaler, «Mentalidades matemáticas» (Sirio, 2020). Actividades: idea propia.
 - **Fichas:** en `fichas/` (guía general + 3 retos).
-- **Color (Nico, 12-dic):** sin rosa, coral ni dorado tostado, tampoco en las diapositivas. Usar amarillo `#F0CD5A`, menta y azul.
 
 ## Las diez diapositivas
 1. **Portada:** «“Yo no valgo para las mates.” ¿Y ahora qué?» + «Mates 6.º · Criterio 7.2».

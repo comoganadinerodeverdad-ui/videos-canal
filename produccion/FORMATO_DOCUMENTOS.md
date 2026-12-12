@@ -49,3 +49,7 @@ Nombres de archivo: `docs/materiales/<area>-reto<n>-<nombre>.pdf`, `<area>-exp<n
 
 ## Colores (decidido por Nico, 11-dic)
 Nada de rosa ni coral en los documentos descargables: las etiquetas, bordes, números de paso y cabeceras de tabla van en dorado `#C4A470` (con menta, azul y amarillo de la marca si hace falta distinguir niveles). Fondo verde oscuro y crema como siempre.
+
+## Renglones y cuadrículas (12-dic)
+Nunca con fondos repetidos ni degradados de CSS (`repeating-linear-gradient`, `linear-gradient`): en el visor de PDF del móvil se ven como un bloque rosa.
+Dibujar cada línea con un borde (ver `produccion/cola/2026-12-16/fichas/gen.py`).
