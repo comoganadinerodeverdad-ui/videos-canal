@@ -117,6 +117,7 @@ del carrusel:
 - **Ambiente de aula:** `ambiente.py` hace un tono de sala, un recreo lejano y algún sonido suelto, muy bajito.
   `AMBIENTE_VOL=1.0` por defecto (0 = sin ambiente).
 - **Blender más real:** en cada escena, `realismo(cam, objetivo)` y `mat_real(nombre, color, 'papel'|'madera'|'carton'|…)`.
+  Con texturas y luz reales de **Poly Haven** (CC0): `hdri_luz()` y `mat_ph()`. Ver `produccion/biblioteca_blender/polyhaven/LEEME.md`.
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 

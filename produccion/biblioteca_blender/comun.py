@@ -134,3 +134,49 @@ def mat_real(name, hexcolor, tipo='papel', rough=0.6, metal=0.0, escala=None, fu
     bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = fz; bm.inputs['Distance'].default_value = .02
     nt.links.new(tx.outputs['Fac'], bm.inputs['Height']); nt.links.new(bm.outputs['Normal'], b.inputs['Normal'])
     return m
+
+
+# ---------------------------------------------------------------------------
+# POLY HAVEN (CC0): texturas y cielos de luz reales. Se descargan con produccion/biblioteca_blender/polyhaven.py.
+# PH apunta a produccion/biblioteca_blender/polyhaven (cámbialo si copias comun.py a otro sitio).
+# ---------------------------------------------------------------------------
+PH = os.environ.get('POLYHAVEN', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'produccion', 'biblioteca_blender', 'polyhaven'))
+if not os.path.isdir(PH):
+    PH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'polyhaven')
+
+def hdri_luz(nombre='art_studio_1k', fuerza=0.8, fondo='#2D3E36'):
+    """Ilumina con la luz real de un HDRI (reflejos y luz de ventana), pero la cámara sigue viendo el fondo de la marca."""
+    w = bpy.context.scene.world; nt = w.node_tree; nt.nodes.clear()
+    env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(PH, 'hdri', nombre + '.hdr'))
+    luz = nt.nodes.new('ShaderNodeBackground'); luz.inputs['Strength'].default_value = fuerza
+    col = nt.nodes.new('ShaderNodeBackground'); col.inputs['Color'].default_value = hexc(fondo); col.inputs['Strength'].default_value = 1.0
+    lp = nt.nodes.new('ShaderNodeLightPath'); mx = nt.nodes.new('ShaderNodeMixShader'); out = nt.nodes.new('ShaderNodeOutputWorld')
+    nt.links.new(env.outputs['Color'], luz.inputs['Color'])
+    nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs['Fac'])
+    nt.links.new(luz.outputs['Background'], mx.inputs[1]); nt.links.new(col.outputs['Background'], mx.inputs[2])
+    nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+
+def mat_ph(name, textura, escala=1.0, tinte=None, mezcla=0.0):
+    """Material con texturas reales de Poly Haven (color, rugosidad y relieve). tinte + mezcla (0–1) lo tiñen con la paleta
+    conservando la veta o el grano (mezcla 0.8–0.95 para que se vea claramente coral, menta, etc.)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    d = os.path.join(PH, 'texturas', textura)
+    co = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (escala,) * 3
+    nt.links.new(co.outputs['Generated'], mp.inputs['Vector'])
+    def tex(f, color=True):
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.join(d, f)); t.projection = 'BOX'; t.projection_blend = .2
+        if not color: t.image.colorspace_settings.name = 'Non-Color'
+        nt.links.new(mp.outputs['Vector'], t.inputs['Vector']); return t
+    dif = tex('diff.jpg'); salida = dif.outputs['Color']
+    if tinte:
+        # color de la paleta con un poco del color de la textura; la veta o el grano siguen en el relieve
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1 - mezcla
+        mx.inputs['A'].default_value = hexc(tinte)
+        bc = nt.nodes.new('ShaderNodeBrightContrast'); bc.inputs['Bright'].default_value = .35
+        nt.links.new(salida, bc.inputs['Color']); nt.links.new(bc.outputs['Color'], mx.inputs['B']); salida = mx.outputs['Result']
+    nt.links.new(salida, b.inputs['Base Color'])
+    if os.path.exists(os.path.join(d, 'rough.jpg')): nt.links.new(tex('rough.jpg', False).outputs['Color'], b.inputs['Roughness'])
+    if os.path.exists(os.path.join(d, 'nor.jpg')):
+        nm = nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(tex('nor.jpg', False).outputs['Color'], nm.inputs['Color'])
+        nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
+    return m
