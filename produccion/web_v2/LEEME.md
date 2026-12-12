@@ -18,8 +18,8 @@ Las capturas en móvil y en ordenador están en `capturas/`. Primero va el anál
 9. **App instalable (PWA):** `manifest.webmanifest`, `sw.js` e `iconos/`. Ojo: en `main` y en las demás ramas **no
    existía**, así que la he hecho yo. La página siempre trae lo último (red primero) y los PDF abiertos se ven sin
    conexión. Si el navegador lo ofrece, aparece el enlace «Instalar como app».
-10. **Fichas adaptadas:** nueva página (menú → Fichas adaptadas) con las 5 versiones (Estándar, Lectura fácil, Apoyos
-    visuales, Paso a paso y Ampliación), qué cambia en cada una con su principio DUA y el aviso «esta web no diagnostica
+10. **Fichas adaptadas:** nueva página (menú → Fichas adaptadas) con las 5 versiones (Estándar, Dislexia, TEA,
+    TDAH y Altas capacidades), qué cambia en cada una con su principio DUA y el aviso «esta web no diagnostica
     ni decide medidas». En cada reto, el visor tiene un **selector de versión**: las que aún no existen salen como
     «pronto» y el botón como «En preparación». Los nombres y descripciones están pendientes de que Nico los valide.
 
