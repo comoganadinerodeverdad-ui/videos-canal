@@ -36,7 +36,7 @@ lin = ''.join(f'<div class="ln{" oro" if i in p.get("oro", []) else ""}">{e(l)}<
 S.append(f'''{etiqueta('LA PIZARRA DE NICO')}
 <div class=portada-col>
  <div class="papel portada">{lin}</div>
- <div class=pildora-p>{e(C['area']).upper()} {e(C['curso']).upper()} · CRITERIO {e(C['criterio'])}</div>
+ <div class=pildora-p><b>{e(C['area']).upper()} {e(C['curso']).upper()}</b><br>CRITERIO {e(C['criterio'])}</div>
 </div>
 {IMG('maestro_senala.png', 'right:88px;bottom:0;height:236px;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))')}
 <div class=desliza style="left:150px;bottom:40px">DESLIZA <b>→</b></div>''')
