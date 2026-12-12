@@ -74,7 +74,7 @@ s.scale = (9, 3.2, 1); bpy.ops.object.transform_apply(location=False, rotation=F
 s.data.materials.append(mat_ph('suelo', 'oak_veneer_01', 2.5))
 # andar: 2,6 pasos por segundo, de la izquierda hacia el centro, girado 3/4 hacia la cámara
 P = 30 / 1.3
-raiz.rotation_euler = (0, 0, a(-35))
+raiz.rotation_euler = (0, 0, a(35))   # mira hacia donde anda (derecha y hacia la cámara)
 for f in range(1, N + 1):
     t = (f - 1) / N; ph = 2 * math.pi * (f - 1) / P
     anda = 1.0 if f < 74 else max(0.0, 1 - (f - 74) / 10)
