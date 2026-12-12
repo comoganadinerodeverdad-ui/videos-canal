@@ -109,7 +109,8 @@ Ms = C['mas']
 mm = ''.join(f'''<div class="papel ma" style="background-color:{['#F1EAD6', '#8FCFAE'][i]}"><h4>{e(q['t'])}</h4><p>{e(q['d'])}</p></div>''' for i, q in enumerate(Ms['actividades']))
 S.append(f'''{titulo('Dos actividades más', 'para evaluar este criterio', 14, 34)}<div class=mas>{mm}
 <div class="papel ma" style="background-color:#F0CD5A;padding-right:150px"><h4>{e(Ms['web_t'])}</h4><p>{e(Ms['web_d'])}</p></div></div>
-{IMG('nina_tableta.png', 'right:34px;top:404px;height:196px;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))')}''')
+{IMG('nina_tableta.png', 'right:34px;top:404px;height:196px;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))')}
+<div class=enlace style="top:{Ms.get('top_enlace', 566)}px">{e(C.get('web', 'lapizarradenico.netlify.app'))}</div>''')
 
 # 10 · CIERRE
 Z = C['cierre']

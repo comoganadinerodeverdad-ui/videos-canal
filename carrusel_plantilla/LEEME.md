@@ -41,3 +41,8 @@ Norma completa: `produccion/carruseles/LEEME.md` en la rama `entregas`. Ejemplos
   reales). Debajo va la píldora del área, el curso y el criterio. El avatar y Pizarrín van pequeños abajo.
 - `capturar.js` genera `portada_miniatura.png`, con la portada a 200 px y el recorte 3:4 de la cuadrícula. Se la enseñas a
   Nico al entregar. Si sale el aviso «PORTADA: el título no cabe», acorta el título o pártelo en más líneas.
+- Área, curso y criterio: SIEMPRE grandes, en la píldora de dos líneas bajo el título (regla de Nico, 12-dic).
+
+## Enlace de la web grande (regla de Nico, 12-dic)
+- La diapositiva 9 lleva `lapizarradenico.netlify.app` en una píldora crema, en Lora 28 px CSS, debajo de la tarjeta amarilla.
+  `contenido.json` puede cambiar el enlace con `web` y la altura con `mas.top_enlace` (566 por defecto).

@@ -58,6 +58,9 @@ del carrusel:
 - Centrado: la cuadrícula del perfil recorta a 3:4. Al reel le quita unos 240 px arriba y abajo, y al carrusel unos 34 px
   por cada lado. El título va en el centro, lejos de los bordes, respetando las zonas seguras.
 - Pocos adornos: Pizarrín y el personaje, pequeños y a un lado. El sello del gancho, pequeño y debajo de la tarjeta.
+- **Carrusel: área, curso y criterio SIEMPRE grandes** (Nico, 12-dic: «tiene que ser siempre más grande», que se lea desde el
+  perfil). Van en una píldora coral bajo el título, en dos líneas («MATES 5.º Y 6.º» / «CRITERIO 7.2»), Poppins 800 a 34 px
+  CSS (68 px en el JPG). Nunca más pequeña.
 - Cómo está hecho:
   - Reel: clase `.portada` con `portada([líneas])` en `reel_feedback/reel.html`. `fitPortada()` ajusta la letra entre
     120 y 170 px.
@@ -184,6 +187,9 @@ Nico solo te manda el **audio**. El guion y todo lo demás ya están en la cola.
 ## Carruseles (los hace Code desde el 11-dic)
 - Norma: `produccion/carruseles/LEEME.md` en la rama `entregas`, con la ficha de cada uno en `produccion/cola/<fecha>/carrusel.md`
   (estado `esperando carrusel`). Nivel mínimo: los ejemplos aprobados de Lengua 5.1 y CM 2.3.
+- **Enlace de la web GRANDE** (Nico, 12-dic): en la diapositiva 9, `lapizarradenico.netlify.app` va en una píldora crema
+  con letra Lora negrita de 28 px CSS (56 px en el JPG), debajo de la tarjeta de la web (`mas.top_enlace` la mueve). Nunca en
+  letra pequeña.
 - Plantilla: `carrusel_plantilla/` (`gen.py` + `estilo.css` + `capturar.js`, iconos 3D de Blender en `iconos/`) y ejemplo
   completo en `carrusel_demo_lengua/`. Lee `carrusel_plantilla/LEEME.md`.
 - 10 JPG de 1080×1350, logo NV real en todas, texto literal del criterio sin cambiar ni una letra, Lora y Poppins,
