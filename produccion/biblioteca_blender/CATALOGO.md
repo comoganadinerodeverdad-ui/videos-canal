@@ -3,16 +3,20 @@
 «Las escenas de Blender también guárdalas y reutilízalas para otras veces. Cuando haya que crear nuevas, crea nuevas,
 pero si hay algo que se puede repetir, pues eso.»
 
+**Aclaración de Nico (12-dic): lo que mejora siempre es la innovación.** Casi siempre se hacen escenas NUEVAS. Esta
+biblioteca es para reutilizar solo de forma muy puntual y, sobre todo, para partir de un código que ya funciona y hacer
+cosas nuevas y mejores.
+
 ## Cómo se usa
-1. **Antes de crear una escena nueva para un reel, mira este catálogo.** Si una escena encaja con lo que dice la voz,
-   reutilízala: copia `clip.webm` a `blender/` del reel y sincroniza su momento clave con la palabra
+1. **Por defecto, cada reel lleva escenas de Blender nuevas**, con objetos, metáforas y movimientos que no se hayan visto.
+   Para no repetirse sin querer, mira antes qué hay en el catálogo.
+2. **Reutilizar una escena tal cual es la excepción:** solo de vez en cuando, como mucho una en ese reel, nunca en reels
+   seguidos y nunca como norma. Se copia `clip.webm` y se sincroniza su momento clave con la palabra
    (`clipMap(GT, inicio, 0, segundo_de_la_palabra, MOMENTO_CLAVE)`, como en `reel_2026-12-17/reel.html`).
-2. Si encaja pero no del todo, por ejemplo con otro color u otro objeto, copia `escena.py`, cámbialo y renderízalo como
-   escena nueva (`comun.py` y `logo_nv.png` están aquí al lado). En las versiones nuevas usa `realismo()` y `mat_real()`.
-3. **Cada escena nueva que hagas, añádela aquí al entregar el reel:** una carpeta con `clip.webm` (VP9, 1080×1920, todos
-   los fotogramas clave, para el HTML), `clip.mp4`, `escena.py`, `tira.jpg` (2 fps) y una fila en la tabla.
-4. **No repetir la misma escena en reels seguidos**, y como mucho una escena reutilizada por reel, para que cada vídeo
-   tenga algo nuevo. Al reutilizar, anota el reel en la columna «Usada en».
+3. El código `escena.py` sí se aprovecha siempre: sirve de punto de partida para escenas nuevas (`comun.py` y `logo_nv.png`
+   están aquí al lado). En las nuevas usa `realismo()` y `mat_real()`.
+4. **Cada escena nueva se añade aquí al entregar el reel:** una carpeta con `clip.webm` (VP9, 1080×1920, todos los
+   fotogramas clave), `clip.mp4`, `escena.py`, `tira.jpg` (2 fps) y una fila en la tabla.
 5. Nada de texto dentro de las escenas, con el fondo `#2D3E36` y la paleta de la marca.
 
 `tira.jpg` = 2 fotogramas por segundo, para verla de un vistazo:
