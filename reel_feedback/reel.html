@@ -261,6 +261,9 @@ function maestro(id, pose, x, feetY, h = 800) {
   return O(id + '_sh', x, feetY, `<div style="width:${h * .42}px;height:${h * .055}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
     O(id, x, feetY, `<div style="position:relative;width:${w}px;height:${h}px"><img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${w}px;display:block">${capas}</div>`, 'cb');
 }
+// Boca: DESACTIVADA (Nico, 12-dic: «todo bien excepto el movimiento de boca; si no se puede mejorar, quítalo»).
+// El avatar sigue la voz con el cuerpo (sube y se estira un poco al hablar) y parpadea. HABLA = true la reactiva.
+const HABLA = false;
 // Flota suavemente, se balancea y "habla" con la voz: abre la boca según la envolvente y parpadea cada ~3 s
 function setMaestro(id, t, ...extra) {
   const v = voz();
@@ -275,9 +278,9 @@ function setMaestro(id, t, ...extra) {
     const sil = Math.abs(Math.sin(Math.PI * (4.6 * GT + .35 * Math.sin(TAU * 1.3 * GT) + .2 * Math.sin(TAU * 2.9 * GT + 1))));
     const lv = v < .08 ? 0 : v * (.45 + .55 * sil);
     const ab = cl((lv - .58) / .1), ha = cl((lv - .16) / .08) * (1 - ab);
-    bh.style.opacity = ha.toFixed(3);
+    bh.style.opacity = HABLA ? ha.toFixed(3) : 0;
     const ba = G(id + '_boca_abierta');
-    ba.style.opacity = ab.toFixed(3);
+    ba.style.opacity = HABLA ? ab.toFixed(3) : 0;
     ba.style.transformOrigin = '50% 30%'; ba.style.transform = `scaleY(${(.86 + .22 * cl(v)).toFixed(3)})`;
     const ph = [...id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 7 * .41, c = (GT + ph) % 3.3;
     G(id + '_ojos_cerrados').style.opacity = c > 3.17 ? 1 : 0;

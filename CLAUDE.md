@@ -85,7 +85,7 @@ del carrusel:
 - Para animar personajes nuevos: pídele a Nico hojas de Gemini con 4 poses en cuadrícula 2×2 sobre fondo blanco.
 
 ### Versión 4 (11-dic): cara que habla, poses nuevas y fondos nuevos (ya en la plantilla `reel_feedback/`)
-- **Cara que habla y parpadea:** en las poses de frente (saludo, explica, bienvenida, libro, entrega, movil y senala),
+- **Cara que habla y parpadea** (la boca está DESACTIVADA desde el 12-dic, ver «Más reales»; el parpadeo sigue): en las poses de frente (saludo, explica, bienvenida, libro, entrega, movil y senala),
   `maestro()` pone encima tres parches con borde suave: `boca_habla`, `boca_abierta` y `ojos_cerrados`. `setMaestro()`
   abre la boca según la envolvente de la voz, a un ritmo de unas 5 sílabas por segundo, y parpadea cada ~3,3 s.
   Solo se cambian la boca y los ojos, para no deformar el pelo ni la silueta de cada pose.
@@ -113,7 +113,9 @@ del carrusel:
   menos 2–3 entradas andando, y no siempre todos plantados en el centro: personajes a un lado, al fondo o cruzando.
 - **Variar el tipo de escena:** alternar aula general, pizarra, primer plano, fondos nuevos y Blender. Nunca dos escenas
   seguidas con la misma composición.
-- **Boca más fina:** `setMaestro` abre la boca con sílabas irregulares y un fundido entre bocas.
+- **Boca del avatar QUITADA** (Nico, 12-dic: «todo bien excepto el movimiento de boca; si no se puede mejorar, quítalo»).
+  `const HABLA = false` en `reel.html`: el avatar sigue la voz con el cuerpo y parpadea, pero no mueve la boca.
+  No la reactives salvo que haya bocas de verdad, por ejemplo hojas de Gemini con visemas, y Nico lo apruebe.
 - **Ambiente de aula:** `ambiente.py` hace un tono de sala, un recreo lejano y algún sonido suelto, muy bajito.
   `AMBIENTE_VOL=1.0` por defecto (0 = sin ambiente).
 - **Blender más real:** en cada escena, `realismo(cam, objetivo)` y `mat_real(nombre, color, 'papel'|'madera'|'carton'|…)`.

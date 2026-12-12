@@ -51,7 +51,8 @@ y la misma marca (la portada con el gancho, un paso por imagen y la tarjeta fina
 | Luz que cambia: haces de sol de la ventana y una nube que pasa (`luzVentana`/`drawLuz`, va sola en `aula()`) | «bien, puede estar bien» | hecho en la plantilla |
 | Escenas de Blender más realistas: `realismo(cam, objetivo)` y `mat_real(...)` en `blender/comun.py` (desenfoque, luz de recorte, rebote cálido, papel, madera y cartón con relieve) | «sí» | hecho; usar en cada escena nueva |
 | Ambiente de aula muy bajito (`ambiente.py`, `AMBIENTE_VOL` en `montar.sh`) | «pruébalo» | hecho; prueba para que Nico lo valide |
-| Boca del avatar más fina (sílabas irregulares, fundido entre bocas y boca abierta que se estira) | «si quieres» | hecho en `setMaestro` |
+| Boca del avatar más fina (sílabas irregulares, fundido entre bocas y boca abierta que se estira) | «si quieres» → tras la demo: «todo bien excepto el movimiento de boca; si no se puede mejorar, quítalo» | **QUITADA** (`HABLA = false`); queda el parpadeo y el cuerpo que sigue la voz |
+| Demo de 10 s con todo (`demo_mejoras/`) | «Todo bien excepto la boca. El resto genial» | aprobado (12-dic) |
 | Personajes que **andan por el aula** (`camina(t, t0, d, {x, y, s})`), no siempre plantados en el centro | idea de Nico | hecho; usar en cada reel |
 | Variar el tipo de escena: no repetir siempre la misma composición (planos distintos, fondos nuevos, Blender, primer plano) | idea de Nico | regla fija |
 | Clips cortos que graba Nico cuando se los pida (manos, materiales, sonidos) | «en algún momento puntual» | pedir solo cuando haga falta, con una lista concreta |
