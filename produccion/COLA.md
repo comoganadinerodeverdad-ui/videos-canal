@@ -52,7 +52,8 @@ Otro fondo vertical (576×1024, sin personas): escritorio de madera junto a una 
 ## Carruseles: ahora los hace Code (11-dic 19:05)
 Lee `produccion/carruseles/LEEME.md` (formato, estructura de 10 diapositivas, ejemplos reales de Lengua y Conocimiento del medio, plantilla `gen2.py`, logo NV y qué entregar). Estados: `esperando carrusel` → `entregado` → `aprobado` → `programado`/`publicado`. Los carruseles caen en lunes, miércoles y viernes. La spec de cada uno está en `produccion/cola/<fecha>/carrusel.md`.
 
-## Web nueva (v2): encargo de Nico (11-dic 19:27)
+## Web nueva (v2): EN PAUSA desde el 12-dic (Nico: «se puede mejorar mucho»; no tocar hasta que él lo pida)
+Encargo original de Nico (11-dic 19:27):
 Lee `produccion/web_v2/ENCARGO.md`: analiza https://fichasadaptadas.com/ y reforma nuestra web (portada con promesa, entrada por curso, ficha de muestra, cifras, miniaturas, novedades, buscador, «Cómo funciona») y prepara el selector de fichas adaptadas por tipo de alumno. Todo gratis; entrega en `entregas` (`produccion/web_v2/`), nunca a `main`.
 
 ## Blender: AL MENOS 2 escenas 3D por reel (regla de Nico, 11-dic, reforzada)
@@ -85,7 +86,7 @@ En YouTube además va el enlace completo con https:// para que sea clicable. Val
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
-| — | Web v2 (encargo `produccion/web_v2/ENCARGO.md`: portada, cursos, cifras, buscador, PWA y fichas adaptadas) | entregado (vista previa en `produccion/web_v2/`; a `main` solo con «aprobado a la web» de Nico) |
+| — | Web v2 (encargo `produccion/web_v2/ENCARGO.md`: portada, cursos, cifras, buscador, PWA y fichas adaptadas) | EN PAUSA (12-dic: Nico no la aprueba todavía; «se puede mejorar mucho», se retoma más adelante). NO publicar ni mezclar en el lote web: el lote sigue con el `docs/` actual de main (+ PWA y archivos de Google ya preparados). Nueva web, sin prisa: cuando Nico la retome, partir de `produccion/web_v2/` y sus notas |
 | 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | programado (publica la tarea de Claude en mar 15-dic 08:00 Madrid; el asistente de recogida NO debe volver a programarlo) |
 | 2026-12-17 | Reel «Cómo funciona mi web» (idea propia, sin autor) | programado (publica la tarea de Claude el jue 17-dic 08:00 Madrid, solo si la web con app instalable está publicada; el asistente de recogida NO debe volver a programarlo) |
 | 2026-12-16 | Carrusel Mates 6.º, criterio 7.2: el error (Jo Boaler). Spec en `produccion/cola/2026-12-16/carrusel.md`. Fichas en `fichas/` pendientes del «ok» de Nico (van al lote web del lun 14) | esperando carrusel |
