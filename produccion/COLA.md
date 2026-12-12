@@ -88,3 +88,4 @@ En YouTube además va el enlace completo con https:// para que sea clicable. Val
 | — | Web v2 (encargo `produccion/web_v2/ENCARGO.md`: portada, cursos, cifras, buscador, PWA y fichas adaptadas) | entregado (vista previa en `produccion/web_v2/`; a `main` solo con «aprobado a la web» de Nico) |
 | 2026-12-15 | Reel «¿Seguirías yendo al cine?» (Aidan Chambers) | programado (publica la tarea de Claude en mar 15-dic 08:00 Madrid; el asistente de recogida NO debe volver a programarlo) |
 | 2026-12-17 | Reel «Cómo funciona mi web» (idea propia, sin autor) | programado (publica la tarea de Claude el jue 17-dic 08:00 Madrid, solo si la web con app instalable está publicada; el asistente de recogida NO debe volver a programarlo) |
+| 2026-12-16 | Carrusel Mates 6.º, criterio 7.2: el error (Jo Boaler). Spec en `produccion/cola/2026-12-16/carrusel.md` | esperando carrusel |
