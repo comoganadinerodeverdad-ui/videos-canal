@@ -124,6 +124,11 @@ del carrusel:
   cámara entra en la pizarra y la tiza dibuja trazo a trazo (`stroke-dashoffset`, filtro SVG `#tiza` con grano, la tiza en la punta,
   polvillo y sonido `chalk` en cada trazo). La palabra clave se escribe a mano y se rodea JUSTO al decirla. Código en
   `prueba_tiza/tiza.html`. Úsala a menudo como un tipo de escena más (sin repetir composición seguida).
+- **Monigotes animados (APROBADOS para algunas ocasiones, Nico 13-dic: «se mueven bastante bien; los gestos, las manos, los pies,
+  andar»):** personajes de dibujo hechos con código (cara blanca expresiva, pelo, ropa, guantes, cinemática de cadera, rodillas,
+  hombros y codos) sobre las ilustraciones del aula. Código en `prueba_monigotes/monigotes.html` (`monigote()`, `pose()`, `andar()`).
+  Úsalos según la situación (historias de alumnos, escenas que se actúan) y, en principio, **no en el mismo reel que los personajes 3D
+  y el avatar**: o un reel con monigotes, o uno con los personajes de siempre. Decide según el guion.
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
