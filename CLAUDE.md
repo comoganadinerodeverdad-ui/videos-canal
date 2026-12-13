@@ -225,3 +225,20 @@ Nico solo te manda el **audio**. El guion y todo lo demás ya están en la cola.
 - 10 JPG de 1080×1350, logo NV real en todas, texto literal del criterio sin cambiar ni una letra, Lora y Poppins,
   pizarra verde, tarjetas de papel crema. Línea de tiza continua entre diapositivas, y Pizarrín y el avatar de Nico en la
   portada. Entrega en `entregas/<fecha>/carrusel/` + `caption.txt`, nunca en `main`.
+
+## Fichas descargables (las hago yo desde el 13-dic; regla de Nico)
+- Con cada carrusel, y con cada reel que lleve material, hago también **la guía general (2 hojas) y los retos en PDF (7 hojas cada uno)**,
+  **con el mismo nivel que los ejemplos de Mates 7.2 y Lengua 7.2**.
+- Antes de empezar: `git fetch origin entregas` y lee `produccion/fichas/LEEME.md`, `produccion/FORMATO_DOCUMENTOS.md` y la sección
+  «Fichas: ahora las hace Code» de `produccion/COLA.md`.
+- Plantilla: `fichas_plantilla/`, con los generadores de ejemplo, `revisar.py` y `LEEME.md`.
+- Normas:
+  - Texto literal sin cambiar.
+  - Sin rosa ni coral y renglones dibujados con bordes.
+  - Pie con el círculo NV real en todas las hojas.
+  - Un paso por hoja con espacios amplios.
+- Control de calidad: `python3 gen.py` sin desbordes, `revisar.py` en OK y revisar la hoja de contactos entera.
+- Entrega en `entregas`, en `produccion/cola/<fecha>/fichas/`, con el estado «fichas entregadas, esperando ok de Nico».
+  Le envío a Nico los PDF y la hoja de contactos. Nunca se suben a `main`.
+- Las fichas hechas hasta el 18-dic no se rehacen. Las adaptadas por tipo de alumno están en pausa.
+
