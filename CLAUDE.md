@@ -139,6 +139,8 @@ del carrusel:
   - **Rough.js:** esquemas, mapas y gráficas con aspecto dibujado a mano, trazados por un lápiz (`roughjs/escena.html`).
   - Se elige según el guion. **Blender sigue siendo obligatorio (mínimo 2 escenas por reel)** para lo más realista. Three.js se suma
     a Blender, no lo sustituye (Nico, 13-dic: «de momento así, aprobado todo»).
+  - **Reparto fijo en cada reel (Nico, 13-dic): 2 escenas de Blender y 1 o 2 de Three.js**, repartidas por el vídeo y nunca seguidas
+    dos escenas 3D del mismo tipo. El resto, con personajes, tiza, monigotes, Manim o Rough.js según el guion.
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
@@ -156,7 +158,7 @@ del carrusel:
   y quedan 1,8 s de imagen al final.
 
 ## Escenas 3D con Blender (regla de Nico, 11-dic, reforzada; obligatoria desde el reel siguiente al 15-dic)
-- En CADA reel, **al menos 2 escenas con Blender** (nunca menos; más si encaja), **repartidas por el vídeo y nunca
+- En CADA reel, **2 escenas con Blender y además 1 o 2 de Three.js** (Nico, 13-dic). Blender: (nunca menos; más si encaja), **repartidas por el vídeo y nunca
   seguidas** (por ejemplo, una en el primer tercio y otra en el último). Cada una muestra un objeto o una metáfora de lo
   que dice la voz en ese momento: un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave…
 - Usa el mismo fondo `#2D3E36` y la paleta de la marca, sin texto dentro de la escena. El texto en pantalla, el
