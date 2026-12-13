@@ -306,7 +306,30 @@ def i_escalera():
         caja((0.55, 0.7, 0.32 * (i + 1)), (-0.85 + i * 0.55, 0.1, -0.9 + 0.16 * (i + 1)), ['menta', 'azul', 'amarillo', 'coral'][i], bevel=0.04)
     prisma(estrella_pts(0.3, 0.13), 0.14, 'amarillo', y=-0.2, bevel=0.03, dx=0.8, dz=0.55)
 
-ICONOS = dict(hoja_error=i_hoja_error, escalera=i_escalera, lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
+def i_microfono():
+    esfera(0.5, (0, 0, 0.62), M('gris', rough=0.35), esc=(1, 1, 1.15))
+    for k in range(5): toro(0.5 - abs(k - 2) * 0.09 - 0.02, 0.025, (0, 0, 0.62 + (k - 2) * 0.17), 'oscuro', rot=(0, 0, 0))
+    toro(0.52, 0.07, (0, 0, 0.42), 'dorado', rot=(0, 0, 0))
+    cono(0.34, 0.2, 0.75, (0, 0, -0.1), 'coral', rot=(0, 0, 0))
+    cil(0.16, 0.12, (0, -0.33, -0.05), 'amarillo', rot=(90, 0, 0))
+    cil(0.12, 0.55, (0, 0, -0.75), 'oscuro', rot=(0, 0, 0))
+    esfera(0.12, (-0.2, -0.4, 0.82), M('#FFFFFF', rough=0.1, alpha=0.8), esc=(1, 0.4, 1.6))
+    for k in range(3):
+        ang = a(-35 + k * 35)
+        caja((0.32, 0.06, 0.07), (math.cos(ang) * 0.92, -0.1, 0.62 + math.sin(ang) * 0.92), 'amarillo', rot=(0, -math.degrees(ang), 0), bevel=0.03)
+
+def i_tres_dibujos():
+    for i, (c, dx, dz, r) in enumerate([('blanco', -0.95, 0.35, 8), ('blanco', 0.02, 0.5, -3), ('blanco', 0.98, 0.3, -9)]):
+        hoja(0.85, 1.05, (dx, 0.05 - i * 0.05, dz), c, rot=r)
+    esfera(0.18, (-0.95, -0.05, 0.55), 'amarillo')
+    caja((0.5, 0.04, 0.06), (-0.95, -0.02, 0.1), 'verdeh', bevel=0.02)
+    caja((0.35, 0.04, 0.35), (0.02, -0.06, 0.42), 'coral', rot=(0, 45, 0), bevel=0.03)
+    caja((0.12, 0.04, 0.3), (0.02, -0.06, 0.12), 'azulosc', bevel=0.02)
+    prisma(check_pts(0.45, 0.98, 0.3), 0.08, 'menta', y=-0.12, bevel=0.02)
+    for i in range(3): cil(0.13, 0.06, (-0.95 + i * 0.97, -0.2, -0.38), ['coral', 'amarillo', 'menta'][i], rot=(90, 0, 0))
+    caja((2.6, 0.05, 0.05), (0, -0.16, -0.38), 'dorado', bevel=0.01)
+
+ICONOS = dict(microfono=i_microfono, tres_dibujos=i_tres_dibujos, hoja_error=i_hoja_error, escalera=i_escalera, lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
               libro_abierto=i_libro_abierto, bombilla=i_bombilla, engranaje=i_engranaje, bocadillos=i_bocadillos, sobre=i_sobre,
               sobre_cerrado=i_sobre_cerrado, libros=i_libros, cuaderno_check=i_cuaderno_check, grafica=i_grafica, regla=i_regla,
               matraz=i_matraz, planta=i_planta, reloj=i_reloj, termometro=i_termometro, estrella=i_estrella, tiza=i_tiza,

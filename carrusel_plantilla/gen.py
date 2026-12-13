@@ -25,7 +25,8 @@ def marcar(texto, claves, colores=('#C8553D', '#A9853F')):
     return out
 
 def etiqueta(t, top=20): return f'<div class=etq style="top:{top}px"><i></i><span>{e(t)}</span><i></i></div>'
-def titulo(a, b, top=22, tam=40): return f'<div class=tit style="top:{top}px;font-size:{tam}px">{e(a)}<br><em>{e(b)}</em></div>'
+def kern(x): return x.replace('Oj', 'O<span style="margin-left:-.09em">j</span>')  # Lora deja mucho aire antes de la j
+def titulo(a, b, top=22, tam=40): return f'<div class=tit style="top:{top}px;font-size:{tam}px">{kern(e(a))}<br><em>{kern(e(b))}</em></div>'
 S = []
 
 # 1 · PORTADA CON TÍTULO GRANDE (regla de Nico, 12-dic): el gancho es lo más grande, oscuro sobre tarjeta crema,
@@ -36,20 +37,31 @@ lin = ''.join(f'<div class="ln{" oro" if i in p.get("oro", []) else ""}">{e(l)}<
 S.append(f'''{etiqueta('LA PIZARRA DE NICO')}
 <div class=portada-col>
  <div class="papel portada">{lin}</div>
- <div class=pildora-p><b>{e(C['area']).upper()} {e(C['curso']).upper()}</b><br>CRITERIO {e(C['criterio'])}</div>
+ <div class=pildora-p><b>{e(C['area']).upper()} {e(C['curso']).upper()}</b><br>{e(C.get('tipo', 'CRITERIO')).upper()} {e(C['criterio'])}</div>
 </div>
 {IMG('maestro_senala.png', 'right:88px;bottom:0;height:236px;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))')}
 <div class=desliza style="left:150px;bottom:40px">DESLIZA <b>→</b></div>''')
 
 # 2 · TEXTO LITERAL
 L = C['literal']
-S.append(f'''<div class=tit style="top:18px;font-size:36px;text-align:left;left:34px">{e(C['area'])} {e(C['curso'])}</div>
-<div class=sub style="top:66px">Criterio de evaluación {e(C['criterio'])}</div>
-<div class=lbl style="top:108px;left:34px">TEXTO LITERAL</div>
-<div class="papel cita" style="top:144px;height:{L.get('alto', 330)}px;font-size:{L.get('tam', 17)}px">“{marcar(L['texto'], L['claves'])}”
+SUB = C.get('subtitulo', f"Criterio de evaluación {C['criterio']}")
+if L.get('gancho'):
+    # segundo gancho grande arriba (la diapositiva tiene que enganchar sola) y el texto literal debajo
+    g = ''.join(f'<div class="{"oro" if i in L.get("gancho_oro", []) else ""}">{e(l)}</div>' for i, l in enumerate(L['gancho']))
+    T = L.get('top', 170)
+    cab = f'''<div class=gancho2 style="font-size:{L.get('gancho_tam', 40)}px">{g}</div>
+<div class=lbl style="top:{T - 36}px;left:34px">{e(SUB).upper()} · TEXTO LITERAL</div>'''
+else:
+    T = 144
+    cab = f'''<div class=tit style="top:18px;font-size:36px;text-align:left;left:34px">{e(C['area'])} {e(C['curso'])}</div>
+<div class=sub style="top:66px">{e(SUB)}</div>
+<div class=lbl style="top:108px;left:34px">TEXTO LITERAL</div>'''
+TI = L.get('top_iconos', 470)
+S.append(f'''{cab}
+<div class="papel cita" style="top:{T}px;height:{L.get('alto', 330)}px;font-size:{L.get('tam', 17)}px">“{marcar(L['texto'], L['claves'])}”
 <div class=fuente>{e(L['fuente'])}</div></div>
-{IC(L.get('iconos', ['hojas', 'lapiz'])[0], 190, 'left:8px;top:470px;transform:rotate(-8deg)')}{IC(L.get('iconos', ['hojas', 'lapiz'])[1], 210, 'left:150px;top:458px')}
-<div class=nota style="left:356px;top:490px">{''.join(f'<div>{e(x)}</div>' for x in L['proceso'])}</div>''')
+{IC(L.get('iconos', ['hojas', 'lapiz'])[0], 190, f'left:8px;top:{TI}px;transform:rotate(-8deg)')}{IC(L.get('iconos', ['hojas', 'lapiz'])[1], 210, f'left:150px;top:{TI - 12}px')}
+<div class=nota style="left:356px;top:{TI + 20}px">{''.join(f'<div>{e(x)}</div>' for x in L['proceso'])}</div>''')
 
 # 3 · SEIS PIEZAS
 pz = ''
@@ -74,7 +86,7 @@ fl = ''
 for i, q in enumerate(D['pasos']):
     fl += f'''<div class=paso style="left:{28 + i * 172}px">{IC(q['icono'], 130, 'display:block;margin:0 auto')}<span>{e(q['t'])}</span></div>'''
     if i < 2: fl += f'<div class=flecha style="left:{150 + i * 172}px">➜</div>'
-S.append(f'''{titulo('El propio', 'decreto lo dice', 14, 40)}
+S.append(f'''{titulo(*D.get('titulo', ['El propio', 'decreto lo dice']), 14, 40)}
 <div class="papel cita2" style="top:130px">“{e(D['cita'])}”</div>
 {fl}
 <div class=aviso><em>!</em><span>{e(D['aviso'])}</span></div>
@@ -107,7 +119,7 @@ S.append(f'''{titulo('Qué miras', 'en cada pieza', 14, 36)}<div class=sub2>Ejem
 # 9 · DOS ACTIVIDADES MÁS
 Ms = C['mas']
 mm = ''.join(f'''<div class="papel ma" style="background-color:{['#F1EAD6', '#8FCFAE'][i]}"><h4>{e(q['t'])}</h4><p>{e(q['d'])}</p></div>''' for i, q in enumerate(Ms['actividades']))
-S.append(f'''{titulo('Dos actividades más', 'para evaluar este criterio', 14, 34)}<div class=mas>{mm}
+S.append(f'''{titulo('Dos actividades más', Ms.get('titulo2', 'para evaluar este criterio'), 14, 34)}<div class=mas>{mm}
 <div class="papel ma" style="background-color:#F0CD5A;padding-right:150px"><h4>{e(Ms['web_t'])}</h4><p>{e(Ms['web_d'])}</p></div></div>
 {IMG('nina_tableta.png', 'right:34px;top:404px;height:196px;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))')}
 <div class=enlace style="top:{Ms.get('top_enlace', 566)}px">{e(C.get('web', 'lapizarradenico.netlify.app'))}</div>''')
