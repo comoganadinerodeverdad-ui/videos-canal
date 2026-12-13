@@ -1,0 +1,103 @@
+[
+ {
+  "t": 0.25,
+  "tipo": "pop",
+  "paso": 1
+ },
+ {
+  "t": 0.53,
+  "tipo": "pop",
+  "paso": 1
+ },
+ {
+  "t": 0.78,
+  "tipo": "pop",
+  "paso": 1
+ },
+ {
+  "t": 1.06,
+  "tipo": "pop",
+  "paso": 1
+ },
+ {
+  "t": 1.31,
+  "tipo": "pop",
+  "paso": 1
+ },
+ {
+  "t": 1.57,
+  "tipo": "pop",
+  "paso": 1
+ },
+ {
+  "t": 1.85,
+  "tipo": "boing"
+ },
+ {
+  "t": 2.05,
+  "tipo": "pop"
+ },
+ {
+  "t": 2.35,
+  "tipo": "pop"
+ },
+ {
+  "t": 2.55,
+  "tipo": "fall"
+ },
+ {
+  "t": 3.28,
+  "tipo": "whoosh",
+  "dur": 0.45
+ },
+ {
+  "t": 3.95,
+  "tipo": "paper"
+ },
+ {
+  "t": 4.45,
+  "tipo": "paper"
+ },
+ {
+  "t": 4.95,
+  "tipo": "paper"
+ },
+ {
+  "t": 5.55,
+  "tipo": "ding"
+ },
+ {
+  "t": 5.6,
+  "tipo": "sparkle"
+ },
+ {
+  "t": 6.58,
+  "tipo": "whoosh",
+  "dur": 0.45
+ },
+ {
+  "t": 7.05,
+  "tipo": "pop"
+ },
+ {
+  "t": 7.35,
+  "tipo": "pop"
+ },
+ {
+  "t": 7.65,
+  "tipo": "pop"
+ },
+ {
+  "t": 8.3,
+  "tipo": "aplauso",
+  "dur": 1.5
+ },
+ {
+  "t": 8.35,
+  "tipo": "sparkle"
+ },
+ {
+  "t": 9.35,
+  "tipo": "boing"
+ }
+]

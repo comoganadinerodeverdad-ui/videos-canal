@@ -1,0 +1,349 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Prueba: monigotes que actúan la idea (10 s)</title>
+<!-- Monigotes articulados en SVG (cinemática directa: cadera, rodillas, hombros, codos), con cara expresiva.
+     Todo con código: gratis, sin imágenes generadas ni servicios de pago. Cada fotograma es función pura de t. -->
+<style>
+@font-face{font-family:Lora;src:url(fonts/Lora.ttf);font-weight:400 700}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+html,body{margin:0;background:#2D3E36}
+#esc{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2D3E36}
+.capa{position:absolute;inset:0;transform-origin:540px 960px}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#nv{position:absolute;left:922px;top:1565px;width:110px;height:110px;z-index:100}
+#pizw{position:absolute;width:150px;z-index:50;transform-origin:50% 100%}
+#barrido{position:absolute;inset:0;z-index:60;pointer-events:none}
+</style>
+<div id="esc">
+  <div class="capa" id="cA"><svg width="1080" height="1920" id="sA"></svg></div>
+  <div class="capa" id="cB"><svg width="1080" height="1920" id="sB"></svg></div>
+  <div class="capa" id="cC"><svg width="1080" height="1920" id="sC"></svg></div>
+  <div id="barrido"></div>
+  <div id="pizw"></div>
+  <img id="nv" src="assets/logo_nv.png">
+</div>
+<script>
+const DUR = 10.0, TAU = Math.PI * 2, R = Math.PI / 180;
+const C = { verde: '#2D3E36', dark: '#1B261F', gold: '#C4A470', goldDark: '#A88B57', cream: '#F1EAD6', coral: '#E5836F', amarillo: '#F0CD5A',
+            menta: '#8FCFAE', azul: '#8DBBD6', boardIn: '#3C5548', suelo: '#24342C', pizarra: '#22302A' };
+const G = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = cl(x); return x < .5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2; };
+const out = x => 1 - (1 - cl(x)) ** 3;
+const back = x => { x = cl(x); const c = 2.2; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, padre) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (padre) padre.appendChild(e); return e; }
+function set(e, attrs) { for (const k in attrs) e.setAttribute(k, attrs[k]); }
+
+// ---------------------------------------------------------------- MONIGOTE (estilo dibujos: cara blanca, pelo, ropa, guantes)
+// Ángulos en grados desde la vertical hacia abajo (0 = colgando), positivos hacia donde mira (dir = 1 derecha, -1 izquierda).
+const PELO = {
+  chico: 'M-1.06 -0.05 C-1.15 -0.95 -0.45 -1.28 0.12 -1.2 C0.85 -1.12 1.18 -0.62 1.06 -0.02 C0.92 -0.38 0.62 -0.56 0.34 -0.5 L0.2 -0.74 L0.02 -0.5 L-0.16 -0.7 L-0.32 -0.48 C-0.62 -0.5 -0.9 -0.36 -1.06 -0.05 Z',
+  chica: 'M-1.14 0.62 C-1.34 -0.62 -0.72 -1.27 0.04 -1.22 C0.82 -1.2 1.34 -0.62 1.14 0.62 C1.02 0.78 0.84 0.72 0.8 0.52 C0.86 0.02 0.72 -0.38 0.34 -0.56 C-0.12 -0.36 -0.58 -0.34 -0.86 -0.18 C-0.88 0.22 -0.8 0.52 -0.82 0.64 C-0.9 0.78 -1.08 0.76 -1.14 0.62 Z',
+};
+function monigote(svg, o = {}) {
+  const g = el('g', {}, svg), lw = o.lw || 13, tinta = C.dark, ropa = o.ropa || C.coral;
+  const m = { g, lw, ropa };
+  const linea = (c = tinta) => el('path', { fill: 'none', stroke: c, 'stroke-width': lw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  m.sombra = el('ellipse', { fill: '#000', opacity: .25 }, g);
+  m.pierna = [linea(), linea()];
+  m.zapato = [el('ellipse', { fill: tinta }, g), el('ellipse', { fill: tinta }, g)];
+  m.pantalon = el('path', { fill: o.pantalon || '#3F4E6B', stroke: tinta, 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+  m.brazoAtras = linea();
+  m.cuerpo = el('path', { fill: ropa, stroke: tinta, 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+  m.brazo = [linea(), linea()];
+  m.manga = [0, 1].map(() => el('path', { fill: 'none', stroke: ropa, 'stroke-width': lw * 2.6, 'stroke-linecap': 'round' }, g));
+  m.guante = [0, 1].map(() => { const q = el('g', {}, g); el('circle', { cx: 0, cy: 0, r: 1, fill: '#fff', stroke: tinta, 'stroke-width': .28 }, q); el('circle', { cx: .78, cy: -.55, r: .42, fill: '#fff', stroke: tinta, 'stroke-width': .24 }, q); return q; });
+  m.pulgar = el('g', { opacity: 0 }, g);
+  el('rect', { x: -.9, y: -.7, width: 1.8, height: 1.5, rx: .6, fill: '#fff', stroke: tinta, 'stroke-width': .22 }, m.pulgar);
+  el('rect', { x: -.32, y: -1.75, width: .64, height: 1.2, rx: .32, fill: '#fff', stroke: tinta, 'stroke-width': .22 }, m.pulgar);
+  m.cuello = el('rect', { fill: '#fff', stroke: tinta, 'stroke-width': 4 }, g);
+  m.cabeza = el('ellipse', { fill: '#fff', stroke: tinta, 'stroke-width': 6 }, g);
+  m.cara = el('g', {}, g);
+  m.ojo = [el('ellipse', { fill: tinta }, m.cara), el('ellipse', { fill: tinta }, m.cara)];
+  m.brillo = [el('circle', { fill: '#fff' }, m.cara), el('circle', { fill: '#fff' }, m.cara)];
+  m.ceja = [el('path', { fill: 'none', stroke: tinta, 'stroke-width': 5, 'stroke-linecap': 'round' }, m.cara), el('path', { fill: 'none', stroke: tinta, 'stroke-width': 5, 'stroke-linecap': 'round' }, m.cara)];
+  m.boca = el('path', { fill: '#C9433A', stroke: tinta, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, m.cara);
+  m.mejilla = [el('ellipse', { fill: '#F4A08F', opacity: .6 }, m.cara), el('ellipse', { fill: '#F4A08F', opacity: .6 }, m.cara)];
+  m.pelo = el('path', { d: PELO[o.pelo || 'chico'], fill: o.colPelo || '#6B4A35', stroke: tinta, 'stroke-width': 5, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }, g);
+  return m;
+}
+const V = (a, L) => [Math.sin(a * R) * L, Math.cos(a * R) * L];
+// p: { x, suelo, s, dir, lean, th:[i,d], kn:[i,d], ua:[i,d], fa:[i,d], cab, mira:[dx,dy], ceja, boca, parp, pulgar, sentado }
+function pose(m, p) {
+  const s = p.s || 1, d = p.dir || 1, L = { th: 112 * s, sh: 110 * s, to: 150 * s, ua: 84 * s, fa: 80 * s, hr: 68 * s };
+  const pies = [0, 1].map(i => { const a = p.th[i] * d, k = (p.th[i] - Math.abs(p.kn[i])) * d; const r = V(a, L.th), f = V(k, L.sh); return { r, f: [r[0] + f[0], r[1] + f[1]] }; });
+  const bajo = Math.max(pies[0].f[1], pies[1].f[1]);
+  const hip = [p.x, p.suelo - bajo - 10 * s - (p.bote || 0)];
+  const tor = V(180 + (p.lean || 0) * d, L.to), hom = [hip[0] + tor[0], hip[1] + tor[1]];
+  const cab = V(180 + ((p.lean || 0) + (p.cab || 0)) * d, L.hr * 1.05 + 16 * s), cc = [hom[0] + cab[0], hom[1] + cab[1]];
+  const lw = m.lw * Math.sqrt(s);
+  for (const e of [...m.pierna, ...m.brazo, m.brazoAtras]) e.setAttribute('stroke-width', lw);
+  if (!p.sentado) {
+    pies.forEach((q, i) => {
+      set(m.pierna[i], { d: `M${hip[0]} ${hip[1]} L${hip[0] + q.r[0]} ${hip[1] + q.r[1]} L${hip[0] + q.f[0]} ${hip[1] + q.f[1]}`, opacity: 1 });
+      set(m.zapato[i], { cx: hip[0] + q.f[0] + 12 * s * d, cy: hip[1] + q.f[1] + 4 * s, rx: 27 * s, ry: 13 * s, opacity: 1 });
+    });
+    const rod = pies.map(q => [hip[0] + q.r[0] * .55, hip[1] + q.r[1] * .55]);
+    set(m.pantalon, { d: `M${hip[0] - 34 * s} ${hip[1] - 14 * s} L${hip[0] + 34 * s} ${hip[1] - 14 * s} L${rod[1][0] + 18 * s} ${rod[1][1]} L${rod[1][0] - 14 * s} ${rod[1][1]} L${hip[0]} ${hip[1] + 18 * s} L${rod[0][0] + 14 * s} ${rod[0][1]} L${rod[0][0] - 18 * s} ${rod[0][1]} Z`, opacity: 1 });
+    set(m.sombra, { cx: hip[0], cy: p.suelo + 4, rx: 90 * s * (1 - .3 * cl((p.bote || 0) / 80)), ry: 14 * s });
+  } else { [...m.pierna, ...m.zapato, m.pantalon].forEach(e => set(e, { opacity: 0 })); set(m.sombra, { rx: 0, ry: 0 }); }
+  // cuerpo: sudadera trapezoidal entre hombros y cadera
+  const ux = (hom[0] - hip[0]) / L.to, uy = (hom[1] - hip[1]) / L.to, nx = -uy, ny = ux;
+  const ws = 50 * s, wh = 44 * s, hb = [hip[0] - ux * 10 * s, hip[1] - uy * 10 * s];
+  set(m.cuerpo, { d: `M${hom[0] + nx * ws} ${hom[1] + ny * ws} Q${hom[0] + ux * 16 * s} ${hom[1] + uy * 16 * s} ${hom[0] - nx * ws} ${hom[1] - ny * ws} L${hb[0] - nx * wh} ${hb[1] - ny * wh} Q${hb[0]} ${hb[1] + 8 * s} ${hb[0] + nx * wh} ${hb[1] + ny * wh} Z` });
+  const hombro = [[hom[0] - nx * ws * .8 - ux * 12 * s, hom[1] - ny * ws * .8 - uy * 12 * s], [hom[0] + nx * ws * .8 - ux * 12 * s, hom[1] + ny * ws * .8 - uy * 12 * s]];
+  const manos = [0, 1].map(i => { const h0 = hombro[i * d > 0 ? 1 : 0] || hombro[i]; const u = V(p.ua[i] * d, L.ua), c = [h0[0] + u[0], h0[1] + u[1]], f = V((p.ua[i] + p.fa[i]) * d, L.fa); return { o: h0, c, h: [c[0] + f[0], c[1] + f[1]] }; });
+  manos.forEach((q, i) => {
+    set(m.brazo[i], { d: `M${q.o[0]} ${q.o[1]} L${q.c[0]} ${q.c[1]} L${q.h[0]} ${q.h[1]}` });
+    set(m.manga[i], { d: `M${q.o[0]} ${q.o[1]} L${lerp(q.o[0], q.c[0], .55)} ${lerp(q.o[1], q.c[1], .55)}`, 'stroke-width': lw * 2.6 });
+    const pul = i === 1 && p.pulgar;
+    m.guante[i].setAttribute('transform', `translate(${q.h[0]} ${q.h[1]}) scale(${19 * s * d} ${19 * s})`); m.guante[i].setAttribute('opacity', pul ? 0 : 1);
+  });
+  m.brazoAtras.setAttribute('d', '');
+  const pu = manos[1].h;
+  m.pulgar.setAttribute('transform', `translate(${pu[0]} ${pu[1]}) scale(${20 * s})`); m.pulgar.setAttribute('opacity', p.pulgar ? 1 : 0);
+  set(m.cuello, { x: hom[0] - 9 * s, y: hom[1] - 20 * s, width: 18 * s, height: 22 * s, rx: 6 * s });
+  set(m.cabeza, { cx: cc[0], cy: cc[1], rx: L.hr, ry: L.hr * .96, 'stroke-width': 6 * Math.sqrt(s) });
+  m.pelo.setAttribute('transform', `translate(${cc[0]} ${cc[1]}) rotate(${((p.lean || 0) + (p.cab || 0)) * d}) scale(${L.hr * d} ${L.hr})`);
+  // cara (los ojos se desplazan hacia donde mira: de perfil al andar, de frente al hablar)
+  const [mx, my] = p.mira || [0, 0], ox = cc[0] + mx * s * d, oy = cc[1] + 8 * s + my * s, parp = p.parp == null ? 1 : p.parp;
+  [-1, 1].forEach((k, i) => {
+    const ex = ox + k * 20 * s, ey = oy - 6 * s;
+    set(m.ojo[i], { cx: ex, cy: ey, rx: 7 * s * (p.ojazo ? 1.3 : 1), ry: 10 * s * parp * (p.ojazo ? 1.35 : 1) });
+    set(m.brillo[i], { cx: ex + 2 * s, cy: ey - 4 * s, r: parp > .5 ? 2.6 * s : 0 });
+    const cj = p.ceja || 0; // +1 preocupado (sube por el centro), -1 decidido
+    const yi = ey - 20 * s - cj * 6 * s, yo = ey - 20 * s + cj * 6 * s;
+    set(m.ceja[i], { d: k < 0 ? `M${ex - 11 * s} ${yo} L${ex + 10 * s} ${yi}` : `M${ex - 10 * s} ${yi} L${ex + 11 * s} ${yo}` });
+    set(m.mejilla[i], { cx: ox + k * 36 * s, cy: oy + 14 * s, rx: 10 * s, ry: 6 * s });
+  });
+  const by = oy + 22 * s, b = p.boca || 'sonrisa';
+  const bocas = {
+    sonrisa: `M${ox - 15 * s} ${by} Q${ox} ${by + 15 * s} ${ox + 15 * s} ${by}`,
+    risa: `M${ox - 20 * s} ${by - 3 * s} Q${ox} ${by + 30 * s} ${ox + 20 * s} ${by - 3 * s} Z`,
+    duda: `M${ox - 16 * s} ${by + 6 * s} q5.3 -7 10.6 0 t10.6 0 t10.6 0`,
+    o: `M${ox} ${by - 4 * s} a${7 * s} ${10 * s} 0 1 0 0.1 0 Z`,
+    habla: `M${ox - 14 * s} ${by} Q${ox} ${by + (6 + 14 * (p.abre || 0)) * s} ${ox + 14 * s} ${by} Z`,
+  };
+  set(m.boca, { d: bocas[b], fill: (b === 'risa' || b === 'o' || b === 'habla') ? '#C9433A' : 'none' });
+  return { hip, hom, cc, manos };
+}
+// ciclo de andar (de perfil): muslos y brazos en oposición, rodilla doblada en la pierna que va atrás
+function andar(t, f = 1.9) {
+  const a = Math.sin(TAU * f * t), b = Math.sin(TAU * f * t + Math.PI);
+  const kn = x => x < 0 ? -10 : -10 - 45 * x * 0; // rodilla
+  return { th: [26 * a, 26 * b], kn: [a < 0 ? 38 * -a + 6 : 6, b < 0 ? 38 * -b + 6 : 6], ua: [-24 * a, -24 * b], fa: [22, 22], bote: 10 * Math.abs(Math.sin(TAU * f * t)), lean: 4 };
+}
+
+// ---------------------------------------------------------------- DECORADOS
+const sA = G('sA'), sB = G('sB'), sC = G('sC');
+function aulaFondo(svg) {
+  // la ilustración del aula (generada para el canal), acercada a la pizarra y un poco desenfocada para que los personajes destaquen
+  if (!G('desenf')) { const df = el('defs', {}, svg); const f = el('filter', { id: 'desenf' }, df); el('feGaussianBlur', { stdDeviation: 4.5 }, f);
+    const lg = el('linearGradient', { id: 'sueloG', x1: 0, y1: 0, x2: 0, y2: 1 }, df); el('stop', { offset: 0, 'stop-color': '#2A2118', 'stop-opacity': 0 }, lg); el('stop', { offset: .35, 'stop-color': '#2A2118', 'stop-opacity': .55 }, lg); el('stop', { offset: 1, 'stop-color': '#1B1610', 'stop-opacity': .8 }, lg); }
+  const k = 2.2;   // aula.jpg es 756×1344: la pizarra está en (223–533, 512–677)
+  el('image', { href: 'assets/aula.jpg', x: 540 - 378 * k, y: 560 - 595 * k, width: 756 * k, height: 1344 * k, filter: 'url(#desenf)', preserveAspectRatio: 'none' }, svg);
+  el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#1B261F', opacity: .12 }, svg);
+  el('rect', { x: 0, y: 1000, width: 1080, height: 920, fill: 'url(#sueloG)' }, svg);   // el suelo de delante: las mesas quedan en penumbra
+}
+aulaFondo(sA);
+// pensamiento en blanco (nube con un folio vacío)
+const nube = el('g', {}, sA);
+[[0, 0, 95], [-80, 20, 62], [80, 22, 66], [-40, -50, 60], [45, -48, 62]].forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: C.cream, stroke: C.dark, 'stroke-width': 6 }, nube));
+el('circle', { cx: 0, cy: 0, r: 92, fill: C.cream }, nube);
+el('rect', { x: -40, y: -46, width: 80, height: 100, rx: 6, fill: '#fff', stroke: C.dark, 'stroke-width': 5 }, nube);
+const burbujas = [el('circle', { r: 18, fill: C.cream, stroke: C.dark, 'stroke-width': 5 }, sA), el('circle', { r: 11, fill: C.cream, stroke: C.dark, 'stroke-width': 5 }, sA)];
+// bocadillo «Ehhh…»
+const boc = el('g', {}, sA);
+el('path', { d: 'M-170 -70 Q-170 -120 -110 -120 L130 -120 Q180 -120 180 -70 L180 10 Q180 60 130 60 L-40 60 L-110 110 L-90 60 L-110 60 Q-170 60 -170 10 Z', fill: C.cream, stroke: C.dark, 'stroke-width': 7 }, boc);
+el('text', { x: 5, y: 12, 'text-anchor': 'middle', 'font-family': 'Lora', 'font-weight': 700, 'font-size': 82, fill: C.dark }, boc).textContent = 'Ehhh…';
+const gotas = [0, 1].map(() => el('path', { d: 'M0 -26 C10 -6 16 4 16 12 A16 16 0 0 1 -16 12 C-16 4 -10 -6 0 -26 Z', fill: C.azul, stroke: C.dark, 'stroke-width': 4 }, sA));
+const prota = monigote(sA, { ropa: C.coral, pelo: 'chico' });
+// público (de espaldas, abajo)
+function publico(svg) {
+  return [180, 540, 900].map((x, i) => {
+    const g = el('g', {}, svg);
+    el('path', { d: 'M-120 260 Q-120 120 0 110 Q120 120 120 260 Z', fill: [C.azul, C.menta, C.amarillo][i], stroke: C.dark, 'stroke-width': 7 }, g);
+    // de espaldas: se ve el pelo (cada uno distinto) y las orejas blancas
+    el('ellipse', { cx: -76, cy: 52, rx: 14, ry: 20, fill: '#fff', stroke: C.dark, 'stroke-width': 6 }, g);
+    el('ellipse', { cx: 76, cy: 52, rx: 14, ry: 20, fill: '#fff', stroke: C.dark, 'stroke-width': 6 }, g);
+    el('circle', { cx: 0, cy: 40, r: 78, fill: ['#6B4A35', '#2E2320', '#B07A43'][i], stroke: C.dark, 'stroke-width': 7 }, g);
+    if (i === 1) { el('circle', { cx: 0, cy: -46, r: 26, fill: '#2E2320', stroke: C.dark, 'stroke-width': 6 }, g); }
+    el('path', { d: 'M-40 0 Q-10 -20 30 -5', fill: 'none', stroke: '#000', 'stroke-opacity': .25, 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+    const brazos = [0, 1].map(() => { const b = el('g', {}, g); el('path', { fill: 'none', stroke: C.dark, 'stroke-width': 14, 'stroke-linecap': 'round' }, b); el('circle', { r: 0, fill: '#fff', stroke: C.dark, 'stroke-width': 5 }, b); return b; });
+    return { g, x, brazos };
+  });
+}
+const pubA = publico(sA);
+
+// ESCENA B: ensayo en pareja, en una mesa
+el('image', { href: 'assets/rincon_lectura.jpg', x: -90, y: -160, width: 1260, height: 2240, preserveAspectRatio: 'none', style: 'filter:blur(3px)' }, sB);
+el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#1B261F', opacity: .1 }, sB);
+const protaB = monigote(sB, { ropa: C.coral, pelo: 'chico' }), compa = monigote(sB, { ropa: C.azul, pelo: 'chica', colPelo: '#4A3226' });
+el('rect', { x: 40, y: 1190, width: 1000, height: 74, rx: 18, fill: C.gold, stroke: C.dark, 'stroke-width': 7 }, sB);
+el('rect', { x: 110, y: 1264, width: 40, height: 400, fill: C.goldDark, stroke: C.dark, 'stroke-width': 6 }, sB);
+el('rect', { x: 930, y: 1264, width: 40, height: 400, fill: C.goldDark, stroke: C.dark, 'stroke-width': 6 }, sB);
+// los tres dibujos (sol, casa, ✓) en hojas
+function hojaDibujo(svg, tipo) {
+  const g = el('g', {}, svg);
+  el('rect', { x: -70, y: -88, width: 140, height: 176, rx: 10, fill: '#fff', stroke: C.dark, 'stroke-width': 6 }, g);
+  if (tipo === 0) { el('circle', { cx: 0, cy: -6, r: 30, fill: C.amarillo, stroke: C.dark, 'stroke-width': 5 }, g); for (let k = 0; k < 8; k++) { const a = k * 45 * R; el('line', { x1: Math.cos(a) * 42, y1: -6 + Math.sin(a) * 42, x2: Math.cos(a) * 56, y2: -6 + Math.sin(a) * 56, stroke: C.dark, 'stroke-width': 5, 'stroke-linecap': 'round' }, g); } }
+  if (tipo === 1) el('path', { d: 'M-44 46 L-44 -6 L0 -46 L44 -6 L44 46 Z M-10 46 L-10 14 L10 14 L10 46', fill: C.azul, stroke: C.dark, 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+  if (tipo === 2) el('path', { d: 'M-40 0 L-12 30 L44 -36', fill: 'none', stroke: '#3E9A6E', 'stroke-width': 16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  return g;
+}
+const hojasB = [0, 1, 2].map(k => hojaDibujo(sB, k));
+const estrellaB = el('path', { d: 'M0 -50 L14 -16 L50 -14 L22 10 L31 46 L0 26 L-31 46 L-22 10 L-50 -14 L-14 -16 Z', fill: C.amarillo, stroke: C.dark, 'stroke-width': 6, 'stroke-linejoin': 'round' }, sB);
+const chip = el('g', {}, sB);
+el('rect', { x: -190, y: -42, width: 380, height: 84, rx: 42, fill: C.gold, stroke: C.dark, 'stroke-width': 5 }, chip);
+el('text', { x: 0, y: 16, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 700, 'font-size': 44, fill: C.dark }, chip).textContent = 'ENSAYO';
+
+// ESCENA C: lo cuenta seguro; los tres dibujos en la pizarra y el público aplaude
+aulaFondo(sC);
+const hojasC = [0, 1, 2].map(k => hojaDibujo(sC, k));
+const flechasC = [0, 1].map(k => el('path', { d: `M${395 + k * 240} 560 l50 0 m-18 -16 l18 16 l-18 16`, fill: 'none', stroke: C.cream, 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, sC));
+const protaC = monigote(sC, { ropa: C.coral, pelo: 'chico' });
+const pubC = publico(sC);
+const chispas = [...Array(14)].map((_, i) => el('path', { d: i % 2 ? 'M0 -18 L5 -5 L18 0 L5 5 L0 18 L-5 5 L-18 0 L-5 -5 Z' : 'M0 8 C-20 -8 -12 -26 0 -14 C12 -26 20 -8 0 8 Z', fill: i % 2 ? C.amarillo : C.coral, stroke: C.dark, 'stroke-width': 3 }, sC));
+
+// Pizarrín (el de siempre)
+function piz(id, w) {
+  const d = C.dark;
+  return `<svg width="${w}" height="${w * 320 / 300}" viewBox="-40 -10 300 320" style="position:static;overflow:visible">
+    <g id="${id}_legL"><line x1="78" y1="200" x2="74" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/><ellipse cx="64" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_legR"><line x1="142" y1="200" x2="146" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/><ellipse cx="156" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armL"><path d="M16 120 Q-6 142 -16 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/><circle cx="-17" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armR"><path d="M204 120 Q226 142 236 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/><circle cx="237" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <rect x="10" y="20" width="200" height="186" rx="18" fill="${C.gold}" stroke="${d}" stroke-width="7"/>
+    <rect x="27" y="37" width="166" height="152" rx="9" fill="${C.boardIn}" stroke="${d}" stroke-width="4"/>
+    <ellipse id="${id}_eL" cx="80" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/><circle id="${id}_pL" cx="80" cy="101" r="9.5" fill="${d}"/>
+    <ellipse id="${id}_eR" cx="140" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/><circle id="${id}_pR" cx="140" cy="101" r="9.5" fill="${d}"/>
+    <circle cx="60" cy="140" r="9" fill="${C.coral}" opacity=".65"/><circle cx="160" cy="140" r="9" fill="${C.coral}" opacity=".65"/>
+    <path id="${id}_m" d="M92 144 Q110 160 128 144" fill="none" stroke="${C.cream}" stroke-width="5.5" stroke-linecap="round"/>
+    <rect x="28" y="200" width="164" height="11" rx="4" fill="${C.goldDark}" stroke="${d}" stroke-width="3.5"/></svg>`;
+}
+G('pizw').innerHTML = piz('pz', 150);
+const rot = (id, cx, cy, r) => G(id).setAttribute('transform', `rotate(${r} ${cx} ${cy})`);
+
+// ---------------------------------------------------------------- TIEMPOS
+const TA = 3.4, TB = 6.7;          // cambios de escena (barrido lateral)
+window.EVENTOS = [
+  ...[0.25, 0.53, 0.78, 1.06, 1.31, 1.57].map(t => ({ t, tipo: 'pop', paso: 1 })),
+  { t: 1.85, tipo: 'boing' }, { t: 2.05, tipo: 'pop' }, { t: 2.35, tipo: 'pop' }, { t: 2.55, tipo: 'fall' },
+  { t: TA - .12, tipo: 'whoosh', dur: .45 },
+  { t: 3.95, tipo: 'paper' }, { t: 4.45, tipo: 'paper' }, { t: 4.95, tipo: 'paper' }, { t: 5.55, tipo: 'ding' }, { t: 5.6, tipo: 'sparkle' },
+  { t: TB - .12, tipo: 'whoosh', dur: .45 },
+  { t: 7.05, tipo: 'pop' }, { t: 7.35, tipo: 'pop' }, { t: 7.65, tipo: 'pop' }, { t: 8.3, tipo: 'aplauso', dur: 1.5 }, { t: 8.35, tipo: 'sparkle' }, { t: 9.35, tipo: 'boing' },
+];
+window.DURACION_TOTAL = DUR; window.TABLA_TIEMPOS = [];
+
+function parpadeo(t, ph) { const c = (t + ph) % 3.1; return c > 2.98 ? .12 : 1; }
+
+window.renderAt = function (t) {
+  // ---------- barridos entre escenas (cortinilla dorada con desenfoque de movimiento)
+  const bar = G('barrido');
+  const enBarrido = x => cl((t - (x - .2)) / .4);
+  let bw = 0;
+  for (const x of [TA, TB]) { const f = enBarrido(x); if (f > 0 && f < 1) bw = f; }
+  bar.style.background = bw ? `linear-gradient(100deg, transparent ${(-40 + 180 * bw) - 40}%, ${C.gold} ${(-40 + 180 * bw) - 30}%, ${C.gold} ${(-40 + 180 * bw)}%, transparent ${(-40 + 180 * bw) + 6}%)` : 'none';
+  const vis = t < TA ? 'A' : t < TB ? 'B' : 'C';
+  for (const k of 'ABC') G('c' + k).style.display = k === vis ? 'block' : 'none';
+  const desliz = (x0) => { const f = cl((t - x0) / .35); return { tx: (1 - out(f)) * 90, bl: (1 - f) * 10 }; };
+
+  // ================= ESCENA A: sale a exponer y se queda en blanco
+  if (vis === 'A') {
+    const cam = 1 + .03 * (t / TA) + .05 * ease((t - 1.8) / 1.2);
+    G('cA').style.transform = `scale(${cam})`; G('cA').style.transformOrigin = `540px 900px`;
+    const llega = 1.65;
+    let p;
+    if (t < llega) {
+      const x = lerp(-220, 540, ease(t / llega) * .25 + (t / llega) * .75);
+      p = Object.assign(andar(t), { x, s: 1.45, suelo: 1470, dir: 1, mira: [14, 0], boca: 'sonrisa', ceja: 0, cab: 0, parp: parpadeo(t, 0) });
+    } else {
+      // se para, mira al público... y se bloquea: rodillas que tiemblan, cejas de preocupación, boca torcida
+      const e = t - llega, tiembla = e > .4 ? Math.sin(t * 60) * 3.2 : 0;
+      p = { x: 540, s: 1.45, suelo: 1470, dir: 1, th: [-8 + tiembla, 8 - tiembla], kn: [4 + Math.abs(tiembla), 4 + Math.abs(tiembla)], ua: [-14 - 6 * Math.sin(t * 9) * (e > .5), 14 + 6 * Math.sin(t * 9 + 1) * (e > .5)], fa: [-6, 6],
+            lean: -3 * out(e / .3), cab: 4 * Math.sin(t * 3), mira: [lerp(14, 0, out(e / .25)), e > .9 ? -6 : 0], boca: e > .2 ? (e > 1.0 ? 'duda' : 'o') : 'sonrisa', ceja: e > .2 ? 1 : 0, ojazo: e > .2 && e < .9, parp: parpadeo(t, 0), bote: 0 };
+    }
+    const r = pose(prota, p);
+    const cc = r.cc;
+    // bocadillo «Ehhh…»
+    const fb = back((t - 1.85) / .35);
+    boc.setAttribute('transform', `translate(${cc[0] + 210} ${cc[1] - 120}) scale(${fb}) rotate(${-4 + 2 * Math.sin(t * 4)})`);
+    boc.setAttribute('opacity', fb > 0 ? 1 : 0);
+    // nube con el folio en blanco
+    const fn = back((t - 2.55) / .4);
+    nube.setAttribute('transform', `translate(${cc[0] - 200} ${cc[1] - 250 + 6 * Math.sin(t * 3)}) scale(${fn})`); nube.setAttribute('opacity', fn > 0 ? 1 : 0);
+    burbujas.forEach((b, i) => { const fbb = back((t - 2.35 - i * .1) / .25); set(b, { cx: cc[0] - 80 - i * 55, cy: cc[1] - 80 - i * 60, r: (i ? 14 : 22) * fbb }); });
+    // gotas de sudor
+    gotas.forEach((g, i) => { const t0 = 2.05 + i * .3, e = (t - t0) % 1.1; const vis = t > t0 && e < .9;
+      g.setAttribute('transform', `translate(${cc[0] + (i ? -70 : 70)} ${cc[1] - 30 + 90 * e * e}) scale(${vis ? 1.2 * out(e / .15) : 0})`); });
+    // público de espaldas: se balancea un poco
+    pubA.forEach((q, i) => { q.g.setAttribute('transform', `translate(${q.x} ${1720 + 5 * Math.sin(t * 2 + i)}) rotate(${2 * Math.sin(t * 1.5 + i * 2)})`); q.brazos.forEach(b => { set(b.children[0], { d: '' }); set(b.children[1], { r: 0 }); }); });
+  }
+
+  // ================= ESCENA B: ensaya en pareja con sus tres dibujos
+  if (vis === 'B') {
+    const d = desliz(TA), e = t - TA;
+    G('cB').style.transform = `translateX(${d.tx}px) scale(${1 + .03 * (e / (TB - TA))})`; G('cB').style.filter = d.bl ? `blur(${d.bl}px)` : 'none';
+    const habla = Math.max(0, Math.sin(t * 17)) * (e > .3 && e < 2.3 ? 1 : 0);
+    const cual = cl(Math.floor((e - .5) / .5), -1, 2);       // hoja que enseña ahora
+    const brazo = cual >= 0 ? -150 + 10 * Math.sin(t * 6) : -40;
+    const r1 = pose(protaB, { x: 300, s: 1.45, suelo: 1576, dir: 1, sentado: true, th: [0, 0], kn: [0, 0], ua: [-20, brazo * -1 > 0 ? 150 : 40], fa: [-30, cual >= 0 ? -40 : 20],
+      lean: 2, cab: 3 * Math.sin(t * 2), mira: [10, 0], boca: e > .3 && e < 2.3 ? 'habla' : 'sonrisa', abre: habla, ceja: 0, parp: parpadeo(t, .7) });
+    // el compañero escucha, asiente y al final levanta el pulgar
+    const pulgar = e > 2.05;
+    const r2 = pose(compa, { x: 790, s: 1.45, suelo: 1576, dir: -1, sentado: true, th: [0, 0], kn: [0, 0], ua: [-20, pulgar ? 150 : 30], fa: [-20, pulgar ? 30 : 20],
+      lean: 3, cab: e < 2 ? 6 * Math.sin(t * 7) * (e > .6) : 0, mira: [12, 2], boca: pulgar ? 'risa' : 'sonrisa', ceja: 0, parp: parpadeo(t, 1.9), pulgar });
+    // hojas: aparecen una a una por encima de la mesa
+    hojasB.forEach((h, k) => { const f = back((e - .5 - k * .5) / .3); const x = 230 + k * 310, y = 1120 - 30 * (k === cual);
+      h.setAttribute('transform', `translate(${x} ${y}) rotate(${(k - 1) * 8 + 3 * Math.sin(t * 3 + k)}) scale(${.8 * f})`); h.setAttribute('opacity', f > 0 ? 1 : 0); });
+    const fe = back((e - 2.15) / .3);
+    estrellaB.setAttribute('transform', `translate(${r2.manos[1].h[0] - 10} ${r2.manos[1].h[1] - 110}) rotate(${20 * Math.sin(t * 5)}) scale(${fe})`);
+    const fc = back((e - .1) / .35);
+    chip.setAttribute('transform', `translate(540 300) scale(${fc * 1.3}) rotate(${-2 + 1.5 * Math.sin(t * 2)})`);
+  }
+
+  // ================= ESCENA C: lo cuenta seguro y la clase aplaude
+  if (vis === 'C') {
+    const d = desliz(TB), e = t - TB;
+    G('cC').style.transform = `translateX(${d.tx}px) scale(${1 + .03 * (e / (DUR - TB)) + .02 * Math.exp(-(((e - 1.6) / .12) ** 2))})`; G('cC').style.filter = d.bl ? `blur(${d.bl}px)` : 'none';
+    hojasC.forEach((h, k) => { const f = back((e - .35 - k * .3) / .3); h.setAttribute('transform', `translate(${300 + k * 240} 560) rotate(${(k - 1) * 4}) scale(${.78 * f})`); h.setAttribute('opacity', f > 0 ? 1 : 0); });
+    flechasC.forEach((a, k) => a.setAttribute('opacity', cl((e - .65 - k * .3) / .15)));
+    // gesticula al explicar: brazos alternos que señalan las hojas; al final, brazos arriba
+    const fin = e > 2.6;
+    const g1 = 60 + 40 * Math.sin(t * 5), g2 = 60 + 40 * Math.sin(t * 5 + 2);
+    pose(protaC, { x: 540, s: 1.45, suelo: 1470, dir: 1, th: [-9, 9], kn: [4, 4],
+      ua: fin ? [-160, 160] : [-g1, g2], fa: fin ? [-10, 10] : [-40, 40], lean: -2, cab: 4 * Math.sin(t * 4), mira: [0, -2],
+      boca: fin ? 'risa' : 'habla', abre: Math.max(0, Math.sin(t * 16)), ceja: -0.6, parp: parpadeo(t, .3), bote: fin ? 40 * Math.max(0, Math.sin((e - 2.6) * 7)) : 0 });
+    // público: levanta los brazos y aplaude
+    const ap = e > 1.6;
+    pubC.forEach((q, i) => {
+      q.g.setAttribute('transform', `translate(${q.x} ${1720 - (ap ? 14 * Math.abs(Math.sin(t * 9 + i)) : 0)})`);
+      const cierra = ap ? 18 + 16 * Math.sin(t * 22 + i) : 60;
+      [-1, 1].forEach((k, j) => { set(q.brazos[j].children[0], { d: ap ? `M${k * 70} 150 Q${k * 100} 40 ${k * cierra} -60` : '' }); set(q.brazos[j].children[1], { cx: k * cierra, cy: -66, r: ap ? 20 : 0 }); });
+    });
+    // corazones y chispas que suben
+    chispas.forEach((c, i) => { const t0 = 8.35 + i * .09, f = t - t0; const vis = f > 0 && f < 1.3;
+      c.setAttribute('transform', `translate(${120 + (i * 137) % 840} ${1450 - 420 * out(f / 1.3)}) rotate(${i * 25 + f * 90}) scale(${vis ? 1.3 * back(f / .25) * (1 - cl((f - 1) / .3)) : 0})`); });
+  }
+
+  // ---------- Pizarrín: en todas las escenas, abajo a la izquierda (mira, anda y salta)
+  const pw = G('pizw');
+  const sal = t > 9.35 ? Math.max(0, Math.sin(cl((t - 9.35) / .4) * Math.PI)) : (vis === 'B' && t > 5.55 && t < 5.95 ? Math.sin((t - 5.55) / .4 * Math.PI) : 0);
+  const entra = out((t - .4) / .8);
+  pw.style.left = (-180 + 230 * entra) + 'px';
+  pw.style.top = (1505 - 80 * sal) + 'px';
+  const w = t > .4 && t < 1.2 ? 22 * Math.sin(TAU * 2.4 * t) : 0;
+  rot('pz_legL', 78, 200, w); rot('pz_legR', 142, 200, -w);
+  rot('pz_armL', 16, 120, sal ? -60 * sal : 0); rot('pz_armR', 204, 120, sal ? 60 * sal : 0);
+  const mira = vis === 'A' ? [5, -4] : vis === 'B' ? [4, -5] : [3, -5];
+  for (const s of ['L', 'R']) G('pz_p' + s).setAttribute('transform', `translate(${mira[0]} ${mira[1]})`);
+  const parp = parpadeo(t, 1.3);
+  G('pz_eL').setAttribute('ry', 26 * parp); G('pz_eR').setAttribute('ry', 26 * parp);
+  G('pz_m').setAttribute('d', vis === 'A' && t > 2 ? 'M92 150 q9 -8 18 0 t18 0' : `M92 144 Q110 ${160 + 10 * sal} 128 144`);
+};
+window.listo = Promise.all([document.fonts.load('700 40px Lora'), document.fonts.load('700 40px Poppins'), ...[...document.images].map(im => im.complete ? 0 : new Promise(r => im.onload = r))]);
+window.renderAt(0);
+</script>

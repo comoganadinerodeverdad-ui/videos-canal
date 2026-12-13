@@ -58,7 +58,7 @@ y la misma marca (la portada con el gancho, un paso por imagen y la tarjeta fina
 | Personajes que **andan por el aula** (`camina(t, t0, d, {x, y, s})`), no siempre plantados en el centro | idea de Nico | hecho; usar en cada reel |
 | Variar el tipo de escena: no repetir siempre la misma composición (planos distintos, fondos nuevos, Blender, primer plano) | idea de Nico | regla fija |
 | Pizarra que se dibuja con tiza trazo a trazo (`prueba_tiza/`, idea sacada de Stickman Video Director, hecha a nuestra manera) | «Está muy muy bien. Aprobado, se puede usar bastante» (13-dic) | **APROBADA**: usar a menudo, sincronizada con la palabra clave |
-| Monigotes animados que actúan la idea (`prueba_monigotes/`, solo código, gratis) | prueba de 10 s pedida por Nico (13-dic) | pendiente de su visto bueno |
+| Monigotes animados que actúan la idea (`prueba_monigotes/`, solo código, gratis; estilo de la captura que mandó Nico: cara blanca, pelo, ropa, guantes, sobre las ilustraciones del aula) | prueba de 10 s pedida por Nico (13-dic) | pendiente de su visto bueno |
 | Clips cortos que graba Nico cuando se los pida (manos, materiales, sonidos) | «en algún momento puntual» | pedir solo cuando haga falta, con una lista concreta |
 
 ## Textos para Gemini (listos para copiar)
