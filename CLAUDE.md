@@ -168,6 +168,17 @@ del carrusel:
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
+## Estilo de las referencias (Nico, 13-dic; aplicar desde el próximo reel)
+Análisis en `demo_referencias/ANALISIS_REFERENCIAS.md`, código en `reel_feedback/referencias.js`, demo en `demo_referencias/`.
+- **Títulos mixtos:** Poppins 800 + la palabra clave en **Lora cursiva** de color (`tituloMix(id, 'La nota no *enseña*', top)`),
+  una idea por pantalla, con palabras literales del guion.
+- **Tarjetas flotantes:** tarjeta crema con lista que se marca ✓ al decir cada punto (`tarjeta` + `setTarjeta`), en vez de texto suelto.
+- **Barra de progreso fina** arriba (y≈175, dentro de zona segura), por bloques de escenas (`barraProgreso` + `setBarra`).
+- **Más gestos del avatar:** un cambio de pose en cada idea, cada 1–2 s, con rebote (`gesto(t, [[t,'pose'],…])`).
+- **Cámara que avanza:** en la escena de Three.js, recorrido continuo por 2–3 estaciones con una frase corta en cada parada y banda
+  verde arriba para el título.
+- No se copia: fondo claro, vocabulario «IA», ni «comenta X» (hasta activar ManyChat).
+
 ## Dinamismo (lo que lo hace viral)
 - Nunca una pantalla quieta más de 2 s. Cada frase entra animada (deslizar, rebote, zoom, caída o sello).
 - La palabra clave aparece grande y resaltada **en el instante exacto en que se dice**, con un subrayado que se

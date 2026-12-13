@@ -1,0 +1,146 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Demo: lo que encaja de las referencias de Nico (9 s)</title>
+<style>
+@font-face{font-family:Lora;src:url(fonts/Lora.ttf);font-weight:400 700}
+@font-face{font-family:Lora;src:url(fonts/Lora.ttf);font-weight:400 700;font-style:italic}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+html,body{margin:0;background:#2D3E36}
+#esc{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2D3E36}
+#fondo{position:absolute;inset:-60px;background:url(assets/aula.jpg) center 30%/cover;filter:blur(14px) brightness(.45) saturate(.8);transform-origin:50% 50%}
+#velo{position:absolute;inset:0;background:#2D3E36;opacity:.55}
+#cv{position:absolute;inset:0;opacity:0}
+#cv canvas{position:absolute;left:0;top:0}
+.av{position:absolute;bottom:0;transform-origin:50% 100%;filter:drop-shadow(0 16px 18px rgba(0,0,0,.45));opacity:0}
+#nota{position:absolute;left:290px;top:470px;width:500px;height:400px;background:#FBF7EC;border-radius:28px;box-shadow:0 22px 40px rgba(0,0,0,.35)}
+#nota .ln{position:absolute;left:50px;right:50px;height:0;border-top:5px solid #D8D0BC;border-radius:3px}
+#sello{position:absolute;left:210px;top:120px;width:220px;height:220px;border-radius:50%;border:12px solid #D9453B;color:#D9453B;font-family:Lora;font-weight:700;font-size:104px;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%}
+.frase{position:absolute;left:50%;top:1180px;background:#FBF7EC;color:#1B261F;font-family:Lora;font-weight:700;font-size:58px;padding:18px 40px;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.4);white-space:nowrap;opacity:0}
+#pizw{position:absolute;left:60px;top:1500px;width:160px;transform-origin:50% 100%;z-index:80}
+#nv{position:absolute;left:922px;top:1565px;width:110px;height:110px;z-index:100}
+</style>
+<div id="esc">
+  <div id="fondo"></div><div id="velo"></div>
+  <div id="cv"></div><div id="banda" style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(#2D3E36 55%,rgba(45,62,54,0));opacity:0"></div>
+  <div id="nota"><div class="ln" style="top:70px"></div><div class="ln" style="top:120px;right:160px"></div><div class="ln" style="top:330px"></div><div id="sello">6,5</div></div>
+  <div id="tarjetas"></div>
+  <img class="av" id="av_piensa" src="assets/maestro_piensa.png"><img class="av" id="av_sorpresa" src="assets/maestro_sorpresa.png">
+  <img class="av" id="av_explica" src="assets/maestro_explica.png"><img class="av" id="av_senala" src="assets/maestro_senala.png"><img class="av" id="av_celebra" src="assets/maestro_celebra.png">
+  <div id="titulos"></div>
+  <div class="frase" id="fr0">Lee el comentario</div><div class="frase" id="fr1">Prueba otra vez</div><div class="frase" id="fr2">¡Has mejorado!</div>
+  <div id="barraw"></div>
+  <div id="pizw"></div><img id="nv" src="assets/logo_nv.png">
+</div>
+<script src="../pruebas_herramientas/node_modules/three/build/three.min.js"></script>
+<script src="../reel_feedback/referencias.js"></script>
+<script src="../pruebas_herramientas/comun/piz.js"></script>
+<script>
+const DUR = 9, CORTES = [0, 2.8, 5.6, 9.0];
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), out = x => 1 - (1 - cl(x)) ** 3;
+const back = x => { x = cl(x); const c = 2.2; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const G = id => document.getElementById(id);
+
+// títulos (una idea por pantalla, palabra clave en Lora cursiva) y la tarjeta que se marca
+G('titulos').innerHTML = tituloMix('t1', 'La nota no *enseña*', 215) + tituloMix('t2', 'Un comentario *sí*', 215, 96, '#F0CD5A') + tituloMix('t3', 'Paso a *paso*', 215, 96, '#8FCFAE');
+G('tarjetas').innerHTML = tarjeta('card', 'Comentario', ['Lo que has hecho bien', 'Lo que puedes mejorar', 'Tu siguiente paso'], 'left:150px;top:430px;width:780px;box-sizing:border-box');
+G('barraw').innerHTML = barraProgreso('barra', 175, 3);
+G('pizw').innerHTML = piz('pz', 160);
+
+// gestos del avatar: cambia en cada idea
+const GESTOS = [[0, 'piensa'], [1.5, 'sorpresa'], [2.8, 'explica'], [4.0, 'senala'], [4.9, 'celebra']];
+const AVX = { piensa: 560, sorpresa: 560, explica: 560, senala: 560, celebra: 560 };
+
+// ---------- 3D: recorrido continuo (Three.js) por tres «estaciones»: libro que se abre, escalera, estrella
+THREE.ColorManagement.legacyMode = false;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920); R.setPixelRatio(1);
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .95;
+G('cv').appendChild(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color('#2D3E36'); S.fog = new THREE.Fog('#2D3E36', 14, 34);
+const cam = new THREE.PerspectiveCamera(40, 1080 / 1920, .1, 100);
+S.add(new THREE.HemisphereLight('#FFF4E0', '#2D3E36', .6));
+const sol = new THREE.DirectionalLight('#FFE9C8', 1.4); sol.position.set(-5, 10, 4); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -8, right: 8, top: 16, bottom: -30, far: 60 }); S.add(sol); S.add(sol.target); sol.target.position.set(0, 0, -10);
+const mat = (c, r = .5, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+function caja(w, h, d, c) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.castShadow = m.receiveShadow = true; return m; }
+// camino de madera
+const cv2 = document.createElement('canvas'); cv2.width = cv2.height = 256; const g2 = cv2.getContext('2d'); g2.fillStyle = '#C9A27A'; g2.fillRect(0, 0, 256, 256);
+for (let i = 0; i < 40; i++) { g2.strokeStyle = `rgba(120,80,45,${.1 + .1 * (i % 3)})`; g2.lineWidth = 1 + i % 3; g2.beginPath(); g2.moveTo((i * 41) % 256, 0); g2.lineTo((i * 41) % 256 + 8 * Math.sin(i), 256); g2.stroke(); }
+const tx = new THREE.CanvasTexture(cv2); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(2, 12); tx.encoding = THREE.sRGBEncoding;
+const suelo = new THREE.Mesh(new THREE.BoxGeometry(5, .3, 46), new THREE.MeshStandardMaterial({ map: tx, roughness: .75 })); suelo.position.set(0, -.15, -12); suelo.receiveShadow = true; S.add(suelo);
+// estación A: libro (z = 0)
+const libro = new THREE.Group(); S.add(libro); libro.position.set(0, 0, 0);
+const tapaAtras = caja(2.2, .12, 3, '#E5836F'); tapaAtras.position.set(1.1, .06, 0); libro.add(tapaAtras);
+const hojas = caja(2.1, .3, 2.85, '#FBF7EC'); hojas.position.set(1.08, .27, 0); libro.add(hojas);
+const bisagra = new THREE.Group(); libro.add(bisagra); bisagra.position.set(0, .45, 0);
+const tapa = caja(2.2, .12, 3, '#E5836F'); tapa.position.set(1.1, 0, 0); bisagra.add(tapa);
+const hojas2 = caja(2.1, .3, 2.85, '#FBF7EC'); hojas2.position.set(1.08, -.2, 0); bisagra.add(hojas2);
+libro.position.x = -1.1;
+// estación B: escalera de bloques (z = -10)
+const COL = ['#8FCFAE', '#8DBBD6', '#F0CD5A'];
+const esc = COL.map((c, i) => { const b = caja(1, 1, 1, c); b.position.set(-1.1 + i * 1.1, 0, -10); S.add(b); return { b, h: .8 * (i + 1) }; });
+// estación C: estrella (z = -20)
+const st = new THREE.Shape(); for (let k = 0; k < 10; k++) { const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? .45 : 1.05; k ? st.lineTo(Math.cos(a) * r, Math.sin(a) * r) : st.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+const estrella = new THREE.Mesh(new THREE.ExtrudeGeometry(st, { depth: .25, bevelEnabled: true, bevelSize: .08, bevelThickness: .08, bevelSegments: 3 }), new THREE.MeshStandardMaterial({ color: '#F0CD5A', roughness: .3, metalness: .4, emissive: '#5a4510' }));
+estrella.castShadow = true; S.add(estrella);
+const peana = caja(1.6, .5, 1.6, '#C4A470'); peana.position.set(0, .25, -20); S.add(peana);
+
+// paradas de la cámara: se acerca a cada estación, se para un momento y avanza (una secuencia continua, sin cortes)
+const PAR = [[5.6, 6.5, 0], [7.0, 7.7, -10], [8.2, 9.0, -20]];
+function camZ(t) {
+  if (t < PAR[0][1]) return lerp(12, 6.2, ss((t - 5.6) / .9));
+  for (let i = 0; i < 2; i++) { const [, f0, z0] = PAR[i], [a1, , z1] = PAR[i + 1]; if (t < a1) return lerp(z0 + 6.2, z1 + 6.2, ss((t - f0) / (a1 - f0))); if (t < PAR[i + 1][1]) return z1 + 6.2 - .5 * ss((t - a1) / (PAR[i + 1][1] - a1)); }
+  return -20 + 5.7;
+}
+const lerp = (a, b, k) => a + (b - a) * k;
+
+window.EVENTOS = [{ t: 1.05, tipo: 'stamp' }, { t: 1.5, tipo: 'swish' }, { t: 2.65, tipo: 'whoosh', dur: .45 }, { t: 3.2, tipo: 'pop' },
+  { t: 3.5, tipo: 'pop' }, { t: 4.0, tipo: 'pop' }, { t: 4.0, tipo: 'swish' }, { t: 4.5, tipo: 'ding' }, { t: 4.9, tipo: 'swish' }, { t: 5.45, tipo: 'whoosh', dur: .5 },
+  { t: 6.0, tipo: 'paper' }, { t: 6.55, tipo: 'whoosh', dur: .4 }, { t: 7.05, tipo: 'pop' }, { t: 7.2, tipo: 'pop' }, { t: 7.35, tipo: 'pop' }, { t: 7.75, tipo: 'whoosh', dur: .4 },
+  { t: 8.3, tipo: 'sparkle' }, { t: 8.35, tipo: 'ding' }];
+window.DURACION_TOTAL = DUR; window.TABLA_TIEMPOS = [];
+
+window.renderAt = function (t) {
+  setBarra('barra', t, CORTES);
+  setTitulo('t1', t, .1, 2.7); setTitulo('t2', t, 2.9, 5.5); setTitulo('t3', t, 5.75);
+  // escena 1: la nota con el sello
+  const n = G('nota'), fn = back((t - .25) / .4), sn = cl((t - 2.6) / .25);
+  n.style.opacity = fn > 0 && sn < 1 ? 1 : 0; n.style.transform = `translateY(${(1 - fn) * 100 + 8 * Math.sin(t * 2)}px) rotate(${-2 + Math.sin(t * 1.4)}deg) scale(${1 - .2 * sn})`;
+  const fs = cl((t - 1.0) / .18), sello = G('sello');
+  sello.style.opacity = fs; sello.style.transform = `rotate(-14deg) scale(${2.2 - 1.2 * out(fs)})`;
+  G('fondo').style.transform = `scale(${1.05 + .03 * t / 5.6}) translateX(${Math.sin(t * .4) * 10}px)`;
+  // escena 2: tarjeta que se marca
+  setTarjeta('card', t, 3.0, [3.2, 3.5, 4.0], 5.4);
+  // avatar con cambios de gesto (en las escenas 1 y 2)
+  const gs = gesto(t, GESTOS), visAv = t < 5.5;
+  for (const p of ['piensa', 'sorpresa', 'explica', 'senala', 'celebra']) {
+    const e = G('av_' + p), on = visAv && p === gs.pose, h = 700;
+    e.style.opacity = on ? 1 : 0; e.style.height = h + 'px';
+    e.style.left = (AVX[p] - e.naturalWidth * h / e.naturalHeight / 2) + 'px';
+    e.style.bottom = (-20 + 8 * Math.sin(t * 2.2)) + 'px';
+    e.style.transform = `scale(${1 + gs.rebote}) rotate(${Math.sin(t * 1.7)}deg)`;
+  }
+  // escena 3: recorrido 3D continuo
+  const f3 = cl((t - 5.45) / .3);
+  G('cv').style.opacity = f3; G('banda').style.opacity = f3; G('cv').style.transform = `scale(${1.25 - .25 * out(f3)})`;
+  if (t > 5.4) {
+    const z = camZ(t); cam.position.set(1.4 * Math.sin(t * .6), 5.6 + .2 * Math.sin(t), z + 3.2); cam.lookAt(0, 1.0, z - 6.2); cam.updateProjectionMatrix();
+    bisagra.rotation.z = Math.PI * .97 * ss((t - 5.95) / .5);
+    esc.forEach((q, i) => { const f = back((t - 7.0 - i * .15) / .35); q.b.scale.set(1, Math.max(.001, q.h * f), 1); q.b.position.y = q.h * f / 2; });
+    const fe = back((t - 8.25) / .35); estrella.scale.setScalar(Math.max(.001, fe)); estrella.position.set(0, 1.6 + .1 * Math.sin(t * 4), -20.1); estrella.rotation.y = 2 * Math.PI * out((t - 8.2) / .8) + .25 * Math.sin(t * 2);
+    R.render(S, cam);
+  }
+  // una frase corta por estación (unos 2 s cada una, sin párrafos)
+  [[6.05, 6.75], [7.15, 7.85], [8.35, 9.2]].forEach(([a, b], i) => { const e = G('fr' + i), f = back((t - a) / .3), s = cl((t - b) / .2);
+    e.style.opacity = f > 0 && s < 1 ? 1 - s : 0; e.style.transform = `translateX(-50%) scale(${f}) rotate(${-2 + Math.sin(t * 2)}deg)`; });
+  // Pizarrín
+  const pw = G('pizw'), sal = t > 8.4 ? Math.max(0, Math.sin(cl((t - 8.4) / .4) * Math.PI)) : 0;
+  pw.style.left = (-200 + 260 * out((t - .3) / .8)) + 'px'; pw.style.top = (1500 - 80 * sal) + 'px';
+  animaPiz('pz', t, { anda: t > .3 && t < 1.1, salto: sal, mira: [5, -5] });
+};
+window.listo = Promise.all([document.fonts.load('700 40px Lora'), document.fonts.load('italic 700 40px Lora'), document.fonts.load('800 40px Poppins'), document.fonts.load('700 40px Poppins'), document.fonts.load('600 40px Poppins'),
+  ...[...document.images].map(im => im.complete ? 0 : new Promise(r => im.onload = r))]);
+window.listo.then(() => window.renderAt(0));
+</script>
