@@ -1,0 +1,53 @@
+[
+ {
+  "t": 0.05,
+  "tipo": "whoosh",
+  "dur": 0.4
+ },
+ {
+  "t": 0.3,
+  "tipo": "pop"
+ },
+ {
+  "t": 0.75,
+  "tipo": "scribble",
+  "dur": 0.9
+ },
+ {
+  "t": 0.9,
+  "tipo": "pop"
+ },
+ {
+  "t": 1.25,
+  "tipo": "pop"
+ },
+ {
+  "t": 1.6,
+  "tipo": "pop"
+ },
+ {
+  "t": 1.75,
+  "tipo": "chalk",
+  "dur": 0.7
+ },
+ {
+  "t": 2.5,
+  "tipo": "swish"
+ },
+ {
+  "t": 2.9,
+  "tipo": "pop"
+ },
+ {
+  "t": 3.4,
+  "tipo": "ding"
+ },
+ {
+  "t": 3.45,
+  "tipo": "sparkle"
+ },
+ {
+  "t": 4.3,
+  "tipo": "boing"
+ }
+]

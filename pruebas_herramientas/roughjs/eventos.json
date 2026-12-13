@@ -1,0 +1,85 @@
+[
+ {
+  "t": 0.05,
+  "tipo": "paper"
+ },
+ {
+  "t": 0.25,
+  "tipo": "scribble",
+  "dur": 0.7
+ },
+ {
+  "t": 1.05,
+  "tipo": "scribble",
+  "dur": 0.25
+ },
+ {
+  "t": 1.3,
+  "tipo": "scribble",
+  "dur": 0.44999999999999996
+ },
+ {
+  "t": 1.85,
+  "tipo": "scribble",
+  "dur": 0.25
+ },
+ {
+  "t": 2.1,
+  "tipo": "scribble",
+  "dur": 0.44999999999999973
+ },
+ {
+  "t": 2.65,
+  "tipo": "scribble",
+  "dur": 0.25
+ },
+ {
+  "t": 2.9,
+  "tipo": "scribble",
+  "dur": 0.5
+ },
+ {
+  "t": 3.65,
+  "tipo": "scribble",
+  "dur": 0.1499999999999999
+ },
+ {
+  "t": 3.85,
+  "tipo": "scribble",
+  "dur": 0.1499999999999999
+ },
+ {
+  "t": 4.05,
+  "tipo": "scribble",
+  "dur": 0.15000000000000036
+ },
+ {
+  "t": 4.25,
+  "tipo": "scribble",
+  "dur": 0.5
+ },
+ {
+  "t": 0.95,
+  "tipo": "pop"
+ },
+ {
+  "t": 1.75,
+  "tipo": "pop"
+ },
+ {
+  "t": 2.55,
+  "tipo": "pop"
+ },
+ {
+  "t": 3.4,
+  "tipo": "pop"
+ },
+ {
+  "t": 4.75,
+  "tipo": "ding"
+ },
+ {
+  "t": 4.8,
+  "tipo": "sparkle"
+ }
+]

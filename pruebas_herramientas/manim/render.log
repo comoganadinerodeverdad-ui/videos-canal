@@ -1,0 +1,67 @@
+Manim Community v0.22.1
+
+Animation 0: FadeIn(RoundedRectangle), etc.:   0%|          | 0/18 [00:00<?, ?it/s]Animation 0: FadeIn(RoundedRectangle), etc.:  72%|███████▏  | 13/18 [00:00<00:00, 123.51it/s]                                                                                             [12/13/26 11:15:12] INFO     Animation 0 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/user/videos-canal/p                         
+                             ruebas_herramientas/manim/                         
+                             media/videos/escena/1920p3                         
+                             0/partial_movie_files/Frac                         
+                             ciones/9620c7c93b6b204418a                         
+                             0f42fdd5ac7b0737513df14eed                         
+                             76b2325abfdd26f0434.mp4'                           
+Animation 1: LaggedStart(Group), etc.:   0%|          | 0/33 [00:00<?, ?it/s]Animation 1: LaggedStart(Group), etc.:  52%|█████▏    | 17/33 [00:00<00:00, 152.93it/s]Animation 1: LaggedStart(Group), etc.: 100%|██████████| 33/33 [00:00<00:00, 118.11it/s]                                                                                       [12/13/26 11:15:13] INFO     Animation 1 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/user/videos-canal/p                         
+                             ruebas_herramientas/manim/                         
+                             media/videos/escena/1920p3                         
+                             0/partial_movie_files/Frac                         
+                             ciones/51070c910c3dad98dd6                         
+                             74ffb4ab8292c51ba22fd112aa                         
+                             7d07cc6d151e13cda44.mp4'                           
+Animation 2: LaggedStart(Group), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 2: LaggedStart(Group), etc.:  71%|███████   | 17/24 [00:00<00:00, 168.46it/s]                                                                                                           INFO     Animation 2 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/user/videos-canal/p                         
+                             ruebas_herramientas/manim/                         
+                             media/videos/escena/1920p3                         
+                             0/partial_movie_files/Frac                         
+                             ciones/e13260d2f75d567d3a4                         
+                             cedf3908b59863766963258c9b                         
+                             e461a2ca0bafee4808e.mp4'                           
+Animation 3: TransformFromCopy(VGroup of 3 submobjects), etc.:   0%|          | 0/27 [00:00<?, ?it/s]Animation 3: TransformFromCopy(VGroup of 3 submobjects), etc.:  63%|██████▎   | 17/27 [00:00<00:00, 163.78it/s]                                                                                                               [12/13/26 11:15:14] INFO     Animation 3 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/user/videos-canal/p                         
+                             ruebas_herramientas/manim/                         
+                             media/videos/escena/1920p3                         
+                             0/partial_movie_files/Frac                         
+                             ciones/e32e441f90ed44f63fb                         
+                             5caab4047e1b2cf27122fae337                         
+                             c5520c7bb02bfd48b80.mp4'                           
+Animation 4: Create(SurroundingRectangle), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 4: Create(SurroundingRectangle), etc.:  58%|█████▊    | 14/24 [00:00<00:00, 116.64it/s]                                                                                                 [12/13/26 11:15:15] INFO     Animation 4 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/user/videos-canal/p                         
+                             ruebas_herramientas/manim/                         
+                             media/videos/escena/1920p3                         
+                             0/partial_movie_files/Frac                         
+                             ciones/ae9aef2c2943b88bbf7                         
+                             54d9d83fe927921feb927f2360                         
+                             9975311c0b0f7eba995.mp4'                           
+Animation 5: _MethodAnimation(RoundedRectangle), etc.:   0%|          | 0/24 [00:00<?, ?it/s]Animation 5: _MethodAnimation(RoundedRectangle), etc.:  46%|████▌     | 11/24 [00:00<00:00, 91.65it/s]Animation 5: _MethodAnimation(RoundedRectangle), etc.:  92%|█████████▏| 22/24 [00:00<00:00, 101.00it/s]                                                                                                                           INFO     Animation 5 : Partial      scene_file_writer.py:173
+                             movie file written in                              
+                             '/home/user/videos-canal/p                         
+                             ruebas_herramientas/manim/                         
+                             media/videos/escena/1920p3                         
+                             0/partial_movie_files/Frac                         
+                             ciones/a4a04e8f6538a3e0403                         
+                             75bc9e248cf960e45cc715397d                         
+                             608029158d8365bbbcd.mp4'                           
+                    INFO     Combining to Movie file.   scene_file_writer.py:877
+                    INFO                                scene_file_writer.py:999
+                             File ready at                                      
+                             '/home/user/videos-canal/p                         
+                             ruebas_herramientas/manim/                         
+                             media/videos/escena/1920p3                         
+                             0/Fracciones.mp4'                                  
+                                                                                
+                    INFO     Rendered Fracciones                  manager.py:226
+                             Played 6 animations                                
+FIN

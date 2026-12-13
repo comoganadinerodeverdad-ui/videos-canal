@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Prueba Rough.js: esquema dibujado a mano (5 s)</title>
+<!-- Rough.js (gratis, MIT): formas con aspecto de dibujado a mano (trazo tembloroso y relleno a rayas).
+     Cada trazo se dibuja con stroke-dashoffset y un lápiz sigue la punta. Semillas fijas: siempre sale igual. -->
+<style>
+@font-face{font-family:Lora;src:url(../comun/fonts/Lora.ttf);font-weight:400 700}
+@font-face{font-family:Poppins;src:url(../comun/fonts/Poppins-Bold.ttf);font-weight:700}
+html,body{margin:0;background:#2D3E36}
+#esc{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F1EAD6}
+#cuaderno,#dib{position:absolute;left:0;top:0}
+#capa{position:absolute;inset:0;transform-origin:540px 900px}
+.txt{position:absolute;transform:translate(-50%,-50%);font-family:Lora;font-weight:700;color:#1B261F;white-space:nowrap}
+#pizw{position:absolute;left:60px;top:1490px;width:170px;transform-origin:50% 100%;z-index:50}
+#nv{position:absolute;left:922px;top:1565px;width:110px;height:110px;z-index:100}
+</style>
+<div id="esc">
+  <div id="capa">
+    <svg id="cuaderno" width="1080" height="1920"></svg>
+    <svg id="dib" width="1080" height="1920"></svg>
+    <div class="txt" id="t0" style="left:540px;top:640px;font-size:92px">EXPONER</div>
+    <div class="txt" id="t1" style="left:240px;top:1110px;font-size:58px">Orden</div>
+    <div class="txt" id="t2" style="left:790px;top:1110px;font-size:58px">Claridad</div>
+    <div class="txt" id="t3" style="left:540px;top:1360px;font-size:58px">Quien escucha</div>
+    <svg id="lapiz" width="1080" height="1920" style="position:absolute;left:0;top:0;pointer-events:none"><g id="lp">
+      <g transform="rotate(-35)"><rect x="-11" y="-150" width="22" height="120" fill="#F0CD5A" stroke="#1B261F" stroke-width="4"/><rect x="-11" y="-168" width="22" height="20" rx="4" fill="#E5836F" stroke="#1B261F" stroke-width="4"/>
+      <path d="M-11 -30 L0 0 L11 -30 Z" fill="#E7C38E" stroke="#1B261F" stroke-width="4" stroke-linejoin="round"/><path d="M-4 -11 L0 0 L4 -11 Z" fill="#1B261F"/></g></g></svg>
+  </div>
+  <div id="pizw"></div><img id="nv" src="../comun/logo_nv.png">
+</div>
+<script src="../node_modules/roughjs/bundled/rough.js"></script>
+<script src="../comun/piz.js"></script>
+<script>
+const DUR = 5, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), out = x => 1 - (1 - cl(x)) ** 3;
+const back = x => { x = cl(x); const c = 2.2; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const NS = 'http://www.w3.org/2000/svg';
+// hoja de cuaderno: renglones azules y margen (líneas dibujadas, sin degradados)
+const cu = document.getElementById('cuaderno');
+for (let y = 230; y < 1920; y += 62) { const l = document.createElementNS(NS, 'line'); Object.entries({ x1: 0, x2: 1080, y1: y, y2: y, stroke: '#8DBBD6', 'stroke-width': 2, opacity: .55 }).forEach(([k, v]) => l.setAttribute(k, v)); cu.appendChild(l); }
+{ const l = document.createElementNS(NS, 'line'); Object.entries({ x1: 70, x2: 70, y1: 0, y2: 1920, stroke: '#E5836F', 'stroke-width': 3, opacity: .7 }).forEach(([k, v]) => l.setAttribute(k, v)); cu.appendChild(l); }
+
+const dib = document.getElementById('dib'), rc = rough.svg(dib);
+const base = { stroke: '#1B261F', strokeWidth: 4.5, roughness: 1.6, bowing: 1.4, fillStyle: 'hachure', hachureGap: 13, fillWeight: 3.2 };
+// [inicio, fin, forma] en el orden en que se dibujan
+const F = [
+  [0.25, 0.95, rc.ellipse(540, 640, 560, 250, { ...base, fill: '#F0CD5A', hachureAngle: -41, seed: 3 })],
+  [1.05, 1.30, rc.curve([[420, 760], [330, 880], [250, 1030]], { ...base, seed: 5 })],
+  [1.30, 1.75, rc.rectangle(80, 1040, 320, 140, { ...base, fill: '#8FCFAE', hachureAngle: 60, seed: 7 })],
+  [1.85, 2.10, rc.curve([[660, 760], [740, 880], [790, 1030]], { ...base, seed: 9 })],
+  [2.10, 2.55, rc.rectangle(630, 1040, 320, 140, { ...base, fill: '#8DBBD6', hachureAngle: -60, seed: 11 })],
+  [2.65, 2.90, rc.line(540, 770, 540, 1280, { ...base, seed: 13 })],
+  [2.90, 3.40, rc.rectangle(260, 1290, 560, 140, { ...base, fill: '#E5836F', hachureAngle: 45, seed: 15 })],
+  // remate: tres marcas de «hecho» y un círculo rojo alrededor de la idea central
+  [3.65, 3.80, rc.linearPath([[355, 1060], [372, 1080], [400, 1036]], { ...base, stroke: '#2E7D57', strokeWidth: 7, seed: 17 })],
+  [3.85, 4.00, rc.linearPath([[905, 1060], [922, 1080], [950, 1036]], { ...base, stroke: '#2E7D57', strokeWidth: 7, seed: 19 })],
+  [4.05, 4.20, rc.linearPath([[775, 1310], [792, 1330], [820, 1286]], { ...base, stroke: '#2E7D57', strokeWidth: 7, seed: 21 })],
+  [4.25, 4.75, rc.ellipse(540, 640, 660, 340, { ...base, stroke: '#D9453B', strokeWidth: 6, roughness: 2.2, seed: 23 })],
+];
+// cada forma es un <g> con varios trazos: se reparten su tiempo en orden (contorno primero, después el relleno)
+const TR = [];
+F.forEach(([a, b, g]) => {
+  dib.appendChild(g);
+  const ps = [...g.querySelectorAll('path')].filter(p => p.getAttribute('stroke') && p.getAttribute('stroke') !== 'none').reverse();  // contorno primero, relleno después
+  const Ls = ps.map(p => p.getTotalLength()), tot = Ls.reduce((x, y) => x + y, 0);
+  let acc = 0;
+  ps.forEach((p, i) => { const L = Ls[i]; p.style.strokeDasharray = `${L + 1} ${L + 1}`; p.style.strokeDashoffset = L + 1;
+    TR.push({ p, L, a: a + (b - a) * acc / tot, b: a + (b - a) * (acc + L) / tot }); acc += L; });
+});
+const TXT = [[0.95, 't0'], [1.75, 't1'], [2.55, 't2'], [3.40, 't3']];
+window.EVENTOS = [{ t: .05, tipo: 'paper' }]
+  .concat(F.map(([a, b]) => ({ t: a, tipo: 'scribble', dur: b - a })))
+  .concat(TXT.map(([t]) => ({ t, tipo: 'pop' })))
+  .concat([{ t: 4.75, tipo: 'ding' }, { t: 4.8, tipo: 'sparkle' }]);
+window.DURACION_TOTAL = DUR; window.TABLA_TIEMPOS = [];
+document.getElementById('pizw').innerHTML = piz('pz', 170);
+
+window.renderAt = function (t) {
+  let tip = null;
+  for (const q of TR) { const f = cl((t - q.a) / (q.b - q.a)); q.p.style.strokeDashoffset = (q.L + 1) * (1 - f);
+    if (t >= q.a && t < q.b) { const pt = q.p.getPointAtLength(q.L * f); tip = [pt.x, pt.y]; } }
+  TXT.forEach(([t0, id]) => { const f = back((t - t0) / .3), e = document.getElementById(id);
+    e.style.transform = `translate(-50%,-50%) scale(${f}) rotate(${-3 + 2 * Math.sin(t * 2 + t0)}deg)`; e.style.opacity = f > 0 ? 1 : 0; });
+  const lp = document.getElementById('lp');
+  lp.setAttribute('transform', tip ? `translate(${tip[0]} ${tip[1]})` : 'translate(-300 -300)');
+  // cámara: acercamiento lento + golpe al cerrar el círculo
+  const k = 1 + .03 * t / DUR + .025 * Math.exp(-(((t - 4.75) / .1) ** 2));
+  document.getElementById('capa').style.transform = `scale(${k})`;
+  const pw = document.getElementById('pizw'), sal = t > 4.75 ? Math.max(0, Math.sin(cl((t - 4.75) / .25) * Math.PI)) : 0;
+  pw.style.left = (-200 + 260 * out((t - .4) / .8)) + 'px'; pw.style.top = (1490 - 60 * sal) + 'px';
+  animaPiz('pz', t, { anda: t > .4 && t < 1.2, salto: sal, mira: tip ? [cl((tip[0] - 150) / 80, -5, 5), -5] : [4, -5] });
+};
+window.listo = Promise.all([document.fonts.load('700 40px Lora'), document.fonts.load('700 40px Poppins'), ...[...document.images].map(im => im.complete ? 0 : new Promise(r => im.onload = r))]);
+window.renderAt(0);
+</script>

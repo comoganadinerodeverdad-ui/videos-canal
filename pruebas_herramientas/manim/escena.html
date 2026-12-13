@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Prueba Manim: 3/4 = 6/8 (5 s)</title>
+<!-- El clip de Manim va como un vídeo más (igual que los de Blender) y encima Pizarrín y el logo NV. -->
+<style>
+@font-face{font-family:Lora;src:url(../comun/fonts/Lora.ttf);font-weight:400 700}
+@font-face{font-family:Poppins;src:url(../comun/fonts/Poppins-Bold.ttf);font-weight:700}
+html,body{margin:0;background:#2D3E36}
+#esc{position:relative;width:1080px;height:1920px;overflow:hidden}
+video{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 800px}
+#pizw{position:absolute;left:60px;top:1490px;width:170px;transform-origin:50% 100%;z-index:50}
+#nv{position:absolute;left:922px;top:1565px;width:110px;height:110px;z-index:100}
+#chip{position:absolute;left:50%;top:330px;transform:translateX(-50%);background:#C4A470;color:#1B261F;font-family:Poppins;font-weight:700;font-size:40px;padding:10px 34px;border-radius:40px;border:4px solid #1B261F}
+</style>
+<div id="esc"><video id="v" src="clip.webm" muted preload="auto"></video><div id="chip">FRACCIONES EQUIVALENTES</div><div id="pizw"></div><img id="nv" src="../comun/logo_nv.png"></div>
+<script src="../comun/piz.js"></script>
+<script>
+const DUR = 5, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), out = x => 1 - (1 - cl(x)) ** 3;
+const back = x => { x = cl(x); const c = 2.2; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+window.EVENTOS = [{ t: .05, tipo: 'whoosh', dur: .4 }, { t: .3, tipo: 'pop' }, { t: .75, tipo: 'scribble', dur: .9 }, { t: .9, tipo: 'pop' }, { t: 1.25, tipo: 'pop' }, { t: 1.6, tipo: 'pop' },
+  { t: 1.75, tipo: 'chalk', dur: .7 }, { t: 2.5, tipo: 'swish' }, { t: 2.9, tipo: 'pop' }, { t: 3.4, tipo: 'ding' }, { t: 3.45, tipo: 'sparkle' }, { t: 4.3, tipo: 'boing' }];
+window.DURACION_TOTAL = DUR; window.TABLA_TIEMPOS = [];
+document.getElementById('pizw').innerHTML = piz('pz', 170);
+const v = document.getElementById('v');
+let pend = Promise.resolve();
+window.renderAt = function (t) {
+  const tt = Math.min(t, DUR - 1 / 30);
+  pend = Math.abs(v.currentTime - tt) < 1e-4 ? Promise.resolve() : new Promise(r => { v.addEventListener('seeked', r, { once: true }); v.currentTime = tt; });
+  v.style.transform = `scale(${1 + .03 * t / DUR + .03 * Math.exp(-(((t - 3.4) / .12) ** 2))})`;
+  const fc = back((t - .1) / .35); document.getElementById('chip').style.transform = `translateX(-50%) scale(${fc}) rotate(${-1.5 + Math.sin(t * 2)}deg)`;
+  const pw = document.getElementById('pizw'), sal = t > 4.3 ? Math.max(0, Math.sin(cl((t - 4.3) / .4) * Math.PI)) : 0;
+  pw.style.left = (-200 + 260 * out((t - .4) / .8)) + 'px'; pw.style.top = (1490 - 80 * sal) + 'px';
+  animaPiz('pz', t, { anda: t > .4 && t < 1.2, salto: sal, mira: [6, -6] });
+};
+window.esperaFrame = () => pend.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+window.listo = Promise.all([document.fonts.load('700 40px Lora'), document.fonts.load('700 40px Poppins'),
+  new Promise(r => v.readyState >= 2 ? r() : v.addEventListener('loadeddata', r, { once: true })),
+  ...[...document.images].map(im => im.complete ? 0 : new Promise(r => im.onload = r))]);
+window.renderAt(0);
+</script>
