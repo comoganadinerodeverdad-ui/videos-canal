@@ -4,6 +4,18 @@ Este es el estándar aprobado por Nico (reel «¿Y si la nota no es lo que más 
 «está de putísima madre»). Todo reel animado nuevo debe alcanzar este nivel. **Plantilla de referencia:
 `reel_feedback/`**: copia la carpeta, cambia el guion, las escenas y las tomas de voz, y reutiliza todo lo demás.
 
+## LO MÁS IMPORTANTE (Nico, 13-dic)
+**Al fin y al cabo, lo que importa es transmitir la información del guion de forma viral, que se entienda y con vitalidad.**
+Todas las herramientas (personajes, tiza, monigotes, Blender, Three.js, Manim, Rough.js…) están al servicio de eso, nunca al revés.
+- **Análisis del guion ANTES de montar nada** (obligatorio en cada reel). Escribe `analisis.md` en la carpeta del reel con:
+  1. El mensaje central en una frase y lo que el espectador tiene que llevarse.
+  2. El gancho: qué se ve en el primer segundo para que no deslice.
+  3. Frase a frase: la idea, la palabra clave (y el instante en que se dice), y **el recurso visual que mejor la explica** y por qué
+     (personajes/avatar, tiza, monigotes, Blender, Three.js, Manim, Rough.js, captura de la web…).
+  4. El ritmo: dónde sube la energía, dónde hay un giro o sorpresa, y el remate final.
+  5. Qué podría no entenderse, y cómo se refuerza con la imagen (sin añadir texto de más ni cambiar el guion).
+- Al revisar el reel, la pregunta final es: **¿se entiende a la primera, engancha y tiene vida?** Si algo no ayuda a eso, se quita.
+
 ## Cómo trabajamos (reglas fijas de Nico para todos los vídeos)
 - Nico manda **el guion y el enlace a su voz grabada**. Con eso se monta el reel completo, **siempre con el mismo nivel
   de detalle que el reel de referencia**: mismas escenas trabajadas, personajes 3D, sincronía de palabras clave,
