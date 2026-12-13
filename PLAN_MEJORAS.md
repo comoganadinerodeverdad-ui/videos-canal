@@ -74,3 +74,14 @@ Mismo niño o niña, cuerpo entero, hoja 2×2 sobre fondo blanco liso, sin texto
 
 PETICIÓN 4 — Fondos nuevos (uno por imagen)
 Mismo estilo 3D de dibujos que esta aula (adjunta aula.jpg), formato vertical 9:16, sin personas y sin texto en ninguna pared ni cartel: a) rincón de lectura con estanterías y cojines, b) pasillo del colegio con percheros, c) patio del colegio de día, d) mesa de trabajo de un maestro en casa por la tarde, con portátil y lámpara.
+
+## 6. Crecer en seguidores (13-dic)
+| Idea | Quién | Estado |
+|---|---|---|
+| Ganchos para compartir y guardar en cada pieza (caption y diapositiva 10 siempre; en el reel si lo dice el guion) | yo | en marcha desde la próxima pieza |
+| Series con nombre fijo | yo, según el guion | cuando encaje |
+| «Comenta FICHA y te la mando» con ManyChat (gratis, permitido por Instagram) | Nico lo activa una vez (unos 20 min); yo preparo palabras y mensajes | pendiente de Nico |
+| Colaboraciones con otros maestros (post compartido) | yo preparo pieza y mensaje; Nico lo envía | cuando Nico quiera |
+| Mirar qué publicaciones traen seguidores (capturas de «Estadísticas» de cada post) | Nico manda capturas; yo saco conclusiones | cuando Nico las mande |
+| Comentar o seguir de forma automática | — | **NO** (Instagram lo castiga) |
+

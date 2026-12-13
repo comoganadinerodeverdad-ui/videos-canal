@@ -16,6 +16,18 @@ Todas las herramientas (personajes, tiza, monigotes, Blender, Three.js, Manim, R
   5. Qué podría no entenderse, y cómo se refuerza con la imagen (sin añadir texto de más ni cambiar el guion).
 - Al revisar el reel, la pregunta final es: **¿se entiende a la primera, engancha y tiene vida?** Si algo no ayuda a eso, se quita.
 
+## Crecer en seguidores sin gastar tiempo de Nico (Nico, 13-dic: «quiero aumentar seguidores», «guarda esto»)
+- **Nada de comentar ni seguir de forma automática** (Instagram lo trata como spam y puede cerrar la cuenta).
+- En cada reel y cada carrusel, sin trabajo para Nico:
+  - **Ganchos para compartir y guardar:** una frase que un maestro quiera reenviar a un compañero y un cierre del tipo «guárdalo
+    para…». En el reel, solo si el guion lo dice (la voz no se cambia). En el carrusel (diapositiva 10) y en el caption, siempre.
+  - **Series con nombre fijo** cuando encaje (por ejemplo «Criterio de la semana»), para que sigan esperando la siguiente.
+- **«Comenta FICHA y te la mando»** (ManyChat, socio oficial de Instagram, versión gratuita): PENDIENTE de que Nico lo active una vez.
+  Hasta entonces NO se pone en pantalla ni en el caption. Cuando esté activo: palabra clave por pieza y mensaje con el enlace de la web.
+- **Colaboraciones con otros maestros** (post compartido en los dos perfiles): yo preparo la pieza y el mensaje de propuesta; Nico solo lo envía.
+- **Números:** cuando Nico mande capturas de las estadísticas («Seguidores» de cada publicación), ver qué temas y formatos traen
+  seguidores y hacer más de eso. Apuntarlo en `PLAN_MEJORAS.md`.
+
 ## Cómo trabajamos (reglas fijas de Nico para todos los vídeos)
 - Nico manda **el guion y el enlace a su voz grabada**. Con eso se monta el reel completo, **siempre con el mismo nivel
   de detalle que el reel de referencia**: mismas escenas trabajadas, personajes 3D, sincronía de palabras clave,
