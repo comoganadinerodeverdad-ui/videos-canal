@@ -168,7 +168,8 @@ del carrusel:
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
-## Estilo de las referencias (Nico, 13-dic; aplicar desde el próximo reel)
+## Referencias de estilo (Nico, 13-dic: «solo quiero que te fijes para saber qué mejorar, no que hagas nada»)
+Son IDEAS de las que aprender, no reglas fijas. No cambian la forma de trabajar; úsalas solo si ayudan a que el guion se entienda.
 Análisis en `demo_referencias/ANALISIS_REFERENCIAS.md`, código en `reel_feedback/referencias.js`, demo en `demo_referencias/`.
 - **Títulos mixtos:** Poppins 800 + la palabra clave en **Lora cursiva** de color (`tituloMix(id, 'La nota no *enseña*', top)`),
   una idea por pantalla, con palabras literales del guion.
