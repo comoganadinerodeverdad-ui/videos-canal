@@ -125,3 +125,8 @@ Siempre se analiza cómo hacer virales los guiones, ANTES de dar un guion por bu
 
 ## WEB publicada el 13-dic (aprobado por Nico)
 Push a main hecho: PWA, archivos de Google, fichas Lengua 7.2 y Mates 7.2. El lote del lunes ya NO hace falta para eso. Pendiente para el lote del jueves 17: fichas Lengua CE3, entradas de vídeos publicados y novedades.
+
+## REFERENCIAS DE ESTILO (Nico, 13-dic)
+Mira `produccion/referencias/2026-12-13/LEEME.md` (y las dos hojas de contacto) antes de montar el próximo reel: títulos con palabra clave
+en cursiva, tarjetas flotantes con lista que se marca, barra de progreso fina, cambios de gesto del avatar y cámara que avanza por escenas 3D.
+Son vídeos de otros creadores: solo inspiración.
