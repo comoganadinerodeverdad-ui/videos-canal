@@ -5,9 +5,7 @@ Estado: Nico eligió la propuesta B (13-dic). Formato y estructura: `produccion/
 - **Área y curso:** Lengua, 5.º y 6.º (tercer ciclo). Píldora grande de portada: «LENGUA 5.º Y 6.º» / «COMPETENCIA 3».
 - **Competencia específica 3, texto literal** (no cambiar):
   «Producir textos orales y multimodales, con coherencia, claridad y registro adecuados, para expresar ideas, sentimientos y conceptos; construir conocimiento; establecer vínculos personales; y participar con autonomía y una actitud cooperativa y empática en interacciones orales variadas.»
-  - Cotejo: coincide con la Orden EFP/678/2022 (BOE, mismo currículo estatal) y con el proyecto curricular del CEIP Costa Quebrada, que cita el Decreto 66/2022. El BOC de Cantabria no se pudo abrir el 13-dic.
-  - https://www.boe.es/buscar/pdf/2022/BOE-A-2022-12066-consolidado.pdf
-  - https://www.ceipcostaquebrada.es/wp-content/uploads/2025/11/4.2.1.-230614-Proyecto-Curricular-Lengua.pdf
+  - Cotejado el 13-dic con la copia del BOC n.º 135 (CVE-2022-5545) que Nico tiene en Drive (`10_lengua_castellana.pdf`): coincide palabra por palabra.
 - En las diapositivas es una **competencia específica**, no un criterio.
 - **Enfoque:** hablar en público se enseña y se ensaya.
 - **Autora:** Montserrat Vilà i Santasusana (coord.), «El discurso oral formal» (Graó, 2005). Actividades: idea propia.

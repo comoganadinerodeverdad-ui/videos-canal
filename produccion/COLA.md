@@ -100,6 +100,9 @@ Nico respondió en el chat del análisis: «Si. Aprobado todo». Incluye:
 
 Para publicar el lote: enseñar la vista previa el lunes y publicar con su respuesta, recordándole que ya lo aprobó el 12-dic.
 
+## Texto literal del currículo (13-dic)
+Para cotejar criterios y competencias sin depender de la web: en el Google Drive de Nico están `10_lengua_castellana.pdf` (copia del BOC n.º 135) y `06t_tabla_cono.pdf` (tabla de Conocimiento del medio, Decreto 66/2022, por ciclos).
+
 ## Pendientes
 | Fecha publicación | Pieza | Estado |
 |---|---|---|
