@@ -1,0 +1,221 @@
+{
+ "area": "Lengua",
+ "curso": "5.º y 6.º",
+ "tipo": "Competencia",
+ "criterio": "3",
+ "subtitulo": "Competencia específica 3",
+ "portada": {
+  "pregunta": [
+   "“Ehhh…",
+   "y ya está.”"
+  ],
+  "oro": [
+   0
+  ],
+  "icono": "microfono"
+ },
+ "literal": {
+  "gancho": [
+   "Se quedó en blanco.",
+   "¿Lo habíais ensayado?"
+  ],
+  "gancho_oro": [
+   1
+  ],
+  "gancho_tam": 40,
+  "top": 170,
+  "texto": "Producir textos orales y multimodales, con coherencia, claridad y registro adecuados, para expresar ideas, sentimientos y conceptos; construir conocimiento; establecer vínculos personales; y participar con autonomía y una actitud cooperativa y empática en interacciones orales variadas.",
+  "claves": [
+   "orales y multimodales",
+   "coherencia",
+   "claridad",
+   "registro",
+   "construir conocimiento",
+   "vínculos",
+   "cooperativa y empática"
+  ],
+  "fuente": "Decreto 66/2022, Cantabria · BOC n.º 135 · Lengua Castellana y Literatura, competencia específica 3",
+  "proceso": [
+   "Preparar",
+   "Ensayar",
+   "Contar"
+  ],
+  "iconos": [
+   "microfono",
+   "bocadillos"
+  ],
+  "alto": 318,
+  "tam": 19,
+  "top_iconos": 482
+ },
+ "piezas": [
+  {
+   "t": "TEXTOS ORALES Y MULTIMODALES",
+   "d": "",
+   "icono": "microfono"
+  },
+  {
+   "t": "COHERENCIA, CLARIDAD Y REGISTRO",
+   "d": "",
+   "icono": "diana"
+  },
+  {
+   "t": "EXPRESAR IDEAS Y SENTIMIENTOS",
+   "d": "",
+   "icono": "bombilla"
+  },
+  {
+   "t": "CONSTRUIR CONOCIMIENTO",
+   "d": "",
+   "icono": "libros"
+  },
+  {
+   "t": "CREAR VÍNCULOS",
+   "d": "",
+   "icono": "bocadillos"
+  },
+  {
+   "t": "PARTICIPAR CON AUTONOMÍA, COOPERACIÓN Y EMPATÍA",
+   "d": "",
+   "icono": "pieza_amarillo"
+  }
+ ],
+ "clave": {
+  "palabras": [
+   {
+    "t": "REGISTRO",
+    "d": "No se habla igual a todo el mundo",
+    "icono": "microfono"
+   },
+   {
+    "t": "INTERACCIONES",
+    "d": "También se evalúa conversar",
+    "icono": "bocadillos"
+   }
+  ]
+ },
+ "decreto": {
+  "titulo": [
+   "Ojo:",
+   "la exposición no basta"
+  ],
+  "cita": "…en interacciones orales variadas.",
+  "pasos": [
+   {
+    "t": "Exponer",
+    "icono": "microfono"
+   },
+   {
+    "t": "Escuchar",
+    "icono": "bocadillos"
+   },
+   {
+    "t": "Preguntar",
+    "icono": "lupa"
+   }
+  ],
+  "aviso": "Si solo pones nota a la exposición, te dejas parte de la competencia.",
+  "fuente": "Competencia específica 3 · Decreto 66/2022 (Cantabria)"
+ },
+ "clase": {
+  "pasos": [
+   {
+    "t": "¿A QUIÉN?",
+    "d": "Decide a quién hablas",
+    "icono": "diana"
+   },
+   {
+    "t": "3 DIBUJOS",
+    "d": "Dibuja tres ideas",
+    "icono": "tres_dibujos"
+   },
+   {
+    "t": "ENSAYO",
+    "d": "Ensaya en pareja",
+    "icono": "bocadillos"
+   },
+   {
+    "t": "MEJORA",
+    "d": "Mejora una sola cosa",
+    "icono": "lapiz"
+   },
+   {
+    "t": "¡CUÉNTALO!",
+    "d": "Cuenta y responde preguntas",
+    "icono": "microfono"
+   }
+  ]
+ },
+ "actividad": {
+  "titulo": "Un minuto, tres dibujos",
+  "icono": "tres_dibujos",
+  "observa": [
+   "explica algo que sabe hacer",
+   "con tres dibujos, sin texto para leer",
+   "ensaya y mejora una cosa",
+   "y lo cuenta"
+  ],
+  "observas": "Observas: orden, claridad y palabras adecuadas para quien escucha."
+ },
+ "miras": {
+  "ejemplo": "Un minuto, tres dibujos",
+  "filas": [
+   {
+    "t": "TEXTO ORAL",
+    "d": "Habla y se apoya en un dibujo o gesto"
+   },
+   {
+    "t": "COHERENCIA Y CLARIDAD",
+    "d": "Se entiende qué va primero y qué después"
+   },
+   {
+    "t": "IDEAS Y SENTIMIENTOS",
+    "d": "Cuenta qué piensa o cómo se sintió"
+   },
+   {
+    "t": "CONOCIMIENTO",
+    "d": "Explica algo que el oyente aprende"
+   },
+   {
+    "t": "VÍNCULOS",
+    "d": "Mira y se dirige a quien escucha"
+   },
+   {
+    "t": "COOPERACIÓN",
+    "d": "Espera turno y pregunta a partir de lo que oye"
+   }
+  ]
+ },
+ "mas": {
+  "titulo2": "para evaluar esta competencia",
+  "actividades": [
+   {
+    "t": "Mismo mensaje, dos oyentes",
+    "d": "Lo cuentan a un compañero y luego a la directora. Cambian tono y palabras."
+   },
+   {
+    "t": "La pregunta que tira del hilo",
+    "d": "En grupos de tres: uno cuenta, otro pregunta sobre lo que oye y otro observa."
+   }
+  ],
+  "web_t": "¿Quieres más actividades para evaluar esta competencia?",
+  "web_d": "Las actividades las iré subiendo a la web (enlace en mi perfil)."
+ },
+ "cierre": {
+  "pregunta": [
+   "¿Qué muletilla",
+   "se oye más",
+   "en tu clase?"
+  ],
+  "oro": [
+   1
+  ],
+  "tam": 50,
+  "tarjeta": "Elige una pieza y trabájala esta semana",
+  "fuente": "Competencia específica 3: Decreto 66/2022 (Cantabria).",
+  "credito": "Me inspiro en Montserrat Vilà i Santasusana (coord.), “El discurso oral formal”. Actividades: idea propia.",
+  "top_tarjeta": 300,
+  "top_libros": 262,
+  "top_piz": 420
+ }
+}
