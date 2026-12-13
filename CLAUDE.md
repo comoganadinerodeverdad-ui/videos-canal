@@ -158,7 +158,7 @@ del carrusel:
   y quedan 1,8 s de imagen al final.
 
 ## Escenas 3D con Blender (regla de Nico, 11-dic, reforzada; obligatoria desde el reel siguiente al 15-dic)
-- En CADA reel, **2 escenas con Blender y además 1 o 2 de Three.js** (Nico, 13-dic). Blender: (nunca menos; más si encaja), **repartidas por el vídeo y nunca
+- En CADA reel, **2 escenas con Blender y además 1 o 2 de Three.js** (Nico, 13-dic). Las de Blender, nunca menos de 2, van **repartidas por el vídeo y nunca
   seguidas** (por ejemplo, una en el primer tercio y otra en el último). Cada una muestra un objeto o una metáfora de lo
   que dice la voz en ese momento: un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave…
 - Usa el mismo fondo `#2D3E36` y la paleta de la marca, sin texto dentro de la escena. El texto en pantalla, el
