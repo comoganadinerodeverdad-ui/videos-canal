@@ -82,6 +82,7 @@ Mismo estilo 3D de dibujos que esta aula (adjunta aula.jpg), formato vertical 9:
 | Series con nombre fijo | yo, según el guion | cuando encaje |
 | «Comenta FICHA y te la mando» con ManyChat (gratis, permitido por Instagram) | Nico lo activa una vez (unos 20 min); yo preparo palabras y mensajes | pendiente de Nico |
 | Colaboraciones con otros maestros (post compartido) | yo preparo pieza y mensaje; Nico lo envía | cuando Nico quiera |
-| Mirar qué publicaciones traen seguidores (capturas de «Estadísticas» de cada post) | Nico manda capturas; yo saco conclusiones | cuando Nico las mande |
+| Mirar qué publicaciones traen seguidores (capturas de «Estadísticas» de cada post) | Nico manda capturas; yo saco conclusiones | más adelante: el 13-dic hay ~20 seguidores (16 son amigos), aún no hay datos que analizar |
+| Etapa actual (0–1000): llegar a gente que NO te sigue: reels con gancho fuerte en el 1.er segundo, «Reels de prueba» de Instagram (se enseñan solo a no seguidores), publicar con constancia, perfil claro (bio + destacados) y compartir las fichas en grupos de maestros | yo preparo; Nico publica | prioridad ahora |
 | Comentar o seguir de forma automática | — | **NO** (Instagram lo castiga) |
 
