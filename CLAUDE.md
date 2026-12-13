@@ -138,7 +138,7 @@ del carrusel:
     (`manim/escena.py`). El clip se mete en el HTML como uno de Blender (webm `-g 1` + `esperaFrame`), con Pizarrín y NV encima.
   - **Rough.js:** esquemas, mapas y gráficas con aspecto dibujado a mano, trazados por un lápiz (`roughjs/escena.html`).
   - Se elige según el guion. **Blender sigue siendo obligatorio (mínimo 2 escenas por reel)** para lo más realista. Three.js se suma
-    a Blender, no lo sustituye, salvo que Nico diga lo contrario.
+    a Blender, no lo sustituye (Nico, 13-dic: «de momento así, aprobado todo»).
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
