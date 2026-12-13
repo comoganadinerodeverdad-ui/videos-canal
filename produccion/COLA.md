@@ -122,3 +122,6 @@ Siempre se analiza cómo hacer virales los guiones, ANTES de dar un guion por bu
 - Cierre con motivo para guardar, compartir o comentar (pregunta directa o "guárdalo para…").
 - Portada con título grande (≥120 px). Revisar retención: sin partes lentas.
 - Antes de proponer: mirar qué ha funcionado en el canal (analíticas) y en el nicho, y decir en 2 líneas por qué este guion puede funcionar.
+
+## WEB publicada el 13-dic (aprobado por Nico)
+Push a main hecho: PWA, archivos de Google, fichas Lengua 7.2 y Mates 7.2. El lote del lunes ya NO hace falta para eso. Pendiente para el lote del jueves 17: fichas Lengua CE3, entradas de vídeos publicados y novedades.
