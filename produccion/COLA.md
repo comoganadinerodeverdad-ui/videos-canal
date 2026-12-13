@@ -65,6 +65,9 @@ En el perfil la portada se ve como una miniatura muy pequeña y la gente no lee 
 Compruébalo y enseña la portada en miniatura junto al vídeo cuando entregues.
 - **Carruseles (Nico, 12-dic):** área, curso y criterio SIEMPRE grandes en la portada («MATES 5.º Y 6.º» / «CRITERIO 7.2», en una píldora de dos líneas que se lea desde el perfil). El enlace de la web, `lapizarradenico.netlify.app`, también GRANDE en la diapositiva 9 (o al final), nunca en letra pequeña. Aplicado en la plantilla para los siguientes; el carrusel del 16 queda como está, aprobado.
 
+## Fichas: ahora las hace Code (13-dic 11:34)
+Lee `produccion/fichas/LEEME.md`. Con cada carrusel (o reel con material), además de las diapositivas o el vídeo, haces la guía general y los retos (PDF) con los ejemplos de `produccion/fichas/ejemplos/` y `FORMATO_DOCUMENTOS.md`, y los dejas en `produccion/cola/<fecha>/fichas/` de `entregas`. Las fichas ya hechas hasta el 18-dic no se rehacen. El asistente de web las lleva al lote tras el «ok» de Nico.
+
 ## Blender: AL MENOS 2 escenas 3D por reel (regla de Nico, 11-dic, reforzada)
 Nico tiene días de sobra: en CADA reel haz AL MENOS DOS escenas con Blender (módulo `bpy`, sin tarjeta gráfica), repartidas a lo largo del vídeo (no las dos juntas), con un objeto o metáfora de lo que dice la voz (un libro que se abre, una entrada, un reloj, un cartel, un móvil, una llave...). Pueden ser más de dos si encaja. Nunca menos de dos. El resto del reel sigue con tu sistema de personajes 3D y cámara viva.
 - Ejemplo y guía: `produccion/assets/blender/` (escena_libro_cine.py y LEEME.md). Ya hay una escena de prueba aprobada por Nico: `produccion/cola/2026-12-15/clips/escena3d_libro_entrada_cine.mp4` (libro + entrada de cine); úsala en el reel del cine hacia las frases 3 y 4 («Pues con los libros lo hacemos» / «A la salida del cine nadie examina»), o haz una mejor con más tiempo de render.
