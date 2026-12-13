@@ -129,6 +129,16 @@ del carrusel:
   hombros y codos) sobre las ilustraciones del aula. Código en `prueba_monigotes/monigotes.html` (`monigote()`, `pose()`, `andar()`).
   Úsalos según la situación (historias de alumnos, escenas que se actúan) y, en principio, **no en el mismo reel que los personajes 3D
   y el avatar**: o un reel con monigotes, o uno con los personajes de siempre. Decide según el guion.
+- **Herramientas gratuitas APROBADAS (Nico 13-dic: «todas aprobadas, en especial la de Three.js; utiliza la que mejor venga para cada
+  situación»).** Pruebas y código en `pruebas_herramientas/` (con `comun/piz.js` para Pizarrín y `comun/montar.sh`):
+  - **Three.js (la favorita de Nico):** 3D directamente en la página del reel (`threejs/escena.html`, three@0.149 por npm,
+    `THREE.ColorManagement.legacyMode = false` para que los colores de marca salgan bien, `preserveDrawingBuffer`). Se dibuja al momento:
+    sirve para escenas 3D extra y metáforas con objetos que se mueven (bloques, escaleras, gráficas, objetos que caen o giran).
+  - **Manim:** animaciones de Mates (fracciones, operaciones paso a paso, geometría). Vertical 1080×1920, fondo de marca y Lora
+    (`manim/escena.py`). El clip se mete en el HTML como uno de Blender (webm `-g 1` + `esperaFrame`), con Pizarrín y NV encima.
+  - **Rough.js:** esquemas, mapas y gráficas con aspecto dibujado a mano, trazados por un lápiz (`roughjs/escena.html`).
+  - Se elige según el guion. **Blender sigue siendo obligatorio (mínimo 2 escenas por reel)** para lo más realista. Three.js se suma
+    a Blender, no lo sustituye, salvo que Nico diga lo contrario.
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 

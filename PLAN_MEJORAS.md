@@ -59,6 +59,7 @@ y la misma marca (la portada con el gancho, un paso por imagen y la tarjeta fina
 | Variar el tipo de escena: no repetir siempre la misma composición (planos distintos, fondos nuevos, Blender, primer plano) | idea de Nico | regla fija |
 | Pizarra que se dibuja con tiza trazo a trazo (`prueba_tiza/`, idea sacada de Stickman Video Director, hecha a nuestra manera) | «Está muy muy bien. Aprobado, se puede usar bastante» y «lo de la tiza 100 %» (13-dic) | **APROBADA**: usar a menudo, sincronizada con la palabra clave |
 | Monigotes animados que actúan la idea (`prueba_monigotes/`, solo código, gratis; estilo de la captura que mandó Nico: cara blanca, pelo, ropa, guantes, sobre las ilustraciones del aula) | «Se mueven bastante bien… para distintas situaciones» (13-dic) | **APROBADOS** para algunas ocasiones, en principio no en el mismo reel que los personajes 3D |
+| Herramientas gratuitas: Three.js (3D en la página), Manim (Mates) y Rough.js (dibujado a mano), en `pruebas_herramientas/` | «Muy bien, todas aprobadas, en especial la de Three.js» (13-dic) | **APROBADAS**: usar la que mejor venga en cada reel |
 | Clips cortos que graba Nico cuando se los pida (manos, materiales, sonidos) | «en algún momento puntual» | pedir solo cuando haga falta, con una lista concreta |
 
 ## Textos para Gemini (listos para copiar)
