@@ -120,6 +120,10 @@ del carrusel:
   `AMBIENTE_VOL=1.0` por defecto (0 = sin ambiente).
 - **Blender más real:** en cada escena, `realismo(cam, objetivo)` y `mat_real(nombre, color, 'papel'|'madera'|'carton'|…)`.
   Con texturas y luz reales de **Poly Haven** (CC0): `hdri_luz()` y `mat_ph()`. Ver `produccion/biblioteca_blender/polyhaven/LEEME.md`.
+- **Pizarra que se dibuja con tiza (APROBADA, Nico 13-dic: «está muy muy bien, se puede usar bastante»):** escena en la que la
+  cámara entra en la pizarra y la tiza dibuja trazo a trazo (`stroke-dashoffset`, filtro SVG `#tiza` con grano, la tiza en la punta,
+  polvillo y sonido `chalk` en cada trazo). La palabra clave se escribe a mano y se rodea JUSTO al decirla. Código en
+  `prueba_tiza/tiza.html`. Úsala a menudo como un tipo de escena más (sin repetir composición seguida).
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
