@@ -131,3 +131,6 @@ Push a main hecho: PWA, archivos de Google, fichas Lengua 7.2 y Mates 7.2. El lo
 Mira `produccion/referencias/2026-12-13/LEEME.md` (y las dos hojas de contacto) antes de montar el próximo reel: títulos con palabra clave
 en cursiva, tarjetas flotantes con lista que se marca, barra de progreso fina, cambios de gesto del avatar y cámara que avanza por escenas 3D.
 Son vídeos de otros creadores: solo inspiración.
+
+## Fichas Mates 2.1 (14-dic)
+Pedidas por Nico el 14-dic. PDF en `produccion/cola/2026-12-13/fichas/` (+ gen.py): fichas entregadas, esperando ok de Nico. Ya están enlazadas en la rama `lote-web` (sin publicar en main).
