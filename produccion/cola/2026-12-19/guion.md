@@ -1,6 +1,6 @@
 # Reel sábado 19-dic-2026, 08:00: «Me aburro»
 
-Estado: Nico eligió la propuesta C (14-dic) y pidió que se entendiera mejor. Guion reescrito; falta su audio.
+Estado: Nico eligió la propuesta C (14-dic) y pidió que se entendiera mejor. Guion reescrito y APROBADO por Nico (14-dic). Falta su audio.
 
 ## Guion (no cambiar ni una palabra)
 1. Tu hijo dice: «Me aburro».
@@ -36,9 +36,10 @@ que despega entre pinzas y estrellas (frases 9 a 11). Personajes generados: etiq
 - Respaldo: Instagram prioriza lo que se envía a amigos frente a los comentarios (Mosseri, recogido en
   https://www.zoomsphere.com/blog/instagram-algorithm-2026-what-actually-gets-reach).
 
-## Fichas para la web (NO crear todavía: falta que Nico las pida)
+## Fichas para la web (Nico las pidió el 14-dic: crear en `fichas/`; a la web solo con su «ok»)
 Sin crédito de criterio. Guía general (adulto, cómo acompañar sin dirigir), 2 hojas.
 - Reto 1, «Mi caja de inventos»: imagina, dibuja y construye con material de casa. Se observa que planifica
   y cambia la idea. 4 hojas de alumno + 3 del maestro.
 - Reto 2, «Cinco minutos de mirar»: observa algo y apunta preguntas. Se observa la curiosidad. 4 + 3.
-Mientras no estén en la web, ni el vídeo ni la descripción las mencionan.
+El guion no menciona la web: el reel se programa el 19 aunque las fichas no estén publicadas (FORMATO_DOCUMENTOS.md,
+«Reels con material en la web»). Si ya están publicadas, añadir a caption.txt el bloque de enlace de la web.
