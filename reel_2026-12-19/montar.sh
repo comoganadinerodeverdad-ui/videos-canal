@@ -3,8 +3,8 @@
 #
 #   ./montar.sh
 #
-# Con voz.wav en esta carpeta  -> reel_feedback.mp4 (versión final)
-# Sin voz.wav                  -> reel_feedback_sin_voz.mp4 (solo música, para revisar la animación)
+# Con voz.wav en esta carpeta  -> reel.mp4 (versión final)
+# Sin voz.wav                  -> reel_sin_voz.mp4 (solo música, para revisar la animación)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -38,14 +38,14 @@ if [ -f voz.wav ]; then
     [3:a]aresample=48000,volume=${SFX_VOL},apad[fx];
     [4:a]aresample=48000,volume=${AMBIENTE_VOL},apad[amb];
     [voz][mb][fx][amb]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.82:level=disabled[a]" \
-    -map 0:v -map "[a]" "${CODEC[@]}" reel_feedback.mp4
-  OUT=reel_feedback.mp4
+    -map 0:v -map "[a]" "${CODEC[@]}" reel.mp4
+  OUT=reel.mp4
 else
   echo "   (no hay voz.wav: se monta solo con música)"
   ffmpeg -v error -stats -y "${VIDEO[@]}" -i musica.wav -i sfx.wav -i ambiente.wav -filter_complex \
     "[1:a]aresample=48000,volume=${MUSICA_VOL},apad[m];[2:a]aresample=48000,volume=${SFX_VOL},apad[fx];[3:a]aresample=48000,volume=${AMBIENTE_VOL},apad[amb];[m][fx][amb]amix=inputs=3:duration=first:normalize=0[a]" \
-    -map 0:v -map "[a]" "${CODEC[@]}" reel_feedback_sin_voz.mp4
-  OUT=reel_feedback_sin_voz.mp4
+    -map 0:v -map "[a]" "${CODEC[@]}" reel_sin_voz.mp4
+  OUT=reel_sin_voz.mp4
 fi
 
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact "$OUT"

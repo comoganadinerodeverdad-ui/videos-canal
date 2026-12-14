@@ -606,7 +606,7 @@ ESC.push({
       <g filter="url(#tiza)" clip-path="url(#s3_clip)"><text x="540" y="1270" text-anchor="middle" font-family="Lora" font-weight="700" font-size="170" fill="${C.yellow}" letter-spacing="4">esperar</text></g>
       <g id="s3_dib2" filter="url(#tiza)" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></g>
       ${TIZA_PIEZA('s3_tz')}</svg></div>` +
-    maestro('s3_m', 'senala', 840, 2250, 700) +
+    maestro('s3_m', 'senala', 880, 2250, 600) +
     pizShadow('s3_ps', 160, 1640, 188) + O('s3_piz', 160, 1640 - PIZ_FEET(188), piz('s3_p', 188)),
   draw(t, D, K) {
     const s = this;
@@ -627,7 +627,7 @@ ESC.push({
     const golpe = Math.exp(-(((t - s.P2[0].b) / .09) ** 2)) * .03;
     const ox = tip ? (540 - tip[0]) * .025 : 0, oy = tip ? (860 - tip[1]) * .02 : 0;
     S('s3_tab', { x: ox, y: oy, s: (1.12 - .12 * eOut(pr(t, 0, .5))) * (1 + golpe) });
-    setMaestro('s3_m', t, { y: -420 * eBack(pr(t, .25, .5)) }, pulse(t, K.esperar, .04, .4));
+    setMaestro('s3_m', t, { y: -300 * eBack(pr(t, .25, .5)) }, pulse(t, K.esperar, .04, .4));
     setPiz('s3_p', t, { look: tip ? [cl((tip[0] - 160) / 60, -6, 8), -7] : [6, -6], wow: t > s.P2[0].b && t < s.P2[0].b + .8 ? 1 : 0, ph: 2.1 });
     S('s3_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, s.P2[0].b, 34, .4));
     S('s3_ps', { o: pr(t, .3, .3) });
@@ -642,7 +642,9 @@ ESC.push({
     ].map(([a, b, d, c]) => [a * e0 / .95, b * e0 / .95, d, c]));
     this.tx = [Math.max(e0 + .05, K.esperar - .55), K.esperar + .3];
     this.P2 = trazos('s3_dib2', [[this.tx[1] + .02, this.tx[1] + .4, 'M170 1160 C230 1080 470 1060 640 1068 C830 1076 960 1110 955 1190 C948 1270 770 1310 540 1308 C320 1306 140 1280 140 1210 C140 1170 190 1130 250 1118', C.coral]]);
+    const esc = G('sc_s3_esperar'), d0 = esc.style.display; esc.style.display = 'block';   // getBBox necesita la escena visible
     this.bb = document.querySelector('#s3_clipR').ownerSVGElement.querySelector('text').getBBox();
+    esc.style.display = d0;
   }
 });
 
@@ -764,7 +766,7 @@ ESC.push({
     const baja = eInOut(pr(t, K.empezar - .2, .6));
     q.reloj.position.set(0, lerp(1.2, -1.6, baja), lerp(0, -1.5, baja)); q.reloj.rotation.y = .25 * Math.sin(TAU * .3 * t) - .35 * baja; q.reloj.scale.setScalar(lerp(1, .55, baja));
     const sube = eBack(pr(t, K.empezar - .05, .6));
-    q.bomb.position.set(0, lerp(-6, .1, sube) + .12 * Math.sin(TAU * .7 * t), .8); q.bomb.rotation.z = .08 * Math.sin(TAU * .5 * t); q.bomb.rotation.y = .3 * Math.sin(TAU * .25 * t);
+    q.bomb.scale.setScalar(.78); q.bomb.position.set(0, lerp(-6, -.4, sube) + .12 * Math.sin(TAU * .7 * t), .8); q.bomb.rotation.z = .08 * Math.sin(TAU * .5 * t); q.bomb.rotation.y = .3 * Math.sin(TAU * .25 * t);
     const enc = pr(t, K.inventar - .05, .25), parp = t > K.inventar ? .85 + .15 * Math.sin(TAU * 3 * t) : 0;
     q.vidrio.emissiveIntensity = .05 + 1.1 * enc * parp; q.fil.material.emissiveIntensity = 2 * enc; q.luz.intensity = 3 * enc * parp;
     q.rayos.scale.setScalar(Math.max(.001, eBack(pr(t, K.inventar, .4)))); q.rayos.rotation.z = .5 * t;
@@ -787,7 +789,7 @@ ESC.push({
   id: 's7_cohete', cola: .4,
   frase: 'Coge una caja de cartón y ¡ya es un cohete!',
   claves: { coge: 'Coge', caja: 'caja de cartón', cohete: 'cohete' },
-  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s7_v', 'blender/caja.webm')}</div>` +
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}"><div style="position:absolute;inset:0;transform:translateY(250px)">${video3d('s7_v', 'blender/caja.webm')}</div></div>` +
     O('s7_pill', 540, 300, 'una caja de cartón', 'pill', `background:${C.gold};font-size:40px`) +
     kw('s7_k', 540, 300, '¡Un cohete!', C.yellow, 128) +
     [0, 1, 2, 3, 4].map(i => O('s7_sp' + i, [240, 840, 180, 900, 540][i], [560, 600, 1060, 1000][i] || 470, sparkle([C.yellow, C.cream, C.mint, C.yellow, C.coral][i], 1.3))).join('') +

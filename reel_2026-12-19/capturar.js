@@ -31,7 +31,7 @@ async function openPage(browser) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--allow-file-access-from-files'] });
   const first = await openPage(browser);
   const total = await first.evaluate(() => window.DURACION_TOTAL);
   const tabla = await first.evaluate(() => window.TABLA_TIEMPOS);

@@ -16,21 +16,23 @@ import wave
 
 import numpy as np
 
-ORIGINAL = 'voz_original.mp3'            # grabación principal (frases 1-7, con repeticiones)
-FRASE_A = 'voz_frase_A_ultima_toma.mp3'  # «Por ejemplo: …» (después de la frase 5)
-FRASE_B = 'voz_frase_B_ultima_toma.mp3'  # «Guárdalo para probarlo el lunes…» (antes del crédito)
+ORIGINAL = 'audio.mp3'   # grabación de Nico del 14-dic (tomas en produccion/cola/2026-12-19/audio_tomas.md)
 SR = 48000
 # Frase -> trozos (archivo, inicio, fin): la última toma buena de cada frase, en orden del reel
 TOMAS = [
-    ('s1_gancho',       [(ORIGINAL, 12.35, 14.90)]),
-    ('s2_dos_trabajos', [(ORIGINAL, 25.05, 26.80), (ORIGINAL, 27.70, 30.45)]),   # «…con nota.» + «Ahora devuelve…»
-    ('s3_comparan',     [(ORIGINAL, 44.70, 48.35)]),
-    ('s4_feedback',     [(ORIGINAL, 71.05, 76.20)]),
-    ('s5_frase',        [(ORIGINAL, 80.05, 83.25)]),
-    ('s5b_ejemplo',     [(FRASE_A, 0.0, 6.04)]),
-    ('s6_reto',         [(ORIGINAL, 86.10, 92.75)]),
-    ('s6b_guardalo',    [(FRASE_B, 0.0, 3.40)]),
-    ('s7_credito',      [(ORIGINAL, 95.20, 99.75)]),
+    ('s1_gancho',      [(ORIGINAL, 13.50, 16.20)]),
+    ('s2_pantalla',    [(ORIGINAL, 21.50, 25.00)]),
+    ('s3_esperar',     [(ORIGINAL, 27.00, 29.00)]),
+    ('s4_sofa',        [(ORIGINAL, 30.50, 34.60)]),
+    ('s5_normal',      [(ORIGINAL, 37.40, 40.90)]),
+    ('s6_inventar',    [(ORIGINAL, 43.30, 45.15), (ORIGINAL, 45.25, 47.30)]),
+    ('s7_cohete',      [(ORIGINAL, 54.70, 58.60)]),
+    ('s8_estimulo',    [(ORIGINAL, 66.40, 73.00)]),
+    ('s9_despierta',   [(ORIGINAL, 82.50, 86.60)]),
+    ('s10_vacaciones', [(ORIGINAL, 96.50, 100.80)]),
+    ('s11_sencillas',  [(ORIGINAL, 103.90, 107.50)]),
+    ('s12_credito',    [(ORIGINAL, 109.50, 115.20)]),
+    ('s13_pregunta',   [(ORIGINAL, 117.70, 120.60)]),
 ]
 NIVEL_DB = -21         # volumen medio (con voz) al que se iguala cada frase
 PAUSA_INTERNA = 0.38   # entre los dos trozos de una misma frase
