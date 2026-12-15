@@ -142,3 +142,10 @@ Pedidas por Nico el 14-dic. PDF en `produccion/cola/2026-12-13/fichas/` (+ gen.p
 
 ## WEB publicada el 14-dic (aprobado por Nico: «Ok aprobado todo»)
 Push a main hecho: fichas Lengua CE3 y Mates 2.1, criterio 2.1, enlaces de carruseles (Lengua, Medio, Mates, DUA), reels de Carles Caño y Mariana Morales. Fichas Mates 2.1: ok de Nico. Pendiente para el jueves 17: reel del cine (15-dic), carrusel Mates 7.2 (16-dic) y reel de la web (17-dic).
+
+## PORTADA: TÍTULO AÚN MÁS GRANDE (Nico, 15-dic 10:22) — vale para TODOS los reels y carruseles que vengan
+En los dos últimos reels (el de Mariana Morales y el del cine) el título de la portada casi no se ve desde el perfil. Hay que subirlo:
+- Título de portada MUCHO más grande: ocupa al menos el 60 % del ancho útil y 3 líneas como máximo, en Lora bold, crema o amarillo sobre fondo oscuro con contorno `#1B261F` grueso. Mínimo 160 px de cuerpo en el reel (1080×1920) y 130 px en el carrusel (1080×1350); mejor más si cabe.
+- Menos palabras (4-6) para poder hacerlo gigante. Centrado en la franja que se ve en la cuadrícula 3:4 del perfil.
+- PRUEBA OBLIGATORIA antes de entregar: reducir la portada a 200 px de ancho (miniatura de perfil) y comprobar que el título se lee sin esfuerzo. Si no se lee, se agranda. Adjuntar esa miniatura en la entrega.
+- El mismo criterio para la diapositiva 1 de los carruseles y para sus Shorts.
