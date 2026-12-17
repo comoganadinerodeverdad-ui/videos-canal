@@ -149,3 +149,6 @@ En los dos últimos reels (el de Mariana Morales y el del cine) el título de la
 - Menos palabras (4-6) para poder hacerlo gigante. Centrado en la franja que se ve en la cuadrícula 3:4 del perfil.
 - PRUEBA OBLIGATORIA antes de entregar: reducir la portada a 200 px de ancho (miniatura de perfil) y comprobar que el título se lee sin esfuerzo. Si no se lee, se agranda. Adjuntar esa miniatura en la entrega.
 - El mismo criterio para la diapositiva 1 de los carruseles y para sus Shorts.
+
+## WEB publicada el 17-dic (aprobado por Nico)
+Push a main hecho (58a9d88): reel del cine (Lengua 7.2 y Vídeos) y carrusel Mates 7.2. Créditos Netlify estimados: unos 105. Pendiente para el próximo lote: reel «Cómo funciona mi web», carrusel Lengua CE3 (18-dic) y reel 19-dic cuando estén publicados; faltan el enlace de Instagram del reel del cine y el de YouTube del carrusel 7.2.
