@@ -153,3 +153,7 @@ En los dos últimos reels (el de Mariana Morales y el del cine) el título de la
 
 ## WEB publicada el 17-dic (aprobado por Nico)
 Push a main hecho (58a9d88): reel del cine (Lengua 7.2 y Vídeos) y carrusel Mates 7.2. Créditos Netlify estimados: unos 105. Pendiente para el próximo lote: reel «Cómo funciona mi web», carrusel Lengua CE3 (18-dic) y reel 19-dic cuando estén publicados; faltan el enlace de Instagram del reel del cine y el de YouTube del carrusel 7.2.
+
+
+## Carruseles: no siempre van ligados a un criterio (Nico, 17-dic)
+Un carrusel puede ser de cualquier tema útil, sin criterio de evaluación ni competencia específica. Valorarlo en cada tanda. Si no lleva criterio, se quitan de la estructura el texto literal y las seis piezas.
