@@ -1,6 +1,6 @@
 # Carrusel lunes 21-dic-2026, 08:00: trabajo en equipo (Matemáticas, criterio 8.2)
 
-Estado: Nico eligió la propuesta C (17-dic) y pidió más normas y un ejemplo de cómo llevarlo a cabo. Formato: `produccion/carruseles/LEEME.md`. Portada con TÍTULO GRANDE (ver COLA.md).
+Estado: BORRADOR, NO montar hasta el «ok» de Nico. Nico eligió la propuesta C (17-dic) y pidió más normas y un ejemplo de cómo llevarlo a cabo. Formato: `produccion/carruseles/LEEME.md`. Portada con TÍTULO GRANDE (ver COLA.md).
 
 - **Área y curso:** Matemáticas, 5.º y 6.º (tercer ciclo). Píldora: «MATES 5.º Y 6.º» / «CRITERIO 8.2».
 - **Criterio 8.2, texto literal** (no cambiar):
