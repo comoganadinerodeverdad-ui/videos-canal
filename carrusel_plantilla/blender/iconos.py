@@ -329,7 +329,40 @@ def i_tres_dibujos():
     for i in range(3): cil(0.13, 0.06, (-0.95 + i * 0.97, -0.2, -0.38), ['coral', 'amarillo', 'menta'][i], rot=(90, 0, 0))
     caja((2.6, 0.05, 0.05), (0, -0.16, -0.38), 'dorado', bevel=0.01)
 
-ICONOS = dict(microfono=i_microfono, tres_dibujos=i_tres_dibujos, hoja_error=i_hoja_error, escalera=i_escalera, lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
+def i_zumo():
+    caja((0.95, 0.6, 1.45), (0, 0, -0.1), 'amarillo', bevel=0.05)
+    prisma([(-0.475, 0.62), (0.475, 0.62), (0.0, 0.92)], 0.6, 'amarillo', bevel=0.03)
+    caja((0.97, 0.62, 0.5), (0, 0, -0.35), 'menta', bevel=0.04)
+    esfera(0.2, (0, -0.33, 0.25), M('#F0A13C'), esc=(1, 0.4, 1))
+    caja((0.12, 0.02, 0.06), (0.03, -0.42, 0.47), 'verdeh', rot=(0, 30, 0), bevel=0.01)
+    cil(0.055, 1.0, (0.3, 0, 1.05), 'coral', rot=(0, 18, 0), bevel=0.01)
+
+def i_bizcocho():
+    prisma([(-1.0, -0.45), (1.0, -0.45), (1.0, 0.2), (-1.0, 0.2)], 0.9, M('#E8B866'), bevel=0.07)
+    prisma([(-1.02, 0.12), (1.02, 0.12), (0.95, 0.45), (0.5, 0.58), (0, 0.62), (-0.5, 0.58), (-0.95, 0.45)], 0.92, M('#B5763C'), bevel=0.06)
+    for x in (-0.5, 0.0, 0.5): caja((0.03, 0.95, 1.0), (x, 0, 0.05), M('#9C6232'), bevel=0.0)
+    for k in range(7): esfera(0.06, (-0.8 + k * 0.27, -0.46, -0.1 + 0.12 * (k % 2)), 'oscuro')
+
+def i_mandarina():
+    esfera(0.85, (0, 0, -0.1), M('#F0A13C', rough=0.5), esc=(1, 1, 0.88))
+    cil(0.06, 0.16, (0, 0, 0.66), 'verdeh', rot=(0, 0, 0))
+    prisma([(0, 0), (0.45, 0.12), (0.75, 0.0), (0.45, -0.12)], 0.05, 'verdeh', y=-0.05, bevel=0.02, rot=25, dx=0.05, dz=0.7)
+    esfera(0.14, (-0.35, -0.72, 0.2), M('#FFFFFF', rough=0.1, alpha=0.5), esc=(1, 0.3, 1.3))
+
+def i_monedas():
+    for k in range(4): cil(0.62, 0.17, (-0.45, 0, -0.75 + k * 0.19), 'dorado', rot=(0, 0, 0), bevel=0.03)
+    cil(0.62, 0.17, (0.55, -0.1, -0.2), 'dorado', rot=(90, 0, 0), bevel=0.04)
+    toro(0.48, 0.05, (0.55, -0.2, -0.2), M('#A98A57'))
+    for k in range(2): cil(0.62, 0.17, (0.5, 0.1, -0.75 + k * 0.19), M('#D9B27C'), rot=(0, 0, 0), bevel=0.03)
+
+def i_semaforo():
+    caja((0.95, 0.7, 2.5), (0, 0.05, 0), 'oscuro', bevel=0.12)
+    for k, c in enumerate(['#6FD39A', '#F0CD5A', '#E86A55']):
+        cil(0.3, 0.12, (0, -0.33, -0.78 + k * 0.78), M(c, rough=0.25, emit=0.9 if k == 0 else 0.25), rot=(90, 0, 0), bevel=0.02)
+        prisma([(-0.4, 0.0), (0.4, 0.0), (0.33, 0.2), (-0.33, 0.2)], 0.35, 'oscuro', y=-0.45, bevel=0.03, dz=-0.48 + k * 0.78)
+    cil(0.1, 0.6, (0, 0.05, -1.55), 'gris', rot=(0, 0, 0))
+
+ICONOS = dict(zumo=i_zumo, bizcocho=i_bizcocho, mandarina=i_mandarina, monedas=i_monedas, semaforo=i_semaforo, microfono=i_microfono, tres_dibujos=i_tres_dibujos, hoja_error=i_hoja_error, escalera=i_escalera, lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
               libro_abierto=i_libro_abierto, bombilla=i_bombilla, engranaje=i_engranaje, bocadillos=i_bocadillos, sobre=i_sobre,
               sobre_cerrado=i_sobre_cerrado, libros=i_libros, cuaderno_check=i_cuaderno_check, grafica=i_grafica, regla=i_regla,
               matraz=i_matraz, planta=i_planta, reloj=i_reloj, termometro=i_termometro, estrella=i_estrella, tiza=i_tiza,
