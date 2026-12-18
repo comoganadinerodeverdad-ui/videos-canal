@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La pizarra de Nico · Llegan las notas</title>
+<style>
+  @font-face { font-family: Lora; src: url(fonts/Lora.ttf); font-weight: 400 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-ExtraBold.ttf); font-weight: 800; }
+
+  html, body { margin: 0; padding: 0; background: #2D3E36; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #2D3E36; }
+  .scene { position: absolute; inset: 0; display: none; transform-origin: 50% 45%; }
+  .part { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  /* .o = punto de anclaje; .c = contenido centrado en él; .cb = contenido apoyado en él (pies) */
+  .o { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+  .c { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+  .cb { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); }
+  .cb img { display: block; }
+  svg { display: block; overflow: visible; }
+  .ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+  .title { font-family: Lora; font-weight: 700; font-size: 60px; color: #F1EAD6; text-transform: uppercase;
+           letter-spacing: 1px; white-space: nowrap; text-align: center; text-shadow: 0 5px 0 #1B261F; }
+  .label { font-family: Poppins; font-weight: 700; font-size: 29px; color: #C4A470; letter-spacing: 5px;
+           white-space: nowrap; padding-bottom: 12px; border-bottom: 3px solid #C4A470; }
+  .card { width: 790px; box-sizing: border-box; padding: 42px 50px 48px; background: #F1EAD6;
+          border: 6px solid #1B261F; border-radius: 40px; box-shadow: 0 12px 0 #1B261F;
+          font-family: Lora; font-weight: 700; font-size: 72px; line-height: 1.16; color: #1B261F; text-align: center; }
+  /* PORTADA CON TÍTULO GRANDE (regla de Nico, 12-dic): el gancho es lo más grande, legible a 200 px de ancho,
+     centrado dentro del recorte 3:4 de la cuadrícula (y 240–1680). fitPortada() ajusta la letra al ancho. */
+  .portada { width: 860px; box-sizing: border-box; padding: 40px 34px 50px; background: #F1EAD6;
+             border: 8px solid #1B261F; border-radius: 46px; box-shadow: 0 14px 0 #1B261F;
+             font-family: Lora; font-weight: 700; font-size: 150px; line-height: 1.04; color: #1B261F; text-align: center; }
+  .portada .ln { display: table; margin: 0 auto; white-space: nowrap; }
+  .pill { font-family: Poppins; font-weight: 700; font-size: 34px; color: #1B261F; background: #C4A470;
+          border: 5px solid #1B261F; border-radius: 999px; padding: 10px 34px; box-shadow: 0 7px 0 #1B261F; white-space: nowrap; }
+  .kw { font-family: Lora; font-weight: 700; text-transform: uppercase; white-space: nowrap; position: relative;
+        text-shadow: 0 6px 0 #1B261F; letter-spacing: 1px; display: inline-block; }
+  .chalk { font-family: Lora; font-weight: 700; color: #F1EAD6; white-space: nowrap; opacity: .94;
+           text-shadow: 0 0 3px rgba(241, 234, 214, .45); }
+  .chalkrow { font-family: Poppins; font-weight: 600; font-size: 42px; color: #F1EAD6; white-space: nowrap; opacity: .94;
+              display: flex; align-items: center; gap: 22px; text-shadow: 0 0 3px rgba(241, 234, 214, .4); }
+  .hl { display: inline-block; position: relative; transform-origin: 50% 60%; }
+  .u { position: absolute; left: -3%; width: 106%; bottom: -10px; height: 18px; }
+  .u path, .dp { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .u path { stroke-width: 5; }
+  .bubble { background: #F1EAD6; border: 6px solid #1B261F; border-radius: 34px; box-shadow: 0 10px 0 #1B261F; }
+  .row { display: flex; align-items: center; gap: 20px; font-family: Poppins; font-weight: 700; font-size: 40px;
+         color: #1B261F; white-space: nowrap; }
+  .credit { width: 830px; box-sizing: border-box; background: rgba(27, 38, 31, .94); border: 4px solid #C4A470;
+            border-radius: 30px; padding: 26px 30px 30px; font-family: Poppins; font-weight: 600; font-size: 34px;
+            line-height: 1.45; color: #F1EAD6; text-align: center; box-shadow: 0 10px 0 #1B261F; }
+  .credit .ln { display: block; }
+  .v3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #s2_cv canvas, #s8_cv canvas { display: block; }
+  .nv img { display: block; width: 110px; height: 110px; filter: drop-shadow(0 4px 0 #1B261F); }
+</style>
+<script src="lib/three.min.js"></script>
+<script src="lib/rough.js"></script>
+<script src="tiempos.js"></script>
+<script src="personaje/poses.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// =====================================================================
+//  Paleta del canal (+ tonos de piel y madera para el aula)
+// =====================================================================
+const C = { bg:'#2D3E36', gold:'#C4A470', cream:'#F1EAD6', coral:'#E5836F', yellow:'#F0CD5A',
+            mint:'#8FCFAE', blue:'#8DBBD6', dark:'#1B261F', red:'#D9453B', line:'#B8B09A',
+            board:'#22302A', boardIn:'#3C5A4B', goldDark:'#A98A57', wall2:'#283830',
+            wood:'#8A6B42', woodDark:'#6E5434', floor:'#4E3F2A', iris:'#5A3A22' };
+const SKIN = { a: ['#F3CBA6', '#D9A57E'], b: ['#B27650', '#8B5536'] };
+
+// =====================================================================
+//  Utilidades de animación: cada fotograma es función pura del tiempo
+// =====================================================================
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const pr = (t, t0, d) => cl((t - t0) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const eEl = p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -9 * p) * Math.sin((p * 9 - .75) * (2 * Math.PI / 3)) + 1;
+const eBounce = p => { const n = 7.5625, d = 2.75;
+  if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
+  if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+const TAU = Math.PI * 2;
+const cache = {};
+const G = id => cache[id] || (cache[id] = document.getElementById(id));
+
+function M(...a) {
+  const q = { x: 0, y: 0, s: 1, sx: 1, sy: 1, r: 0, o: 1 };
+  for (const z of a) { if (!z) continue;
+    q.x += z.x || 0; q.y += z.y || 0; q.r += z.r || 0;
+    q.s *= z.s ?? 1; q.sx *= z.sx ?? 1; q.sy *= z.sy ?? 1; q.o *= z.o ?? 1; }
+  return q;
+}
+function S(id, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.style.transform = `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px) rotate(${q.r.toFixed(2)}deg) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)},${Math.max(1e-4, q.s * q.sy).toFixed(4)})`;
+  e.style.opacity = cl(q.o).toFixed(3);
+}
+function A(id, cx, cy, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.setAttribute('transform', `translate(${(q.x + cx).toFixed(2)} ${(q.y + cy).toFixed(2)}) rotate(${q.r.toFixed(2)}) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)} ${Math.max(1e-4, q.s * q.sy).toFixed(4)}) translate(${-cx} ${-cy})`);
+  e.setAttribute('opacity', cl(q.o).toFixed(3));
+}
+function E(t, t0, k = 'up', d = .55) {
+  if (t < t0) return { o: 0 };
+  const p = pr(t, t0, d), fo = cl((t - t0) / (d * .3));
+  switch (k) {
+    case 'up':    return { y: (1 - eBack(p)) * 170, o: fo };
+    case 'down':  return { y: -(1 - eBack(p)) * 170, o: fo };
+    case 'left':  return { x: -(1 - eBack(p)) * 850, r: -(1 - eOut(p)) * 10, o: fo };
+    case 'right': return { x: (1 - eBack(p)) * 850, r: (1 - eOut(p)) * 10, o: fo };
+    case 'pop':   return { s: Math.max(.001, eEl(p)), o: fo };
+    case 'zoom':  return { s: .2 + .8 * eBack(p), o: fo };
+    case 'drop':  return { y: -(1 - eBounce(p)) * 750, o: fo };
+    case 'stamp': return { s: 1 + (1 - eOut(p)) * 2.2, r: -(1 - eOut(p)) * 25, o: fo };
+    case 'fade':  return { o: eOut(p) };
+  }
+}
+function X(t, t0, d = .3) { if (t < t0) return {}; const p = eInOut(pr(t, t0, d)); return { s: 1 - .6 * p, o: 1 - p, y: -30 * p }; }
+const bob = (t, a = 8, f = .5, ph = 0) => ({ y: a * Math.sin(TAU * f * t + ph) });
+const sway = (t, a = 2, f = .4, ph = 0) => ({ r: a * Math.sin(TAU * f * t + ph) });
+const breathe = (t, a = .025, f = .45, ph = 0) => ({ s: 1 + a * Math.sin(TAU * f * t + ph) });
+const pulse = (t, t0, a = .2, d = .45) => { const p = pr(t, t0, d); return { s: 1 + a * Math.sin(Math.PI * p) }; };
+const shake = (t, t0, a = 6, d = .45) => { const p = pr(t, t0, d); return { r: (p > 0 && p < 1) ? a * Math.sin(p * Math.PI * 6) * (1 - p) : 0 }; };
+const hop = (t, t0, h = 40, d = .4) => { const p = pr(t, t0, d); return { y: -h * Math.sin(Math.PI * p) }; };
+function drawP(id, p) { const e = G(id); if (e) { e.style.strokeDashoffset = (1 - cl(p)).toFixed(4); e.style.opacity = p > .001 ? 1 : 0; } }
+function reveal(id, p) { const e = G(id); if (e) e.firstElementChild.style.clipPath = `inset(-20% ${(100 - 100 * cl(p)).toFixed(2)}% -20% -5%)`; }
+function HL(id, t, t0, col, amt = .18) {
+  const e = G(id); if (!e) return;
+  e.style.color = t >= t0 ? col : '';
+  S(id, pulse(t, t0, amt, .5));
+  const u = G(id + '_u'); if (u) { u.style.stroke = col; drawP(id + '_u', eOut(pr(t, t0 + .08, .45))); }
+}
+// Palabra clave grande: entra con rebote y se subraya
+function KW(id, t, t0, col, ...extra) {
+  S(id, E(t, t0, 'pop', .65), ...extra);
+  const u = G(id + 'k_u'); if (u) { u.style.stroke = col; drawP(id + 'k_u', eOut(pr(t, t0 + .2, .45))); }
+}
+// Voz: envolvente (0-1) en el instante global t, para que el maestro "hable"
+let GT = 0;
+function voz(t = GT) { const s = window.VOZ_ENV || ''; const i = Math.floor(t * 30); return i >= 0 && i < s.length ? (+s[i]) / 9 : 0; }
+
+// =====================================================================
+//  Constructores
+// =====================================================================
+const O = (id, x, y, inner, cls = '', style = '') =>
+  `<div class="o" id="${id}" style="left:${x}px;top:${y}px"><div class="${cls.includes('cb') ? '' : 'c '}${cls}" style="${style}">${inner}</div></div>`;
+const U = id => `<svg class="u" viewBox="0 0 100 14" preserveAspectRatio="none"><path id="${id}_u" pathLength="1" d="M2 9 Q 26 3 50 8 T 98 6"/></svg>`;
+const hl = (id, txt) => `<span class="hl" id="${id}">${txt}${U(id)}</span>`;
+const kw = (id, x, y, txt, col, size) => O(id, x, y, `<span class="kw" style="color:${col};font-size:${size}px">${txt}${U(id + 'k')}</span>`);
+const portada = lineas => lineas.map(l => `<span class="ln">${l}</span>`).join('');
+// Ajusta la letra de cada tarjeta de portada para que la línea más larga llene el ancho (tope 210 px, mínimo 160 px: regla de Nico del 18-dic).
+function fitPortada() {
+  document.querySelectorAll('.portada').forEach(c => {
+    c.style.fontSize = '210px';
+    const ancho = (c.clientWidth - 68) * .9, max = Math.max(...[...c.querySelectorAll('.ln')].map(l => l.scrollWidth));
+    const fs = Math.max(160, Math.min(210, Math.floor(210 * ancho / max)));
+    c.style.fontSize = fs + 'px';
+    if (fs === 160 && max * 160 / 210 > ancho) console.warn('PORTADA: el título no cabe ni a 160 px; acórtalo o pártelo en más líneas');
+  });
+}
+const svgFull = inner => `<svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920">${inner}</svg>`;
+
+function arrow(id, x0, y0, cx, cy, x1, y1, col, w = 9) {
+  const ang = Math.atan2(y1 - cy, x1 - cx) * 180 / Math.PI;
+  return `<path id="${id}" class="dp" pathLength="1" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" stroke="${col}" stroke-width="${w}"/>
+    <g id="${id}_h" opacity="0"><path d="M${x1 - 26} ${y1 - 17} L${x1} ${y1} L${x1 - 26} ${y1 + 17}" transform="rotate(${ang} ${x1} ${y1})"
+      fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function arrowAt(id, t, t0, d = .6) {
+  const p = eInOut(pr(t, t0, d)); drawP(id, p);
+  const h = G(id + '_h'); if (h) h.setAttribute('opacity', p > .9 ? 1 : 0);
+}
+
+// ---------- Aula (fondo) ----------------------------------------------
+// vista: 'aula' (plano general) · 'pizarra' (acercado a la pizarra) · 'cerca' (primer plano, fondo desenfocado)
+const VISTA = {                       // escala de la foto (756x1344), desplazamiento y franja oscura superior
+  aula:    { k: 1080 / 756, x: 0, y: 0, a: 430, b: 700 },
+  pizarra: { k: 2.83, x: -528, y: -1096, a: 300, b: 390 },
+  cerca:   { k: 2.2, x: -292, y: -980, a: 540, b: 820, blur: 5 },
+};
+function aula(id, { pizarra = true, vista, luz = true } = {}) {
+  const v = VISTA[vista || (pizarra ? 'pizarra' : 'aula')], g = 'rgba(45,62,54,';
+  return `<div id="${id}_bg" style="position:absolute;left:${v.x}px;top:${v.y}px;width:${756 * v.k}px;height:${1344 * v.k}px;transform-origin:${540 - v.x}px ${960 - v.y}px">
+      <img src="personaje/aula.jpg" style="width:100%;height:100%;display:block;${v.blur ? `filter:blur(${v.blur}px) brightness(.9)` : ''}"></div>
+    ${luz ? luzVentana(id) : ''}
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, ${g}.95) 0px, ${g}.9) ${v.a}px, ${g}.08) ${v.b}px, rgba(27,38,31,.18) 1920px)"></div>`;
+}
+// Luz que cambia (Nico, 12-dic): haces de sol desde las ventanas de la derecha que se mueven despacio,
+// y una nube que pasa de vez en cuando y baja la luz. Se pinta encima de la foto y debajo de los personajes.
+function luzVentana(id) {
+  const haz = (i, x, w) => `<div id="${id}_hz${i}" style="position:absolute;left:${x}px;top:-300px;width:${w}px;height:2700px;
+    transform-origin:50% 0;background:linear-gradient(to right, rgba(255,232,180,0), rgba(255,236,190,.95) 50%, rgba(255,232,180,0));filter:blur(22px)"></div>`;
+  return `<div id="${id}_luz" style="position:absolute;inset:0;mix-blend-mode:soft-light;pointer-events:none">
+      ${haz(0, 760, 170)}${haz(1, 980, 120)}${haz(2, 1180, 210)}</div>
+    <div id="${id}_sol" style="position:absolute;inset:0;mix-blend-mode:overlay;pointer-events:none;
+      background:radial-gradient(ellipse 620px 900px at 1080px 900px, rgba(255,226,170,.6), rgba(255,226,170,0) 70%)"></div>`;
+}
+function drawLuz(id, tg) {
+  const nube = .62 + .38 * (.5 + .5 * Math.sin(TAU * .07 * tg)) * (.75 + .25 * Math.sin(TAU * .19 * tg + 2));
+  for (let i = 0; i < 3; i++)
+    S(id + '_hz' + i, { x: 40 * Math.sin(TAU * .04 * tg + i * 1.7), r: 38 + 2.5 * Math.sin(TAU * .05 * tg + i), o: nube * (.75 + .25 * Math.sin(TAU * .23 * tg + i * 2.1)) });
+  S(id + '_sol', { o: .55 + .45 * nube });
+}
+// La foto respira: deriva lenta para que el fondo nunca esté quieto
+function drawAula(id, t, tg) {
+  S(id + '_bg', { x: 10 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.015 + .012 * Math.sin(TAU * .05 * tg) });
+  if (G(id + '_luz')) drawLuz(id, tg);
+}
+
+// ---------- Fondos nuevos (Gemini, 576x1024): rincón de lectura, pasillo, patio y escritorio en casa ----------
+// fondo(id, 'rincon_lectura' | 'pasillo' | 'patio' | 'escritorio_casa', { blur, franja }): a pantalla completa,
+// con deriva lenta (sin pasar del 125 %), desenfoque opcional detrás de los personajes y franja verde arriba si hay texto suelto.
+function fondo(id, nombre, { blur = 0, franja = true } = {}) {
+  const g = 'rgba(45,62,54,';
+  return `<div id="${id}_bg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px">
+      <img src="personaje/fondos/${nombre}.jpg" style="width:100%;height:100%;display:block;${blur ? `filter:blur(${blur}px) brightness(.92)` : ''}"></div>
+    ${franja ? `<div style="position:absolute;inset:0;background:linear-gradient(to bottom, ${g}.92) 0px, ${g}.8) 330px, ${g}0) 640px, rgba(27,38,31,.15) 1920px)"></div>` : ''}`;
+}
+function drawFondo(id, t, tg) {
+  S(id + '_bg', { x: 9 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.045 + .015 * Math.sin(TAU * .05 * tg) });
+}
+
+// ---------- Personajes recortados (alumnos y poses nuevas) -------------
+function pj(id, name, x, feetY, h) {
+  return O(id + '_sh', x, feetY, `<div style="width:${h * POSES2[name] * .75}px;height:${h * .05}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
+    O(id, x, feetY, `<img src="personaje/${name}.png" style="height:${h}px;width:${h * POSES2[name]}px">`, 'cb');
+}
+// Respira (se estira un poco desde los pies) y se balancea
+function setPj(id, t, ph = 0, ...extra) {
+  S(id, { sy: 1 + .014 * Math.sin(TAU * .7 * t + ph), r: .8 * Math.sin(TAU * .35 * t + ph) }, ...extra);
+  const q = M(...extra), pz = pisoDe(extra);
+  S(id + '_sh', pz ? { x: pz.x, y: pz.y, s: pz.s, o: q.o * .9 } : { x: q.x, o: q.o * .9 });
+}
+// Caminar por el aula (Nico, 12-dic): el personaje llega a su sitio andando desde otro punto, con pasos
+// (rebote y balanceo) y más pequeño cuando está al fondo. desde = { x, y, s } respecto a su sitio final:
+// y negativa y s < 1 = viene desde el fondo del aula. Se usa igual con setPj y setMaestro.
+function camina(t, t0, d, desde = {}, paso = 2.1) {
+  const p = eInOut(pr(t, t0, d)), anda = t > t0 && t < t0 + d, k = Math.sin(Math.PI * pr(t, t0, d));
+  const dx = (desde.x || 0) * (1 - p), dy = (desde.y || 0) * (1 - p), sc = lerp(desde.s ?? 1, 1, p);
+  const f = anda ? Math.sin(TAU * paso * (t - t0)) : 0;
+  return { x: dx, y: dy - (anda ? 16 * k * Math.abs(f) : 0), s: sc, r: 3.5 * k * f, piso: { x: dx, y: dy, s: sc } };
+}
+const pisoDe = extra => (extra.find(z => z && z.piso) || {}).piso;
+// Cambio de pose: la nueva entra con un pequeño rebote
+const poseOn = (t, t0, t1 = 1e9) => ({ o: t >= t0 && t < t1 ? 1 : 0, ...(t >= t0 ? { s: 1 + .07 * Math.exp(-7 * (t - t0)) * Math.cos(18 * (t - t0)) } : {}) });
+
+// ---------- Maestro (tu personaje) -------------------------------------
+const POSE = { saludo: .522, explica: .508, libro: .549, bienvenida: .665 }; // ancho/alto (las poses nuevas, en POSES2)
+function maestro(id, pose, x, feetY, h = 800) {
+  const r = POSE[pose] || POSES2['maestro_' + pose], w = h * r, c = (window.CARAS || {})[pose];
+  // Poses de frente: capas de boca (habla / abierta) y ojos cerrados encima, que siguen tu voz y parpadean
+  const capas = c ? ['boca_habla', 'boca_abierta', 'ojos_cerrados'].map(n => {
+    const m = PARCHES[n], fw = c.w * w;
+    return `<img id="${id}_${n}" src="personaje/${n}.png" style="position:absolute;left:${(c.x * w + m.x * fw).toFixed(1)}px;top:${(c.y * h + m.y * fw).toFixed(1)}px;width:${(m.w * fw).toFixed(1)}px;opacity:0">`;
+  }).join('') : '';
+  return O(id + '_sh', x, feetY, `<div style="width:${h * .42}px;height:${h * .055}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
+    O(id, x, feetY, `<div style="position:relative;width:${w}px;height:${h}px"><img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${w}px;display:block">${capas}</div>`, 'cb');
+}
+// Boca: DESACTIVADA (Nico, 12-dic: «todo bien excepto el movimiento de boca; si no se puede mejorar, quítalo»).
+// El avatar sigue la voz con el cuerpo (sube y se estira un poco al hablar) y parpadea. HABLA = true la reactiva.
+const HABLA = false;
+// Flota suavemente, se balancea y "habla" con la voz: abre la boca según la envolvente y parpadea cada ~3 s
+function setMaestro(id, t, ...extra) {
+  const v = voz();
+  const fl = 10 * Math.sin(TAU * .55 * t);
+  S(id, { y: -14 + fl - 7 * v, sy: 1 + .012 * v, r: 1.2 * Math.sin(TAU * .4 * t) }, ...extra);
+  const q = M(...extra), pz = pisoDe(extra);
+  S(id + '_sh', { x: pz ? pz.x : q.x, y: pz ? pz.y : 0, s: pz ? pz.s : 1, o: q.o * .9, sx: 1 - .1 * (fl + 10) / 20 });
+  const bh = G(id + '_boca_habla');
+  if (bh) {
+    // Boca más fina (12-dic): sílabas a ritmo irregular (~5 por segundo, nunca idénticas), fundido corto entre
+    // boca cerrada, entreabierta y abierta, y la abierta se estira según lo fuerte que hablas. En las pausas, cerrada.
+    const sil = Math.abs(Math.sin(Math.PI * (4.6 * GT + .35 * Math.sin(TAU * 1.3 * GT) + .2 * Math.sin(TAU * 2.9 * GT + 1))));
+    const lv = v < .08 ? 0 : v * (.45 + .55 * sil);
+    const ab = cl((lv - .58) / .1), ha = cl((lv - .16) / .08) * (1 - ab);
+    bh.style.opacity = HABLA ? ha.toFixed(3) : 0;
+    const ba = G(id + '_boca_abierta');
+    ba.style.opacity = HABLA ? ab.toFixed(3) : 0;
+    ba.style.transformOrigin = '50% 30%'; ba.style.transform = `scaleY(${(.86 + .22 * cl(v)).toFixed(3)})`;
+    const ph = [...id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 7 * .41, c = (GT + ph) % 3.3;
+    G(id + '_ojos_cerrados').style.opacity = c > 3.17 ? 1 : 0;
+  }
+}
+
+// ---------- Mascota Pizarrín --------------------------------------------
+function piz(id, w = 240) {
+  const h = w * 320 / 300, d = C.dark;
+  return `<svg width="${w}" height="${h}" viewBox="-40 -10 300 320">
+    <g id="${id}_legL"><line x1="78" y1="200" x2="74" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="64" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_legR"><line x1="142" y1="200" x2="146" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="156" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armL"><path d="M16 120 Q-6 142 -16 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="-17" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armR"><path d="M204 120 Q226 142 236 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="237" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <rect x="10" y="20" width="200" height="186" rx="18" fill="${C.gold}" stroke="${d}" stroke-width="7"/>
+    <rect x="27" y="37" width="166" height="152" rx="9" fill="${C.boardIn}" stroke="${d}" stroke-width="4"/>
+    <path d="M42 60 q8 -9 16 0 t16 0" fill="none" stroke="${C.cream}" stroke-opacity=".45" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M150 172 h26 M156 164 v16" fill="none" stroke="${C.cream}" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round"/>
+    <g id="${id}_eL"><ellipse cx="80" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pL" cx="80" cy="101" r="9.5" fill="${d}"/></g>
+    <g id="${id}_eR"><ellipse cx="140" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pR" cx="140" cy="101" r="9.5" fill="${d}"/></g>
+    <circle cx="60" cy="140" r="9" fill="${C.coral}" opacity=".65"/><circle cx="160" cy="140" r="9" fill="${C.coral}" opacity=".65"/>
+    <path id="${id}_m" d="M92 144 Q110 160 128 144" fill="none" stroke="${C.cream}" stroke-width="5.5" stroke-linecap="round"/>
+    <ellipse id="${id}_mo" cx="110" cy="150" rx="9" ry="11" fill="${d}" stroke="${C.cream}" stroke-width="4" opacity="0"/>
+    <rect x="28" y="200" width="164" height="11" rx="4" fill="${C.goldDark}" stroke="${d}" stroke-width="3.5"/>
+  </svg>`;
+}
+const PIZ_FEET = w => 140 * w / 300; // del centro de Pizarrín a sus pies
+function blinkV(t, ph = 0) { const c = ((t + ph) % 2.9); const dd = Math.abs(c - 2.75); return dd < .1 ? .12 + .88 * dd / .1 : 1; }
+function setPiz(id, t, o = {}) {
+  const { look = [0, 0], blink = blinkV(t, o.ph || 0), legL = 0, legR = 0, armL = 0, armR = 0, mouth = 1, wow = 0 } = o;
+  for (const s of ['L', 'R']) {
+    const cx = s === 'L' ? 80 : 140;
+    A(id + '_e' + s, cx, 98, { sy: blink });
+    const p = G(id + '_p' + s); p.setAttribute('transform', `translate(${look[0]} ${look[1]})`); p.setAttribute('r', 9.5 * (1 + .35 * wow));
+  }
+  A(id + '_legL', 78, 200, { r: legL }); A(id + '_legR', 142, 200, { r: legR });
+  A(id + '_armL', 16, 120, { r: armL }); A(id + '_armR', 204, 120, { r: armR });
+  G(id + '_m').setAttribute('d', `M92 144 Q110 ${144 + 16 * mouth} 128 144`);
+  G(id + '_m').setAttribute('opacity', wow > .5 ? 0 : 1); G(id + '_mo').setAttribute('opacity', wow > .5 ? 1 : 0);
+}
+const walk = (t, on) => on ? { legL: 22 * Math.sin(TAU * 2.4 * t), legR: -22 * Math.sin(TAU * 2.4 * t) } : {};
+const walkBob = (t, on) => on ? { y: -7 * Math.abs(Math.sin(TAU * 2.4 * t)) } : {};
+const pizShadow = (id, x, y, w) => O(id, x, y, `<div style="width:${w * .6}px;height:${w * .08}px;border-radius:50%;background:rgba(27,38,31,.4)"></div>`);
+
+// ---------- Alumnos (dibujados, genéricos) ------------------------------
+// style: 'corto' | 'coleta' | 'rizos'
+function child(id, { skin, shirt, hair, style, w = 380 }) {
+  const [sk, skD] = skin, d = C.dark, h = w * 560 / 400;
+  const back = style === 'coleta'
+    ? `<path d="M262 120 C350 96 376 214 334 296 C320 250 300 216 276 198 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+       <circle cx="288" cy="140" r="15" fill="${C.coral}" stroke="${d}" stroke-width="5"/>`
+    : style === 'rizos'
+    ? `<g fill="${hair}" stroke="${d}" stroke-width="6">${[[118, 150, 46], [150, 104, 50], [206, 86, 54], [262, 104, 50], [292, 154, 44], [100, 206, 34], [302, 210, 32]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
+    : '';
+  const front = style === 'corto'
+    ? `<path d="M104 214 C92 122 148 78 206 80 C274 82 314 128 298 214 C290 180 272 158 252 150 C240 172 196 172 178 148 C160 170 128 172 110 192 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+       <path d="M200 82 C214 60 236 58 246 70 C230 70 220 76 214 90 Z" fill="${hair}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/>`
+    : style === 'coleta'
+    ? `<path d="M104 220 C96 118 156 78 204 80 C266 82 308 124 298 220 C286 170 248 134 200 130 C160 138 124 170 104 220 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>`
+    : `<g fill="${hair}" stroke="${d}" stroke-width="5">${[[140, 128, 30], [178, 112, 32], [222, 112, 32], [262, 130, 30]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+  const eye = (s, cx) => `<g id="${id}_e${s}"><ellipse cx="${cx}" cy="214" rx="21" ry="23" fill="#FFFFFF" stroke="${d}" stroke-width="4"/>
+      <g id="${id}_i${s}"><circle cx="${cx}" cy="217" r="13" fill="${C.iris}"/><circle cx="${cx}" cy="217" r="7" fill="${d}"/><circle cx="${cx - 5}" cy="211" r="4.5" fill="#fff"/></g></g>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 400 560">
+    <path d="M176 290 L176 378 Q200 392 224 378 L224 290 Z" fill="${skD}" stroke="${d}" stroke-width="5"/>
+    <g id="${id}_body"><path d="M58 560 C56 434 96 386 176 372 Q200 398 224 372 C304 386 344 434 342 560 Z" fill="${shirt}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M176 372 L200 412 L224 372" fill="none" stroke="${d}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M120 470 Q128 520 120 560 M280 470 Q272 520 280 560" fill="none" stroke="${d}" stroke-width="4" opacity=".5"/></g>
+    <g id="${id}_head">
+      ${back}
+      <ellipse cx="106" cy="224" rx="19" ry="27" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <ellipse cx="294" cy="224" rx="19" ry="27" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <path d="M200 96 C270 96 298 150 296 216 C294 290 252 330 200 330 C148 330 106 290 104 216 C102 150 130 96 200 96 Z" fill="${sk}" stroke="${d}" stroke-width="6"/>
+      ${front}
+      <g id="${id}_brL"><path d="M146 172 Q168 160 190 170" fill="none" stroke="${d}" stroke-width="8" stroke-linecap="round"/></g>
+      <g id="${id}_brR"><path d="M210 170 Q232 160 254 172" fill="none" stroke="${d}" stroke-width="8" stroke-linecap="round"/></g>
+      ${eye('L', 168)}${eye('R', 232)}
+      <path d="M200 232 Q190 256 206 258" fill="none" stroke="${skD}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="140" cy="262" r="14" fill="${C.coral}" opacity=".45"/><circle cx="260" cy="262" r="14" fill="${C.coral}" opacity=".45"/>
+      <path id="${id}_m" d="M178 282 Q200 300 222 282" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round"/>
+      <path id="${id}_mo" d="M174 278 Q200 318 226 278 Z" fill="${d}" stroke="${d}" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+    </g>
+  </svg>`;
+}
+// look=[dx,dy] (píxeles del iris), tilt (grados), smile (-1 triste … 1 contento), open (boca abierta), brow (subir cejas), frown (ceño)
+function setChild(id, t, { look = [0, 0], tilt = 0, smile = .6, open = 0, brow = 0, frown = 0, ph = 0 } = {}) {
+  A(id + '_head', 200, 340, { r: tilt });
+  for (const [s, cx] of [['L', 168], ['R', 232]]) {
+    A(id + '_e' + s, cx, 214, { sy: blinkV(t, ph) });
+    G(id + '_i' + s).setAttribute('transform', `translate(${look[0]} ${look[1]})`);
+  }
+  A(id + '_brL', 168, 168, { y: -brow, r: frown * 12 });
+  A(id + '_brR', 232, 168, { y: -brow, r: -frown * 12 });
+  G(id + '_m').setAttribute('d', `M178 ${284 - 4 * smile} Q200 ${284 + 18 * smile} 222 ${284 - 4 * smile}`);
+  G(id + '_m').setAttribute('opacity', open > .5 ? 0 : 1);
+  G(id + '_mo').setAttribute('opacity', open > .5 ? 1 : 0);
+}
+// Pupitre visto de frente, con una hoja encima (en perspectiva) y las manos del alumno
+function pupitre(id, { skin, shirt, grade = null, w = 440 }) {
+  const d = C.dark, [sk] = skin, h = w * 250 / 440;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 440 250">
+    <rect x="34" y="90" width="22" height="160" fill="${C.woodDark}" stroke="${d}" stroke-width="5"/>
+    <rect x="384" y="90" width="22" height="160" fill="${C.woodDark}" stroke="${d}" stroke-width="5"/>
+    <rect x="14" y="86" width="412" height="60" rx="6" fill="${C.wood}" stroke="${d}" stroke-width="6"/>
+    <path d="M40 0 H400 L430 90 H10 Z" fill="${C.gold}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+    <g id="${id}_paper"><g id="${id}_pf">
+      <path d="M150 14 H290 L304 80 H136 Z" fill="${C.cream}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/>
+      <g id="${id}_lines">${[34, 48, 62].map((y, i) => `<path d="M${156 - i * 2} ${y} H${[240, 270, 255][i]}" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>
+      ${grade !== null ? `<g id="${id}_g"><ellipse id="${id}_glow" cx="270" cy="36" rx="34" ry="22" fill="${C.yellow}" opacity="0"/>
+        <ellipse cx="270" cy="36" rx="22" ry="16" fill="${C.cream}" stroke="${C.red}" stroke-width="4.5"/>
+        <text x="270" y="45" text-anchor="middle" font-family="Lora" font-weight="700" font-size="26" fill="${C.red}" transform="scale(1 .8)" style="transform-box:fill-box;transform-origin:center">${grade}</text></g>` : ''}
+    </g>
+    <path id="${id}_pb" d="M150 14 H290 L304 80 H136 Z" fill="#DCD3BC" stroke="${d}" stroke-width="4" stroke-linejoin="round" opacity="0"/></g>
+    <g id="${id}_hands">
+      <path d="M90 -30 Q96 30 128 58" fill="none" stroke="${d}" stroke-width="46" stroke-linecap="round"/>
+      <path d="M90 -30 Q96 30 128 58" fill="none" stroke="${shirt}" stroke-width="36" stroke-linecap="round"/>
+      <ellipse cx="136" cy="62" rx="24" ry="17" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <path d="M350 -30 Q344 30 312 58" fill="none" stroke="${d}" stroke-width="46" stroke-linecap="round"/>
+      <path d="M350 -30 Q344 30 312 58" fill="none" stroke="${shirt}" stroke-width="36" stroke-linecap="round"/>
+      <ellipse cx="304" cy="62" rx="24" ry="17" fill="${sk}" stroke="${d}" stroke-width="5"/>
+    </g>
+  </svg>`;
+}
+
+// ---------- Hojas, bocadillos y piezas --------------------------------
+function sheet(id, { grade = null, comment = false, w = 300 } = {}) {
+  const h = w * 390 / 300;
+  const lines = grade !== null ? [[105, 150], [145, 140], [200, 258], [240, 236], [280, 258], [320, 200]]
+              : comment ? [[105, 170], [145, 180], [190, 250]]
+              : [[105, 250], [145, 230], [185, 258], [225, 210]];
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 300 390">
+    <rect x="6" y="6" width="288" height="378" rx="22" fill="${C.cream}" stroke="${C.dark}" stroke-width="7"/>
+    <path d="M6 30 Q6 6 30 6 H270 Q294 6 294 30 V60 H6 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="7" stroke-linejoin="round"/>
+    <g id="${id}_lines">${lines.map(([y, x2]) => `<line x1="36" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.line}" stroke-width="10" stroke-linecap="round"/>`).join('')}</g>`;
+  if (grade !== null) s += `<g id="${id}_g"><circle cx="222" cy="128" r="50" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/>
+    <text x="222" y="150" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">${grade}</text></g>`;
+  if (comment) s += `<g id="${id}_bub">${bubbleIcon(198, 92, 1)}</g>
+    <clipPath id="${id}_cp"><rect id="${id}_cr" x="20" y="215" width="0" height="160"/></clipPath>
+    <g clip-path="url(#${id}_cp)">
+      <text x="36" y="262" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">¡Buen inicio!</text>
+      <text x="36" y="306" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">Revisa el final</text>
+      <path d="M36 332 Q 120 346 250 328" fill="none" stroke="${C.mint}" stroke-width="7" stroke-linecap="round"/>
+    </g>`;
+  return s + `</svg>`;
+}
+function bubbleIcon(x, y, k = 1, fill = C.mint) {
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="M14 0 H82 Q96 0 96 14 V54 Q96 68 82 68 H40 L20 88 L22 68 H14 Q0 68 0 54 V14 Q0 0 14 0 Z" fill="${fill}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="28" cy="34" r="6" fill="${C.dark}"/><circle cx="48" cy="34" r="6" fill="${C.dark}"/><circle cx="68" cy="34" r="6" fill="${C.dark}"/></g>`;
+}
+const star = (col = C.yellow, k = 1) => `<svg width="${60 * k}" height="${60 * k}" viewBox="-30 -30 60 60"><path d="M0 -26 L7 -8 L26 -8 L11 4 L17 23 L0 12 L-17 23 L-11 4 L-26 -8 L-7 -8 Z" fill="${col}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const gradeBadge = (n, size = 116) => `<svg width="${size}" height="${size}" viewBox="0 0 116 116"><circle cx="58" cy="58" r="52" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/><text x="58" y="80" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">${n}</text></svg>`;
+const sparkle = (col = C.yellow, k = 1) => `<svg width="${50 * k}" height="${50 * k}" viewBox="-25 -25 50 50"><path d="M0 -22 Q4 -4 22 0 Q4 4 0 22 Q-4 4 -22 0 Q-4 -4 0 -22 Z" fill="${col}" stroke="${C.dark}" stroke-width="3"/></svg>`;
+const chalkBox = id => `<svg width="56" height="56" viewBox="0 0 56 56"><rect x="5" y="5" width="46" height="46" rx="6" fill="none" stroke="${C.cream}" stroke-width="5" opacity=".9"/>
+  <path id="${id}" class="dp" pathLength="1" d="M12 29 L24 41 L50 8" stroke="${C.yellow}" stroke-width="8"/></svg>`;
+const pen = () => `<svg width="70" height="250" viewBox="0 0 70 250"><g transform="rotate(28 35 125)">
+  <rect x="22" y="10" width="28" height="180" rx="12" fill="${C.blue}" stroke="${C.dark}" stroke-width="6"/>
+  <rect x="22" y="60" width="28" height="22" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/>
+  <path d="M22 188 L36 236 L50 188 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="36" cy="232" r="4" fill="${C.dark}"/></g></svg>`;
+// =====================================================================
+//  ESCENAS — una por frase del guion (texto literal; guion aprobado el 15-dic, voz del 18-dic)
+// =====================================================================
+const ESC = [];
+const HOOK = .2;    // el boletín cae nada más empezar (golpe del gancho)
+
+// Escenas 3D de Blender (blender/*.webm): se colocan en el fotograma exacto y la captura espera a que estén listos
+const video3d = (id, src) => `<video id="${id}" class="v3d" src="${src}" muted playsinline preload="auto"></video>`;
+function setVideo(id, tc) {
+  const v = G(id); if (!v || v.readyState < 1) return;
+  const tt = cl(tc, 0, (v.duration || 4) - .02);
+  if (Math.abs(v.currentTime - tt) > .004) { v._pend = new Promise(r => v.addEventListener('seeked', r, { once: true })); v.currentTime = tt; }
+}
+const clipMap = (g, g0, c0, g1, c1) => g < g1 ? lerp(c0, c1, cl((g - g0) / Math.max(.01, g1 - g0))) : c1 + (g - g1);
+const CORTAS = 38 / 30;   // cortas.webm: cae el segundo bocadillo, antes de llegar al boletín
+const escena = id => ESC.find(e => e.id === id);
+window.esperaFrame = () => Promise.all([...document.querySelectorAll('video')].map(v => v._pend || 1))
+  .then(() => { document.querySelectorAll('video').forEach(v => v._pend = null); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+
+// ---------- Tiza (aprobada el 13-dic): trazos que se dibujan con stroke-dashoffset y la tiza en la punta ----------
+const FILTRO_TIZA = `<filter id="tiza" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="9" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.75" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>`;
+const TIZA_PIEZA = id => `<g id="${id}" opacity="0"><rect x="-11" y="-46" width="22" height="58" rx="6" fill="#F7F1E2" stroke="${C.dark}" stroke-width="3"/><rect x="-11" y="-46" width="22" height="14" rx="5" fill="#E6DCC4"/></g>`;
+function trazos(gid, lista) {   // lista: [inicio, fin, d, color]
+  const g = G(gid);
+  return lista.map(([a, b, d, col]) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); if (col) p.setAttribute('stroke', col);
+    g.appendChild(p); const L = p.getTotalLength(); p.style.strokeDasharray = `${L + 2} ${L + 2}`; p.style.strokeDashoffset = L + 2; return { a, b, p, L }; });
+}
+function dibujaTrazos(P, t) {
+  let tip = null;
+  for (const q of P) { const f = cl((t - q.a) / (q.b - q.a)); q.p.style.strokeDashoffset = (q.L + 2) * (1 - f);
+    if (t >= q.a && t < q.b + .04) { const pt = q.p.getPointAtLength(q.L * f); tip = [pt.x, pt.y]; } }
+  return tip;
+}
+
+
+// ---------- Piezas propias de este reel ----------
+// Bocadillo de diálogo con texto (cola hacia abajo a la izquierda o a la derecha)
+const dice = (txt, col, w, lado = 'izq', fs = 54) => `<div style="position:relative;width:${w}px;box-sizing:border-box;padding:26px 34px 30px;background:${col};border:6px solid ${C.dark};border-radius:38px;box-shadow:0 10px 0 ${C.dark};
+    font-family:Lora;font-weight:700;font-size:${fs}px;line-height:1.12;color:${C.dark};text-align:center">${txt}
+    <svg style="position:absolute;${lado === 'izq' ? 'left:70px' : 'right:70px'};bottom:-58px" width="70" height="64" viewBox="0 0 70 64"><path d="${lado === 'izq' ? 'M6 0 L14 58 L58 0' : 'M64 0 L56 58 L12 0'}" fill="${col}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/><path d="M2 0 H68" stroke="${col}" stroke-width="9"/></svg></div>`;
+// Nube de enfado (garabato coral que se dibuja)
+const enfado = id => `<svg width="300" height="220" viewBox="0 0 300 220"><path id="${id}" class="dp" pathLength="1" d="M40 150 c-40 -10 -30 -70 10 -70 c0 -50 70 -60 90 -25 c20 -40 100 -30 100 20 c40 0 50 60 10 75 c10 40 -60 50 -80 20 c-20 30 -90 30 -100 -5 c-30 0 -40 -20 -30 -15 M90 120 l30 -30 l20 30 l30 -30 l20 30" stroke="${C.coral}" stroke-width="15"/></svg>`;
+// Número en círculo para los carteles de las preguntas
+const num = (n, col) => `<svg width="96" height="96" viewBox="0 0 96 96" style="flex:none"><circle cx="48" cy="48" r="42" fill="${col}" stroke="${C.dark}" stroke-width="6"/><text x="48" y="66" text-anchor="middle" font-family="Lora" font-weight="700" font-size="52" fill="${C.dark}">${n}</text></svg>`;
+const cartel = (n, txt, col) => `<div style="width:780px;box-sizing:border-box;display:flex;align-items:center;gap:26px;padding:22px 30px;background:${C.cream};border:6px solid ${C.dark};border-radius:30px;box-shadow:0 10px 0 ${C.dark}">
+    ${num(n, col)}<div style="font-family:Lora;font-weight:700;font-size:50px;line-height:1.1;color:${C.dark};text-align:left">${txt}</div></div>`;
+
+// ---------- Three.js: base común (colores de la marca bien, sombras suaves y lienzo que se puede capturar) ----------
+function tres(cvId, { exp = 1.0 } = {}) {
+  const T3 = THREE; T3.ColorManagement.legacyMode = false;
+  const R = new T3.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920); R.setPixelRatio(1);
+  R.outputEncoding = T3.sRGBEncoding; R.toneMapping = T3.ACESFilmicToneMapping; R.toneMappingExposure = exp;
+  R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap;
+  G(cvId).appendChild(R.domElement);
+  const S3 = new T3.Scene(); S3.background = new T3.Color(C.bg);
+  const cam = new T3.PerspectiveCamera(34, 1080 / 1920, .1, 100);
+  S3.add(new T3.HemisphereLight('#FFF4E0', '#2D3E36', .8));
+  const sol = new T3.DirectionalLight('#FFE9C8', 1.35); sol.position.set(-4, 9, 7); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  Object.assign(sol.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); S3.add(sol);
+  const rec = new T3.DirectionalLight('#BFE0FF', .45); rec.position.set(5, 3, -4); S3.add(rec);
+  const suelo = new T3.Mesh(new T3.CircleGeometry(6, 72), m3('#3A5045', .92)); suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; S3.add(suelo);
+  return { T3, R, S3, cam };
+}
+function m3(c, r = .5, mt = 0, e) { return new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: mt, ...(e ? { emissive: e, emissiveIntensity: 0 } : {}) }); }
+function caja3(w, h, d, c, r = .45) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m3(c, r)); o.castShadow = o.receiveShadow = true;
+  const ed = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), new THREE.LineBasicMaterial({ color: C.dark })); o.add(ed); return o; }
+function pantalla(q, x, y, z) { const v = new THREE.Vector3(x, y, z).project(q.cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; }
+
+// 1 · GANCHO / PORTADA: «Tu hijo llega con las notas. Y con cara larga.» ----------------------------------------
+ESC.push({
+  id: 's1_gancho', cola: .4,
+  frase: 'Tu hijo llega con las notas. Y con cara larga.',
+  claves: { hijo: 'hijo', notas: 'notas', cara: 'cara larga' },
+  // Portada: «LLEGAN LAS NOTAS» gigante (orden de Nico: mínimo 160 px). La frase completa la dice la voz.
+  html: () => fondo('s1_f', 'escritorio_casa', { blur: 3 }) +
+    pj('s1_n', 'nino_triste', 790, 1660, 470) +
+    O('s1_bol', 430, 1440, sheet('s1_s', { grade: '7', w: 190 })) +
+    pizShadow('s1_ps', 150, 1665, 160) + O('s1_piz', 150, 1665 - PIZ_FEET(160), piz('s1_p', 160)) +
+    O('s1_label', 540, 214, 'LA PIZARRA DE NICO', 'label') +
+    O('s1_card', 540, 735, portada(['LLEGAN', 'LAS', hl('s1_h', 'NOTAS')]), 'portada') +
+    O('s1_pill', 540, 1118, 'y con cara larga', 'pill', `background:${C.coral};color:${C.dark};font-size:40px`),
+  draw(t, D, K) {
+    drawFondo('s1_f', t, GT);
+    S('s1_label', sway(t, 1, .5));
+    S('s1_card', breathe(t, .008, .6), sway(t, .3, .35, 1), shake(t, K.notas, 2.5, .5));
+    HL('s1_h', t, K.notas, C.coral, .12);
+    // el boletín cae con un golpe nada más empezar (gancho) y tiembla al decir «notas»
+    S('s1_bol', { r: -8 }, t < HOOK ? { o: 0 } : E(t, HOOK, 'drop', .45), shake(t, K.notas, 6, .5), bob(t, 3, .7));
+    // el niño se encoge al decir «cara larga»
+    setPj('s1_n', t, 0, { sy: t > K.cara ? 1 - .05 * Math.exp(-5 * (t - K.cara)) - .02 : 1 }, { r: -2 + 1.5 * Math.sin(TAU * .3 * t) });
+    S('s1_pill', E(t, K.cara - .05, 'pop', .45), bob(t, 3, .8));
+    setPiz('s1_p', t, { look: [8, -2], wow: t > HOOK && t < HOOK + .7 ? 1 : 0, mouth: t > K.cara ? -.6 : .6, armL: t > HOOK && t < HOOK + .7 ? 140 : 10, ph: .8 });
+    S('s1_piz', bob(t, 3, .6), hop(t, HOOK + .05, 26, .35));
+  }
+});
+
+// 2 · NOTABLE EN MATES Y ESPERABA MÁS (Three.js 1: la barra de la nota y la que esperaba, más alta) ----------------
+ESC.push({
+  id: 's2_notable', cola: .4,
+  frase: 'Quizá es un notable en mates, y esperaba más.',
+  claves: { notable: 'notable', mates: 'mates', esperaba: 'esperaba', mas: 'más' },
+  html: () => `<div id="s2_cv" style="position:absolute;inset:0;background:${C.bg}"></div>` +
+    `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(${C.bg} 55%, rgba(45,62,54,0))"></div>` +
+    kw('s2_k', 540, 300, 'Notable', C.yellow, 130) +
+    O('s2_mates', 540, 445, 'en mates', 'pill', `background:${C.blue};font-size:40px`) +
+    O('s2_esp', 0, 0, 'esperaba más', 'pill', `background:${C.mint};font-size:38px`) +
+    pizShadow('s2_ps', 170, 1655, 170) + O('s2_piz', 170, 1655 - PIZ_FEET(170), piz('s2_p', 170)),
+  init() {
+    const q = tres('s2_cv'), T3 = q.T3;
+    // peana
+    const peana = caja3(4.2, .3, 2.0, C.gold, .55); peana.position.y = .15; q.S3.add(peana);
+    // barra de la nota (dorada, maciza) y barra de lo que esperaba (menta, de cristal)
+    const nota = caja3(1.2, 1, 1.2, C.yellow, .4); q.S3.add(nota);
+    const vid = m3(C.mint, .2); vid.transparent = true; vid.opacity = .42; vid.depthWrite = false;
+    const esp = new T3.Mesh(new T3.BoxGeometry(1.2, 1, 1.2), vid); esp.add(new T3.LineSegments(new T3.EdgesGeometry(esp.geometry), new T3.LineBasicMaterial({ color: C.cream })));
+    q.S3.add(esp);
+    // flecha hacia arriba encima de lo que esperaba
+    const fl = new T3.Group(); const pal = new T3.Mesh(new T3.CylinderGeometry(.13, .13, .8, 24), m3(C.coral, .4)); pal.position.y = .4;
+    const pun = new T3.Mesh(new T3.ConeGeometry(.34, .55, 32), m3(C.coral, .4)); pun.position.y = 1.05; fl.add(pal, pun); fl.children.forEach(o => o.castShadow = true); q.S3.add(fl);
+    // el boletín al lado (cartulina con el sello)
+    const bol = new T3.Group(); const hoja = caja3(1.3, 1.75, .06, C.cream, .8); bol.add(hoja);
+    const cab = caja3(1.3, .28, .07, C.gold, .6); cab.position.y = .74; bol.add(cab);
+    for (let i = 0; i < 4; i++) { const l = new T3.Mesh(new T3.BoxGeometry([.7, .55, .75, .5][i], .06, .02), m3(C.line, .8)); l.position.set(-.6 + [.7, .55, .75, .5][i] / 2 + .1, .35 - i * .26, .04); bol.add(l); }
+    const anillo = new T3.Mesh(new T3.TorusGeometry(.2, .045, 16, 48), m3(C.red, .4)); anillo.position.set(.35, .25, .06); bol.add(anillo);
+    bol.position.set(0, 2.2, -1.6); q.S3.add(bol);
+    this.r3 = { ...q, nota, esp, fl, bol, anillo };
+  },
+  draw(t, D, K) {
+    const q = this.r3; if (!q) return;
+    const hN = .1 + 2.0 * eBack(pr(t, K.notable - .35, .55)), hE = .1 + 3.2 * eBack(pr(t, K.esperaba - .15, .7));
+    q.nota.scale.y = hN; q.nota.position.set(-.85, .3 + hN / 2, 0);
+    q.esp.scale.y = hE; q.esp.position.set(.85, .3 + hE / 2, 0); q.esp.visible = t > K.esperaba - .15;
+    const fp = eBack(pr(t, K.mas - .1, .45));
+    q.fl.position.set(.85, .3 + hE + .15 + .18 * Math.sin(TAU * 1.4 * t), 0); q.fl.scale.setScalar(Math.max(.001, fp));
+    q.bol.position.y = 2.6 + .12 * Math.sin(TAU * .5 * t); q.bol.rotation.y = .3 * Math.sin(TAU * .25 * t); q.bol.rotation.z = .05 * Math.sin(TAU * .4 * t);
+    q.bol.scale.setScalar(Math.max(.001, eBack(pr(t, .05, .5))) * (1 - .45 * eInOut(pr(t, K.notable - .3, .5))));
+    q.bol.position.x = lerp(0, -2.05, eInOut(pr(t, K.notable - .3, .5))); q.bol.position.y += lerp(0, -1.15, eInOut(pr(t, K.notable - .3, .5))); q.bol.position.z = lerp(-1.6, .2, eInOut(pr(t, K.notable - .3, .5)));
+    q.anillo.scale.setScalar(1 + .3 * Math.sin(Math.PI * pr(t, K.notable, .4)));
+    q.cam.position.set(2.4 * Math.sin(TAU * .045 * t + .5), 3.6, 17.5 - 1.2 * eInOut(pr(t, 0, D))); q.cam.lookAt(0, 2.5, 0); q.cam.updateProjectionMatrix();
+    q.R.render(q.S3, q.cam);
+    KW('s2_k', t, K.notable, C.yellow, sway(t, 1.2, .6));
+    S('s2_mates', E(t, K.mates - .1, 'down', .45), bob(t, 3, .8));
+    const [px, py] = pantalla(q, .85, .3 + hE + 1.7, 0);
+    S('s2_esp', { x: cl(px, 250, 830), y: Math.max(730, py - 40) }, E(t, K.esperaba, 'pop', .45), bob(t, 4, .9));
+    setPiz('s2_p', t, { look: [7, -9], wow: t > K.mas && t < K.mas + .9 ? 1 : 0, armR: t > K.esperaba ? -130 : -20, ph: .9 });
+    S('s2_piz', E(t, .2, 'up', .5), bob(t, 4, .9), hop(t, K.mas, 34, .4));
+    S('s2_ps', { o: pr(t, .2, .3) });
+  }
+});
+
+// 3 · TÚ DICES: «MUY BIEN». O: «¿Y POR QUÉ NO UN SOBRESALIENTE?» ----------------------------------------------------
+ESC.push({
+  id: 's3_frases', cola: .4,
+  frase: 'Tú dices: «Muy bien». O: «¿Y por qué no un sobresaliente?».',
+  claves: { tu: 'Tú', muy: 'Muy bien', o: 'O:', porque: 'por qué', sobre: 'sobresaliente' },
+  html: () => fondo('s3_f', 'escritorio_casa', { blur: 7 }) +
+    maestro('s3_m1', 'explica', 330, 1650, 760) + maestro('s3_m2', 'senala', 330, 1650, 760) +
+    pj('s3_n1', 'nino_mira', 840, 1650, 520) + pj('s3_n2', 'nino_triste', 840, 1650, 440) +
+    O('s3_b1', 430, 470, dice('«Muy bien»', C.mint, 560)) +
+    O('s3_b2', 560, 830, dice('«¿Y por qué no<br>un sobresaliente?»', C.coral, 820, 'izq', 58)) +
+    O('s3_tu', 160, 300, 'Tú dices', 'pill', `background:${C.gold};font-size:38px`),
+  draw(t, D, K) {
+    drawFondo('s3_f', t, GT);
+    const cambia = K.o - .1;
+    setMaestro('s3_m1', t, camina(t, 0, .8, { x: -360 }), poseOn(t, 0, cambia));
+    setMaestro('s3_m2', t, poseOn(t, cambia), pulse(t, K.sobre, .04, .4));
+    S('s3_tu', E(t, K.tu, 'left', .45), bob(t, 3, .7), { x: 40 });
+    S('s3_b1', E(t, K.muy - .05, 'pop', .5), bob(t, 5, .8), sway(t, 1.5, .6), t > cambia ? { s: 1 - .18 * eOut(pr(t, cambia, .3)), o: 1 - .35 * pr(t, cambia, .3) } : {});
+    S('s3_b2', E(t, K.porque - .25, 'pop', .5), bob(t, 5, .8, 1), shake(t, K.sobre, 4, .5));
+    // el niño mira al oír «muy bien» y se viene abajo con «sobresaliente»
+    const baja = K.sobre + .15;
+    setPj('s3_n1', t, 0, E(t, .1, 'right', .5), poseOn(t, 0, baja), hop(t, K.muy + .1, 14, .3));
+    setPj('s3_n2', t, 1, poseOn(t, baja), { sy: t > baja ? 1 - .06 * Math.exp(-6 * (t - baja)) : 1 });
+  }
+});
+
+// 4 · LAS DOS FRASES SE QUEDAN CORTAS (Blender: los dos bocadillos caen antes de llegar al boletín) ---------------
+ESC.push({
+  id: 's4_cortas', cola: .4,
+  frase: 'Las dos frases se quedan cortas.',
+  claves: { dos: 'dos frases', quedan: 'se quedan', cortas: 'cortas' },
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}"><div style="position:absolute;inset:0;transform:translateY(120px)">${video3d('s4_v', 'blender/cortas.webm')}</div></div>` +
+    O('s4_pill', 540, 300, 'las dos frases', 'pill', `background:${C.gold};font-size:40px`) +
+    O('s4_k', 540, 470, `<div style="font-family:Lora;font-weight:700;font-size:118px;line-height:1.02;color:${C.coral};text-align:center;text-transform:uppercase;text-shadow:0 6px 0 ${C.dark};white-space:nowrap">Se quedan<br>cortas</div>`) +
+    pizShadow('s4_ps', 860, 1665, 160) + O('s4_piz', 860, 1665 - PIZ_FEET(160), piz('s4_p', 160)),
+  draw(t, D, K) {
+    const s = escena('s4_cortas');
+    setVideo('s4_v', clipMap(GT, s.T0, 0, s.T0 + K.cortas, CORTAS));
+    S('s4_pill', E(t, K.dos - .1, 'down', .45), bob(t, 3, .8));
+    S('s4_k', E(t, K.quedan - .05, 'pop', .5), sway(t, 1.2, .6), pulse(t, K.cortas, .12, .4));
+    setPiz('s4_p', t, { look: [-8, 0], wow: t > K.cortas && t < K.cortas + .8 ? 1 : 0, mouth: t > K.cortas ? -.6 : .6, ph: 2.1 });
+    S('s4_piz', E(t, .2, 'up', .5), bob(t, 4, .9), shake(t, K.cortas + .1, 6, .5));
+    S('s4_ps', { o: pr(t, .2, .3) });
+  }
+});
+
+// 5 · PRIMERO, DEJA QUE SE ENFADE. ES NORMAL. ---------------------------------------------------------------------
+ESC.push({
+  id: 's5_enfade', cola: .4,
+  frase: 'Primero, deja que se enfade. Es normal.',
+  claves: { primero: 'Primero', deja: 'deja', enfade: 'enfade', normal: 'normal' },
+  html: () => fondo('s5_f', 'rincon_lectura', { blur: 4 }) +
+    maestro('s5_m', 'agachado', 280, 1660, 600) +
+    pj('s5_n', 'nino_triste', 760, 1640, 500) +
+    O('s5_nube', 760, 1010, enfado('s5_en')) +
+    O('s5_pill', 540, 300, 'deja que se enfade', 'pill', `background:${C.coral};font-size:42px`) +
+    kw('s5_k', 540, 450, 'Es normal', C.mint, 116) +
+    O('s5_ok', 860, 450, chalkBox('s5_okp'), '', 'transform:translate(-50%,-50%) scale(1.5)') +
+    pizShadow('s5_ps', 520, 1690, 150) + O('s5_piz', 520, 1690 - PIZ_FEET(150), piz('s5_p', 150)),
+  draw(t, D, K) {
+    drawFondo('s5_f', t, GT);
+    setMaestro('s5_m', t, E(t, .02, 'left', .5));
+    setPj('s5_n', t, 0, E(t, .05, 'right', .45), shake(t, K.enfade, 7, .7), hop(t, K.enfade + .05, 16, .25), hop(t, K.enfade + .35, 12, .25));
+    const calma = K.normal + .3;
+    S('s5_nube', E(t, K.enfade - .2, 'pop', .4), shake(t, K.enfade, 8, .9), { o: 1 - .7 * pr(t, calma, .6), s: 1 - .3 * pr(t, calma, .6) });
+    drawP('s5_en', eOut(pr(t, K.enfade - .15, .5)));
+    S('s5_pill', E(t, K.deja - .1, 'down', .45), bob(t, 3, .8));
+    KW('s5_k', t, K.normal - .05, C.mint, sway(t, 1.2, .6));
+    S('s5_ok', E(t, K.normal + .1, 'pop', .4)); drawP('s5_okp', eOut(pr(t, K.normal + .2, .35)));
+    setPiz('s5_p', t, { look: [8, -4], mouth: t > K.normal ? 1 : .2, armL: t > K.normal ? 90 : 0, ph: 1.9 });
+    S('s5_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, K.normal, 26, .3));
+    S('s5_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 6 · DILE: «CUÉNTAME QUÉ HA PASADO». (el niño se acerca y se relaja al contarlo) ------------------------------------
+ESC.push({
+  id: 's6_cuentame', cola: .4,
+  frase: 'Dile: «Cuéntame qué ha pasado».',
+  claves: { dile: 'Dile', cuentame: 'Cuéntame', pasado: 'pasado' },
+  html: () => fondo('s6_f', 'pasillo', { blur: 5 }) +
+    maestro('s6_m', 'bienvenida', 330, 1660, 720) +
+    pj('s6_n1', 'nino_mira', 820, 1660, 500) + pj('s6_n2', 'nino_feliz', 820, 1660, 470) +
+    O('s6_b', 520, 560, dice('«Cuéntame<br>qué ha pasado»', C.cream, 760, 'izq', 70)) +
+    O('s6_r', 860, 1000, `<svg width="160" height="140" viewBox="-6 -6 108 100">${bubbleIcon(0, 0, 1, C.mint)}</svg>`) +
+    [0, 1, 2].map(i => O('s6_c' + i, [680, 960, 740][i], [1090, 1150, 1240][i], `<svg width="70" height="64" viewBox="0 0 70 64"><path d="M35 58 C-10 30 8 -8 35 16 C62 -8 80 30 35 58 Z" fill="${C.coral}" stroke="${C.dark}" stroke-width="5"/></svg>`)).join(''),
+  draw(t, D, K) {
+    drawFondo('s6_f', t, GT);
+    setMaestro('s6_m', t, E(t, .02, 'left', .5), pulse(t, K.cuentame, .04, .4));
+    S('s6_b', E(t, K.cuentame - .15, 'pop', .5), bob(t, 5, .8), sway(t, 1, .6));
+    const rel = K.pasado + .1;
+    setPj('s6_n1', t, 0, camina(t, 0, .9, { x: 360, y: -60, s: .85 }), poseOn(t, 0, rel));
+    setPj('s6_n2', t, 1, poseOn(t, rel), hop(t, rel, 18, .35));
+    S('s6_r', E(t, rel + .05, 'pop', .45), bob(t, 5, .9));
+    [0, 1, 2].forEach(i => S('s6_c' + i, E(t, rel + .15 + i * .12, 'pop', .45), { y: -40 * pr(t, rel + .15 + i * .12, 1.5) }, sway(t, 8, .8, i)));
+  }
+});
+
+// 7 · DESPUÉS, TRES PREGUNTAS (pizarra con tiza y tres carteles que caen uno a uno) -----------------------------------
+ESC.push({
+  id: 's7_preguntas', cola: .4,
+  frase: 'Después, tres preguntas. ¿Qué quieres conseguir? ¿Qué se te da ya bien? ¿Qué vas a probar esta semana?',
+  claves: { tres: 'tres', preguntas: 'preguntas', q1: 'conseguir', q2: 'ya bien', q3: 'probar' },
+  html: () => `<div id="s7_tab" style="position:absolute;inset:0;transform-origin:540px 860px"><div style="position:absolute;inset:-40px;background:url(assets/pizarra.jpg) center/cover"></div>
+    <svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${FILTRO_TIZA}<clipPath id="s7_clip"><rect id="s7_clipR" x="0" y="200" width="0" height="200"/></clipPath></defs>
+      <g filter="url(#tiza)" clip-path="url(#s7_clip)"><text x="540" y="345" text-anchor="middle" font-family="Lora" font-weight="700" font-size="112" fill="${C.cream}">tres preguntas</text></g>
+      <g id="s7_dib" filter="url(#tiza)" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></g>
+      ${TIZA_PIEZA('s7_tz')}</svg>
+    ${O('s7_c1', 540, 590, cartel(1, '¿Qué quieres conseguir?', C.mint))}
+    ${O('s7_c2', 540, 850, cartel(2, '¿Qué se te da ya bien?', C.yellow))}
+    ${O('s7_c3', 540, 1110, cartel(3, '¿Qué vas a probar esta semana?', C.blue))}</div>` +
+    maestro('s7_m', 'senala', 900, 2240, 560) +
+    pizShadow('s7_ps', 170, 1650, 180) + O('s7_piz', 170, 1650 - PIZ_FEET(180), piz('s7_p', 180)),
+  init() {
+    const K = this.K;
+    this.tx = [Math.max(.15, K.tres - .3), K.preguntas + .45];
+    // subrayado de tiza bajo el título y una marca de tiza junto a cada cartel al caer
+    this.P = trazos('s7_dib', [[this.tx[1], this.tx[1] + .35, 'M200 385 C380 372 700 372 880 388', C.yellow],
+      ...[1, 2, 3].map(i => { const a = K['q' + i] + .55, y = [590, 850, 1110][i - 1] + 120; return [a, a + .3, `M190 ${y} C380 ${y + 10} 700 ${y - 6} 890 ${y + 4}`, [C.mint, C.yellow, C.blue][i - 1]]; })]);
+    const esc = G('sc_s7_preguntas'), d0 = esc.style.display; esc.style.display = 'block';
+    this.bb = document.querySelector('#s7_clipR').ownerSVGElement.querySelector('text').getBBox();
+    esc.style.display = d0;
+  },
+  draw(t, D, K) {
+    if (!this.P) return;
+    let tip = dibujaTrazos(this.P, t);
+    const ft = pr(t, this.tx[0], this.tx[1] - this.tx[0]), bb = this.bb, x0 = bb.x - 8, x1 = bb.x + bb.width + 12, xr = x0 + (x1 - x0) * ft;
+    G('s7_clipR').setAttribute('width', ft > 0 ? xr : 0);
+    if (t >= this.tx[0] && t < this.tx[1]) tip = [xr, 300 + 40 * Math.sin(ft * TAU * 6)];
+    const tz = G('s7_tz');
+    if (tip) { tz.setAttribute('opacity', 1); tz.setAttribute('transform', `translate(${tip[0] + 6} ${tip[1] - 4}) rotate(${-20 + 6 * Math.sin(t * 23)})`); } else tz.setAttribute('opacity', 0);
+    // cada cartel cae JUSTO al empezar su pregunta (2,81 / 4,50 / 6,42 s) y los anteriores se quedan
+    [1, 2, 3].forEach(i => { const k = K['q' + i] - .15;
+      S('s7_c' + i, E(t, k, 'drop', .55), sway(t, .8, .5, i), t > k ? pulse(t, k + .45, .05, .35) : {},
+        // el cartel de la pregunta que suena brilla un poco más
+        { s: (t > K['q' + (i + 1)] - .15 && i < 3) ? .96 : 1 }); });
+    const golpe = [1, 2, 3].reduce((s, i) => s + Math.exp(-(((t - K['q' + i] + .15 - .5) / .08) ** 2)) * .02, 0);
+    S('s7_tab', { s: (1.08 - .08 * eOut(pr(t, 0, .5))) * (1 + golpe) });
+    setMaestro('s7_m', t, { y: -300 * eBack(pr(t, .25, .5)) }, pulse(t, K.q1, .04, .4), pulse(t, K.q2, .04, .4), pulse(t, K.q3, .04, .4));
+    setPiz('s7_p', t, { look: [8, -9], armR: -110 - 14 * Math.sin(TAU * 1.6 * t), mouth: 1, ph: 2.4, wow: [1, 2, 3].some(i => t > K['q' + i] + .3 && t < K['q' + i] + .9) ? 1 : 0 });
+    S('s7_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, K.q1 + .35, 30, .35), hop(t, K.q2 + .35, 30, .35), hop(t, K.q3 + .35, 30, .35));
+    S('s7_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 8 · SOLO UNA COSA. PEQUEÑA. (Three.js 2: se construye un escalón pequeño y Pizarrín se sube) -------------------------
+ESC.push({
+  id: 's8_pequena', cola: .4,
+  frase: 'Solo una cosa. Pequeña.',
+  claves: { solo: 'Solo', cosa: 'una cosa', pequena: 'Pequeña' },
+  html: () => `<div id="s8_cv" style="position:absolute;inset:0;background:${C.bg}"></div>` +
+    `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(${C.bg} 55%, rgba(45,62,54,0))"></div>` +
+    O('s8_pill', 540, 300, 'solo una cosa', 'pill', `background:${C.gold};font-size:44px`) +
+    kw('s8_k', 540, 440, 'Pequeña', C.mint, 128) +
+    O('s8_piz', 0, 0, piz('s8_p', 200)),
+  init() {
+    const q = tres('s8_cv'), T3 = q.T3;
+    const cols = [C.mint, C.blue, C.coral, C.yellow], bw = 1.05, bh = .38, bd = 1.3;
+    const bloques = cols.map(c => { const b = caja3(bw, bh, bd, c, .42); q.S3.add(b); return b; });
+    const tabla = caja3(2 * bw + .16, .12, bd + .14, '#A9804F', .7); q.S3.add(tabla);
+    const chis = [C.yellow, C.cream, C.mint, C.coral, C.yellow, C.blue].map(c => { const o = new T3.Mesh(new T3.OctahedronGeometry(.13), m3(c, .4, 0, c)); o.material.emissiveIntensity = .5; q.S3.add(o); return o; });
+    const grupo = new T3.Group(); q.S3.add(grupo);
+    this.r3 = { ...q, bloques, tabla, chis, bw, bh, bd };
+  },
+  draw(t, D, K) {
+    const q = this.r3; if (!q) return;
+    const { bw, bh } = q, pos = [[-bw / 2 - .01, bh / 2], [bw / 2 + .01, bh / 2], [-bw / 2 - .01, 1.5 * bh + .01], [bw / 2 + .01, 1.5 * bh + .01]];
+    const paso = Math.max(.14, (K.pequena - .45 - .1) / 4);
+    q.bloques.forEach((b, i) => { const t0 = .1 + i * paso, p = pr(t, t0, .3), ca = eBounce(p);
+      b.visible = t > t0; b.position.set(pos[i][0], pos[i][1] + 4.5 * (1 - ca), 0); b.rotation.y = (1 - eOut(p)) * (i % 2 ? .8 : -.8);
+      const sq = Math.exp(-14 * Math.max(0, t - t0 - .3)) * (t > t0 + .3 ? 1 : 0); b.scale.set(1 + .08 * sq, 1 - .14 * sq, 1 + .08 * sq); });
+    const tp = pr(t, K.pequena - .35, .35), zt = 2 * bh + .01 + .06;
+    q.tabla.visible = t > K.pequena - .35; q.tabla.position.set(lerp(-3, 0, eOut(tp)), zt + .6 * (1 - eBounce(tp)), 0); q.tabla.rotation.z = (1 - eOut(tp)) * .4;
+    q.chis.forEach((o, i) => { const p = pr(t, K.pequena + .02, .7), an = .4 + i * .45;
+      o.visible = p > 0 && p < 1; o.position.set(Math.cos(an) * 2.2 * eOut(p), zt + .3 + Math.sin(an) * 1.4 * eOut(p), .4); o.rotation.set(5 * t + i, 3 * t, 0); o.scale.setScalar(1 - p * .7); });
+    q.cam.position.set(3.4 + .6 * Math.sin(TAU * .05 * t), 3.4, 11.8 - .9 * eInOut(pr(t, 0, D))); q.cam.lookAt(-.6, 2.0, 0); q.cam.updateProjectionMatrix();
+    q.R.render(q.S3, q.cam);
+    S('s8_pill', E(t, K.cosa - .25, 'down', .45), bob(t, 3, .8));
+    KW('s8_k', t, K.pequena, C.mint, sway(t, 1.2, .6));
+    // Pizarrín llega andando y, cuando el escalón está hecho, se sube de un salto
+    const [sx, sy] = pantalla(q, 0, zt + .06, 0), [fx, fy] = pantalla(q, -1.7, 0, 1.4), sube = K.pequena + .2, ps = pr(t, sube, .45);
+    const PF = PIZ_FEET(200), anda = t > .1 && t < sube;
+    const x = t < sube ? lerp(fx - 260, fx, eOut(pr(t, .1, .8))) : lerp(fx, sx, eInOut(ps)), y = t < sube ? fy : lerp(fy, sy, eInOut(ps)) - 220 * Math.sin(Math.PI * ps);
+    S('s8_piz', { x, y: y - PF }, walkBob(t, anda && t < .9), ps >= 1 ? hop(t, sube + .6, 22, .3) : {});
+    setPiz('s8_p', t, { look: [7, -3], ...walk(t, anda && t < .9), wow: ps > 0 && ps < 1 ? 1 : 0, armL: ps >= 1 ? 140 : 10, armR: ps >= 1 ? -140 : -10, ph: 1.1 });
+  }
+});
+
+// 9 · ASÍ LA NOTA DEJA DE SER UN FINAL. ES UN PUNTO DE PARTIDA. (Rough.js: la nota baja de la meta al inicio del camino) --
+ESC.push({
+  id: 's9_partida', cola: .4,
+  frase: 'Así la nota deja de ser un final. Es un punto de partida.',
+  claves: { nota: 'la nota', deja: 'deja de ser', final: 'final', es: 'Es un', punto: 'punto de partida' },
+  html: () => `<div id="s9_capa" style="position:absolute;inset:0;background:${C.cream};transform-origin:540px 1000px">
+      <svg id="s9_cu" class="ov" width="1080" height="1920"></svg><svg id="s9_dib" class="ov" width="1080" height="1920"></svg>
+      <svg id="s9_fl" class="ov" width="1080" height="1920"></svg>
+      <svg id="s9_lp" class="ov" width="1080" height="1920"><g id="s9_lapiz" opacity="0"><g transform="rotate(-35)"><rect x="-11" y="-150" width="22" height="120" fill="${C.yellow}" stroke="${C.dark}" stroke-width="4"/><rect x="-11" y="-168" width="22" height="20" rx="4" fill="${C.coral}" stroke="${C.dark}" stroke-width="4"/>
+        <path d="M-11 -30 L0 0 L11 -30 Z" fill="#E7C38E" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/><path d="M-4 -11 L0 0 L4 -11 Z" fill="${C.dark}"/></g></g></svg></div>` +
+    O('s9_fin', 820, 640, `<span style="position:relative;display:inline-block">un final<svg style="position:absolute;left:-6%;top:40%;width:112%;height:30px" viewBox="0 0 100 20" preserveAspectRatio="none"><path id="s9_tacha" class="dp" pathLength="1" d="M2 12 L98 6" stroke="${C.red}" stroke-width="7"/></svg></span>`, 'pill', `background:${C.gold};font-size:42px`) +
+    O('s9_nota', 0, 0, gradeBadge('7', 130)) +
+    kw('s9_k', 540, 300, 'Punto de partida', C.coral, 100) +
+    pizShadow('s9_ps', 860, 1680, 160) + O('s9_piz', 860, 1680 - PIZ_FEET(160), piz('s9_p', 160)),
+  init() {
+    const K = this.K, NS = 'http://www.w3.org/2000/svg', cu = G('s9_cu');
+    for (let y = 230; y < 1920; y += 62) { const l = document.createElementNS(NS, 'line'); Object.entries({ x1: 0, x2: 1080, y1: y, y2: y, stroke: C.blue, 'stroke-width': 2, opacity: .45 }).forEach(([k, v]) => l.setAttribute(k, v)); cu.appendChild(l); }
+    const rc = rough.svg(G('s9_dib')), base = { stroke: C.dark, strokeWidth: 5, roughness: 1.4, bowing: 1.2 };
+    // camino que sube serpenteando desde abajo (inicio) hasta la meta de arriba (bandera)
+    this.CAM = [[380, 1560], [640, 1420], [420, 1240], [660, 1060], [470, 880], [600, 720]];
+    const fin = Math.max(.6, K.nota - .1);
+    const F = [[.05, fin * .75, rc.curve(this.CAM, { ...base, strokeWidth: 7 })],
+      [fin * .75, fin * .9, rc.line(600, 720, 600, 560, { ...base, strokeWidth: 6 })],
+      [fin * .9, fin, rc.polygon([[600, 560], [700, 590], [600, 620]], { ...base, fill: C.red, fillStyle: 'solid' })],
+      [.1, fin * .5, rc.circle(380, 1600, 70, { ...base, fill: C.mint, fillStyle: 'hachure', hachureGap: 10, seed: 4 })]];
+    // flecha de salida (desde la nota, en el inicio, hacia arriba por el camino) y huellas
+    const fl = rough.svg(G('s9_fl')), ap = K.punto;
+    F.push([ap, ap + .35, fl.curve([[380, 1500], [520, 1430], [600, 1360]], { ...base, stroke: C.coral, strokeWidth: 10, seed: 7 })]);
+    F.push([ap + .3, ap + .45, fl.linearPath([[540, 1350], [612, 1352], [585, 1420]], { ...base, stroke: C.coral, strokeWidth: 10, seed: 8 })]);
+    [[560, 1380], [520, 1300], [470, 1230], [560, 1150], [640, 1060]].forEach(([x, y], i) => F.push([ap + .5 + i * .12, ap + .6 + i * .12, fl.ellipse(x, y, 26, 40, { ...base, stroke: C.gold, fill: C.gold, fillStyle: 'solid', seed: 20 + i })]));
+    this.TR = [];
+    F.forEach(([a, b, g], n) => { (n >= 4 ? G('s9_fl') : G('s9_dib')).appendChild(g);
+      const ps = [...g.querySelectorAll('path')].filter(p => p.getAttribute('stroke') && p.getAttribute('stroke') !== 'none').reverse();
+      g.querySelectorAll('path').forEach(p => { if (p.getAttribute('fill') && p.getAttribute('fill') !== 'none') p.style.opacity = 0; });
+      const Ls = ps.map(p => p.getTotalLength()), tot = Ls.reduce((x, y) => x + y, 0) || 1; let acc = 0;
+      ps.forEach((p, i) => { const L = Ls[i]; p.style.strokeDasharray = `${L + 1} ${L + 1}`; p.style.strokeDashoffset = L + 1;
+        this.TR.push({ p, L, a: a + (b - a) * acc / tot, b: a + (b - a) * (acc + L) / tot }); acc += L; });
+      this.TR.push({ fills: [...g.querySelectorAll('path')].filter(p => p.getAttribute('fill') && p.getAttribute('fill') !== 'none'), a: b }); });
+  },
+  draw(t, D, K) {
+    if (!this.TR) return;
+    let tip = null;
+    for (const q of this.TR) {
+      if (q.fills) { q.fills.forEach(p => p.style.opacity = t > q.a ? 1 : 0); continue; }
+      const f = cl((t - q.a) / (q.b - q.a)); q.p.style.strokeDashoffset = (q.L + 1) * (1 - f);
+      if (t >= q.a && t < q.b) { const pt = q.p.getPointAtLength(q.L * f); tip = [pt.x, pt.y]; } }
+    const lp = G('s9_lapiz'); if (tip) { lp.setAttribute('opacity', 1); lp.setAttribute('transform', `translate(${tip[0]} ${tip[1]})`); } else lp.setAttribute('opacity', 0);
+    // la nota aparece en la meta (arriba) y, al decir «Es un punto de partida», baja al inicio del camino
+    const baja = pr(t, K.es - .15, Math.max(.4, K.punto - K.es + .1)), e = eInOut(baja);
+    const nx = lerp(540, 380, e), ny = lerp(640, 1600, e) - 160 * Math.sin(Math.PI * baja);
+    S('s9_nota', { x: nx, y: ny, r: 360 * e }, E(t, K.nota - .05, 'pop', .45), pulse(t, K.punto + .05, .2, .4));
+    S('s9_fin', E(t, K.final - .1, 'pop', .45), bob(t, 3, .8), X(t, K.es, .3)); drawP('s9_tacha', eOut(pr(t, K.final + .25, .3)));
+    S('s9_capa', { s: 1 + .03 * pr(t, 0, D) });
+    KW('s9_k', t, K.punto, C.coral, sway(t, 1.1, .6));
+    setPiz('s9_p', t, { look: t > K.punto ? [-8, -4] : [-6, -10], wow: t > K.punto && t < K.punto + .9 ? 1 : 0, armL: t > K.punto ? 140 : 10, ph: 2.4 });
+    S('s9_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, K.punto + .1, 36, .4));
+    S('s9_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 10 · CRÉDITO (la voz dice «Me inspiro en John Hattie, aplicación a primaria»; la tarjeta lleva el crédito completo, orden de Nico) --
+ESC.push({
+  id: 's10_credito', cola: .4,
+  frase: 'Me inspiro en John Hattie, aplicación a primaria.',   // lo que dice la voz (solo para colocar los tiempos)
+  claves: { hattie: 'John', aplicacion: 'aplicación' },
+  html: () => {
+    const libro = `<svg width="240" height="240" viewBox="0 0 300 300"><rect x="40" y="20" width="220" height="260" rx="16" fill="${C.mint}" stroke="${C.dark}" stroke-width="8"/><rect x="40" y="20" width="36" height="260" rx="12" fill="${C.gold}" stroke="${C.dark}" stroke-width="8"/><rect x="104" y="80" width="126" height="54" rx="10" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/><path d="M118 100 H214 M118 116 H190" stroke="${C.line}" stroke-width="6" stroke-linecap="round"/><path d="M168 180 l8 18 l20 2 l-15 13 l5 20 l-18 -10 l-18 10 l5 -20 l-15 -13 l20 -2 z" fill="${C.yellow}" stroke="${C.dark}" stroke-width="5"/></svg>`;
+    return aula('s10_a', { vista: 'aula' }) +
+      O('s10_card', 532, 540, `<div class="credit" style="font-size:36px">
+        <span class="ln" id="s10_l1">Me inspiro en <span id="s10_h1" style="color:${C.gold}">John Hattie</span> y <span id="s10_h2" style="color:${C.gold}">Helen Timperley</span>,</span>
+        <span class="ln" id="s10_l2"><span id="s10_h3" style="font-family:Lora;font-weight:700;color:${C.yellow}">«The Power of Feedback»</span>.</span>
+        <span class="ln" id="s10_l3">Aplicación a primaria: ${hl('s10_h4', 'idea propia')}.</span></div>`) +
+      maestro('s10_m', 'libro', 300, 1630, 760) +
+      O('s10_lib', 790, 1080, libro) +
+      [0, 1, 2, 3].map(i => O('s10_sp' + i, [630, 940, 650, 930][i], [960, 950, 1190, 1200][i], star([C.yellow, C.mint, C.blue, C.coral][i], .8))).join('') +
+      pizShadow('s10_ps', 800, 1650, 220) + O('s10_piz', 800, 1650 - PIZ_FEET(220), piz('s10_p', 220));
+  },
+  draw(t, D, K) {
+    drawAula('s10_a', t, GT);
+    S('s10_card', E(t, .05, 'down', .5));
+    S('s10_l1', E(t, .1, 'up', .45)); S('s10_l2', E(t, .55, 'up', .45)); S('s10_l3', E(t, Math.max(.9, K.aplicacion - .2), 'up', .45));
+    ['s10_h1', 's10_h2', 's10_h3'].forEach((h, i) => { G(h).style.display = 'inline-block'; S(h, pulse(t, [K.hattie, K.hattie + .45, .75][i], .07, .5)); });
+    HL('s10_h4', t, K.aplicacion + .5, C.mint, .14);
+    setMaestro('s10_m', t, camina(t, 0, .8, { x: -360 }));
+    S('s10_lib', E(t, .25, 'zoom', .5), bob(t, 8, .6), { r: 6 * Math.sin(TAU * .4 * t) });
+    [0, 1, 2, 3].forEach(i => S('s10_sp' + i, E(t, .6 + i * .12, 'pop', .5), { r: 70 * t + i * 20 }, breathe(t, .14, 1.4, i)));
+    S('s10_piz', E(t, .3, 'drop', .8), bob(t, 4, .8), hop(t, K.aplicacion + .5, 40, .45));
+    S('s10_ps', { o: pr(t, .6, .3) });
+    setPiz('s10_p', t, { look: [-6, -9], armL: 95 + 12 * Math.sin(TAU * 2.2 * t), armR: -110 + 22 * Math.sin(TAU * 2 * t), mouth: 1.1, ph: .4 });
+  }
+});
+
+// 11 · ¿QUÉ LE DICES TÚ A UN NIÑO QUE LLEGA FRUSTRADO CON SUS NOTAS? (pregunta para comentar) -------------------------
+ESC.push({
+  id: 's11_pregunta', cola: 1.8,
+  frase: '¿Qué le dices tú a un niño que llega frustrado con sus notas?',
+  claves: { tu: 'tú', nino: 'niño', frustrado: 'frustrado', notas: 'notas' },
+  html: () => fondo('s11_f', 'rincon_lectura', { blur: 4 }) +
+    O('s11_q', 540, 560, `¿Qué le dices ${hl('s11_ht', 'tú')}<br>a un niño que llega<br>${hl('s11_hf', 'frustrado')} con sus notas?`, 'card', 'font-size:62px;padding:34px 34px 40px;width:880px') +
+    [[650, 1000, C.mint], [850, 940, C.blue], [910, 1110, C.yellow]].map(([x, y, c], i) => O('s11_b' + i, x, y, `<svg width="120" height="110" viewBox="-6 -6 108 100">${bubbleIcon(0, 0, 1, c)}</svg>`)).join('') +
+    maestro('s11_m', 'bienvenida', 300, 1650, 720) +
+    pj('s11_n', 'nina_saluda', 830, 1650, 470) +
+    pizShadow('s11_ps', 600, 1690, 150) + O('s11_piz', 600, 1690 - PIZ_FEET(150), piz('s11_p', 150)),
+  draw(t, D, K) {
+    drawFondo('s11_f', t, GT);
+    S('s11_q', E(t, .02, 'down', .5), breathe(t, .008, .6));
+    HL('s11_ht', t, K.tu, C.coral, .2); HL('s11_hf', t, K.frustrado, C.red, .12);
+    [0, 1, 2].forEach(i => S('s11_b' + i, E(t, K.notas + .2 + i * .15, 'pop', .5), bob(t, 7, .7, i), sway(t, 6, .8, i)));
+    setMaestro('s11_m', t, E(t, .05, 'left', .55), pulse(t, K.tu, .03, .4));
+    setPj('s11_n', t, 1, camina(t, .1, .9, { x: 300, y: -80, s: .85 }), hop(t, K.notas + .4, 40, .45));
+    setPiz('s11_p', t, { look: [6, -8], armR: -110 + 22 * Math.sin(TAU * 2 * t), armL: t > K.notas ? 95 + 12 * Math.sin(TAU * 2.2 * t) : 0, mouth: 1.1, ph: .4 });
+    S('s11_piz', E(t, .3, 'drop', .8), bob(t, 4, .8), hop(t, K.notas + .5, 40, .45));
+    S('s11_ps', { o: pr(t, .6, .3) });
+  }
+});
+
+// =====================================================================
+//  Transición de entrada de cada escena y efectos de sonido (con su golpe de cámara)
+// =====================================================================
+const EXTRA = {
+  s1_gancho: { trans: 'cut', sfx: K => [[HOOK + .3, 'fall'], [HOOK + .32, 'paper'], [K.notas, 'stamp'], [K.cara - .05, 'pop'], [K.cara + .1, 'boing']] },
+  s2_notable: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.notable - .3, 'swish'], [K.notable, 'ding'], [K.mates - .1, 'pop'], [K.esperaba - .1, 'whoosh'], [K.mas, 'pop']] },
+  s3_frases: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.tu, 'swish'], [K.muy - .05, 'pop'], [K.porque - .25, 'pop'], [K.sobre, 'boing'], [K.sobre + .2, 'fall']] },
+  s4_cortas: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.dos - .1, 'pop'], [K.cortas - .55, 'swish'], [K.cortas - .5, 'fall'], [K.cortas, 'fall'], [K.cortas + .05, 'stamp']] },
+  s5_enfade: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.deja - .1, 'pop'], [K.enfade - .15, 'scribble', .5], [K.enfade, 'boing'], [K.normal, 'ding']] },
+  s6_cuentame: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.cuentame - .15, 'pop'], [K.pasado + .1, 'sparkle'], [K.pasado + .15, 'pop'], [K.pasado + .3, 'pop']] },
+  s7_preguntas: { trans: 'whip', sfx: (K) => [[0, 'whoosh'], [Math.max(.15, K.tres - .3), 'chalk', K.preguntas + .45 - Math.max(.15, K.tres - .3)], [K.preguntas + .45, 'chalk', .35],
+    ...[1, 2, 3].flatMap(i => [[K['q' + i] - .15, 'swish'], [K['q' + i] + .3, 'stamp'], [K['q' + i] + .55, 'chalk', .3]])] },
+  s8_pequena: { trans: 'zoom', sfx: K => { const paso = Math.max(.14, (K.pequena - .45 - .1) / 4); return [[0, 'whoosh'], ...[0, 1, 2, 3].map(i => [.1 + i * paso + .25, 'pop']), [K.cosa - .25, 'pop'], [K.pequena - .35, 'swish'], [K.pequena, 'ding'], [K.pequena + .05, 'sparkle'], [K.pequena + .2, 'boing']]; } },
+  s9_partida: { trans: 'whip', sfx: K => [[0, 'whoosh'], [.05, 'scribble', Math.max(.6, K.nota - .1) - .05], [K.nota - .05, 'pop'], [K.final - .1, 'pop'], [K.final + .25, 'scribble', .3], [K.es - .15, 'whoosh'], [K.punto, 'ding'], [K.punto + .05, 'scribble', .5], [K.punto + .5, 'sparkle']] },
+  s10_credito: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [.25, 'pop'], [K.hattie, 'swish'], [.6, 'sparkle'], [K.aplicacion + .5, 'pop'], [K.aplicacion + .55, 'ding']] },
+  s11_pregunta: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.tu, 'pop'], [K.frustrado, 'pop'], [K.notas + .2, 'pop'], [K.notas + .35, 'pop'], [K.notas + .5, 'pop'], [K.notas + .6, 'ding']] },
+};
+// Si una escena no está en DURACIONES, se quita
+for (let i = ESC.length - 1; i >= 0; i--) if (!(ESC[i].id in window.DURACIONES)) ESC.splice(i, 1);
+ESC.forEach(sc => Object.assign(sc, EXTRA[sc.id] || { trans: 'cut', sfx: () => [] }));
+const PUNCH = { stamp: [.05, 14], pop: [.028, 0], ding: [.012, 0], boing: [.015, 0] };  // [zoom, temblor] de cámara
+
+// =====================================================================
+//  Tiempos, montaje y render
+// =====================================================================
+const silabas = s => (s.toLowerCase().match(/[aeiouáéíóúü]+/g) || []).length;
+// Instante (desde el inicio de la escena) en que se dice la palabra que empieza en el carácter i
+function momento(sc, i) {
+  const frac = silabas(sc.frase.slice(0, i)) / Math.max(1, silabas(sc.frase));
+  const tr = (window.VOZ || {})[sc.id];
+  if (!tr || !tr.length) return .15 + frac * (sc.D - .15 - sc.cola);
+  const tot = tr.reduce((s, [a, b]) => s + (b - a), 0);
+  let obj = frac * tot;
+  for (const [a, b] of tr) { if (obj <= b - a) return a + obj; obj -= b - a; }
+  return tr[tr.length - 1][1];
+}
+function calcTimes() {
+  let acc = 0;
+  for (const sc of ESC) {
+    sc.D = Number(window.DURACIONES[sc.id]);
+    sc.T0 = acc; acc += sc.D; sc.K = {};
+    for (const k in sc.claves) {
+      const ov = (window.CLAVES[sc.id] || {})[k];
+      sc.K[k] = typeof ov === 'number' ? ov : momento(sc, Math.max(0, sc.frase.indexOf(sc.claves[k])));
+    }
+  }
+  window.DURACION_TOTAL = acc;
+  for (const sc of ESC) sc.EV = sc.sfx(sc.K, sc.D).map(([t, tipo, dur = 0]) => ({ t, tipo, dur }));
+  window.EVENTOS = ESC.flatMap(sc => sc.EV.map(e => ({ t: +(sc.T0 + e.t).toFixed(3), tipo: e.tipo, dur: +e.dur.toFixed(3) })))
+    .filter(e => e.t >= 0 && e.t < acc).sort((a, b) => a.t - b.t);
+  window.TABLA_TIEMPOS = ESC.map(sc => ({ escena: sc.id, inicio: +sc.T0.toFixed(2), dur: sc.D,
+    claves: Object.fromEntries(Object.entries(sc.K).map(([k, v]) => [k, +(sc.T0 + v).toFixed(2)])) }));
+}
+function build() {
+  document.getElementById('stage').innerHTML =
+    ESC.map(sc => `<div class="scene" id="sc_${sc.id}">${sc.html()}</div>`).join('') +
+    O('nv', 977, 1620, `<img src="assets/logo_nv.png" alt="NV">`, 'nv');
+  document.getElementById('nv').style.zIndex = 100;   // la marca NV siempre por encima
+}
+// Cámara: acercamiento lento durante la escena + golpe (zoom y temblor) en cada efecto
+function camara(sc, tl) {
+  let z = 1 + .03 * eInOut(cl(tl / sc.D)), x = 0, y = 0;
+  for (const e of sc.EV) {
+    const k = PUNCH[e.tipo], tau = tl - e.t; if (!k || tau < 0 || tau > .8) continue;
+    z += k[0] * Math.exp(-9 * tau) * Math.sin(Math.min(Math.PI / 2, tau * 40));
+    x += k[1] * Math.exp(-9 * tau) * Math.sin(70 * tau); y += k[1] * .7 * Math.exp(-9 * tau) * Math.cos(55 * tau);
+  }
+  return { s: z, x, y };
+}
+const OV = .16; // solape de las transiciones
+function renderAt(t) {
+  GT = t;
+  ESC.forEach((sc, i) => {
+    const tl = t - sc.T0, last = i === ESC.length - 1, el = G('sc_' + sc.id);
+    const next = ESC[i + 1], inOv = sc.trans === 'cut' ? 0 : OV, outOv = next && next.trans !== 'cut' ? OV : 0;
+    const vis = tl >= -inOv && (last || tl < sc.D + outOv);
+    if (!vis) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    let st = {}, blur = 0;
+    // Entrada
+    if (tl < OV && sc.trans !== 'cut') {
+      const p = eOut(pr(tl, -OV, 2 * OV));
+      if (sc.trans === 'whip') { st = { x: 1080 * (1 - p) }; blur = 16 * Math.sin(Math.PI * p); }
+      if (sc.trans === 'zoom') st = { s: .82 + .18 * p, o: cl(p * 1.6) };
+    }
+    // Salida (según cómo entra la siguiente)
+    if (next && tl > sc.D - OV && next.trans !== 'cut') {
+      const p = eInOut(pr(tl, sc.D - OV, 2 * OV));
+      if (next.trans === 'whip') { st = { x: -1080 * p }; blur = 16 * Math.sin(Math.PI * p); }
+      if (next.trans === 'zoom') st = { s: 1 + .45 * p, o: 1 - p };
+    }
+    S('sc_' + sc.id, st, camara(sc, tl));
+    el.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
+    el.style.zIndex = i;
+    sc.draw(tl, sc.D, sc.K);
+  });
+}
+calcTimes(); build(); renderAt(0);
+window.renderAt = renderAt;
+window.listo = document.fonts.ready.then(() => { fitPortada(); ESC.forEach(sc => sc.init && sc.init()); renderAt(0); }).then(() => Promise.all([...[...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })),
+  ...[...document.querySelectorAll('video')].map(v => v.readyState >= 2 ? 1 : new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); v.load(); }))]));
+
+// Vista previa: ?play reproduce en tiempo real, ?t=12.3 congela un instante
+const q = new URLSearchParams(location.search);
+if (q.has('t')) window.listo.then(() => renderAt(parseFloat(q.get('t'))));
+if (q.has('play')) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DURACION_TOTAL); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>
