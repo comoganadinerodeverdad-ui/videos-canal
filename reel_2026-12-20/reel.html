@@ -636,14 +636,13 @@ ESC.push({
   claves: { dos: 'dos frases', quedan: 'se quedan', cortas: 'cortas' },
   html: () => `<div style="position:absolute;inset:0;background:${C.bg}"><div style="position:absolute;inset:0;transform:translateY(120px)">${video3d('s4_v', 'blender/cortas.webm')}</div></div>` +
     O('s4_pill', 540, 300, 'las dos frases', 'pill', `background:${C.gold};font-size:40px`) +
-    kw('s4_k', 540, 430, 'Se quedan cortas', C.coral, 104) +
-    svgFull(`<path id="s4_gap" class="dp" pathLength="1" d="M520 1310 L780 1310" stroke="${C.red}" stroke-width="10" stroke-dasharray="1"/>`) +
+    O('s4_k', 540, 470, `<div style="font-family:Lora;font-weight:700;font-size:118px;line-height:1.02;color:${C.coral};text-align:center;text-transform:uppercase;text-shadow:0 6px 0 ${C.dark};white-space:nowrap">Se quedan<br>cortas</div>`) +
     pizShadow('s4_ps', 860, 1665, 160) + O('s4_piz', 860, 1665 - PIZ_FEET(160), piz('s4_p', 160)),
   draw(t, D, K) {
     const s = escena('s4_cortas');
     setVideo('s4_v', clipMap(GT, s.T0, 0, s.T0 + K.cortas, CORTAS));
     S('s4_pill', E(t, K.dos - .1, 'down', .45), bob(t, 3, .8));
-    KW('s4_k', t, K.cortas, C.coral, sway(t, 1.2, .6));
+    S('s4_k', E(t, K.quedan - .05, 'pop', .5), sway(t, 1.2, .6), pulse(t, K.cortas, .12, .4));
     setPiz('s4_p', t, { look: [-8, 0], wow: t > K.cortas && t < K.cortas + .8 ? 1 : 0, mouth: t > K.cortas ? -.6 : .6, ph: 2.1 });
     S('s4_piz', E(t, .2, 'up', .5), bob(t, 4, .9), shake(t, K.cortas + .1, 6, .5));
     S('s4_ps', { o: pr(t, .2, .3) });
