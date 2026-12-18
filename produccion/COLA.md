@@ -158,3 +158,6 @@ Push a main hecho (58a9d88): reel del cine (Lengua 7.2 y Vídeos) y carrusel Mat
 
 ## Carruseles: no siempre van ligados a un criterio (Nico, 17-dic)
 Un carrusel puede ser de cualquier tema útil, sin criterio de evaluación ni competencia específica. Valorarlo en cada tanda. Si no lleva criterio, se quitan de la estructura el texto literal y las seis piezas.
+
+## WEB publicada el 18-dic (aprobado a la web por Nico, 12:07)
+Push a main 8be8c25: fichas Mates 8.2 (guía + 2 retos) en Tercer ciclo, CE8, criterio 8.2. Sin bloque de vídeo hasta que el carrusel del 21-dic esté publicado (se añade en el lote del lunes). Un solo push, 15 créditos Netlify.
