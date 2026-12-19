@@ -362,7 +362,65 @@ def i_semaforo():
         prisma([(-0.4, 0.0), (0.4, 0.0), (0.33, 0.2), (-0.33, 0.2)], 0.35, 'oscuro', y=-0.45, bevel=0.03, dz=-0.48 + k * 0.78)
     cil(0.1, 0.6, (0, 0.05, -1.55), 'gris', rot=(0, 0, 0))
 
-ICONOS = dict(zumo=i_zumo, bizcocho=i_bizcocho, mandarina=i_mandarina, monedas=i_monedas, semaforo=i_semaforo, microfono=i_microfono, tres_dibujos=i_tres_dibujos, hoja_error=i_hoja_error, escalera=i_escalera, lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
+
+def girar(antes, rx=0, rz=0):
+    """Gira alrededor del origen todo lo creado después de `antes` (lista de objetos)."""
+    from mathutils import Matrix
+    R = Matrix.Rotation(a(rz), 4, 'Z') @ Matrix.Rotation(a(rx), 4, 'X')
+    for o in bpy.context.scene.objects:
+        if o.name not in antes and o.type == 'MESH' and not o.is_shadow_catcher: o.matrix_world = R @ o.matrix_world
+
+def i_dado():
+    antes = {o.name for o in bpy.context.scene.objects}
+    caja((1.5, 1.5, 1.5), (0, 0, 0), 'blanco', bevel=0.2)
+    pt = lambda loc: esfera(0.15, loc, 'oscuro', esc=(1, 0.35, 1))
+    for x, z in [(-0.4, 0.4), (0.4, -0.4), (0, 0), (0.4, 0.4), (-0.4, -0.4)]: pt((x, -0.76, z))
+    for x, y in [(-0.4, -0.4), (0, 0), (0.4, 0.4)]: esfera(0.15, (x, y, 0.76), 'oscuro', esc=(1, 1, 0.35))
+    for y, z in [(-0.4, 0.4), (0.4, -0.4)]: esfera(0.15, (0.76, y, z), 'oscuro', esc=(0.35, 1, 1))
+    girar(antes, rx=24, rz=-32)
+
+def peon(x, z, col, rot=0):
+    antes = {o.name for o in bpy.context.scene.objects}
+    cil(0.42, 0.14, (0, 0, -0.62), col, rot=(0, 0, 0), bevel=0.04)
+    cono(0.36, 0.14, 0.75, (0, 0, -0.2), col)
+    esfera(0.3, (0, 0, 0.32), col)
+    from mathutils import Matrix, Vector
+    M4 = Matrix.Translation(Vector((x, 0, z))) @ Matrix.Rotation(a(rot), 4, 'Y')
+    for o in bpy.context.scene.objects:
+        if o.name not in antes and o.type == 'MESH' and not o.is_shadow_catcher: o.matrix_world = M4 @ o.matrix_world
+
+def i_peones():
+    peon(-1.1, 0.05, 'amarillo'); peon(-0.35, 0.0, 'azul'); peon(0.4, 0.05, 'menta')
+    peon(1.3, -0.48, 'coral', rot=80)
+
+def i_corazon():
+    pts = []
+    for k in range(60):
+        t = 2 * math.pi * k / 60
+        pts.append((0.075 * 16 * math.sin(t) ** 3, 0.075 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) + 0.1))
+    prisma(pts, 0.55, M('coral', rough=0.4), bevel=0.14, rot=-8)
+
+def i_rueda():
+    cols = ['coral', 'amarillo', 'menta', 'azul', 'dorado', 'verdeh', '#E8B866', 'azulosc']
+    n = len(cols)
+    for i, c in enumerate(cols):
+        a0, a1 = 2 * math.pi * i / n + 0.03, 2 * math.pi * (i + 1) / n - 0.03
+        pts = [(0.25 * math.cos(a0), 0.25 * math.sin(a0))] + [(1.25 * math.cos(a0 + (a1 - a0) * j / 8), 1.25 * math.sin(a0 + (a1 - a0) * j / 8)) for j in range(9)] + [(0.25 * math.cos(a1), 0.25 * math.sin(a1))]
+        prisma(pts, 0.25, M(c, rough=0.5), bevel=0.04, dz=-0.05)
+    cil(0.32, 0.4, (0, -0.1, -0.05), 'crema', bevel=0.05)
+    cil(0.12, 0.5, (0, -0.15, -0.05), 'oscuro', bevel=0.03)
+    prisma([(-0.17, 1.45), (0.17, 1.45), (0, 1.12)], 0.3, 'oscuro', y=-0.25, bevel=0.03)
+
+def i_globo():
+    esfera(0.95, (0, 0, 0.3), M('azul', rough=0.25), esc=(0.85, 0.85, 1.0))
+    cono(0.13, 0.0, 0.2, (0, 0, -0.72), M('azul', rough=0.25), rot=(180, 0, 0))
+    esfera(0.18, (-0.35, -0.68, 0.75), M('#FFFFFF', rough=0.05, alpha=0.6), esc=(0.9, 0.3, 1.4))
+    pts = [(0.03 * math.sin(k / 2.2) + 0.0, -0.85 - k * 0.07) for k in range(12)]
+    for k in range(11):
+        x0, z0 = pts[k]; x1, z1 = pts[k + 1]
+        cil(0.03, 0.11, ((x0 + x1) / 2 + 0.12 * math.sin(k / 2), 0, (z0 + z1) / 2), 'oscuro', rot=(0, 0, 0), v=12, bevel=0)
+
+ICONOS = dict(dado=i_dado, peones=i_peones, corazon=i_corazon, rueda=i_rueda, globo=i_globo, zumo=i_zumo, bizcocho=i_bizcocho, mandarina=i_mandarina, monedas=i_monedas, semaforo=i_semaforo, microfono=i_microfono, tres_dibujos=i_tres_dibujos, hoja_error=i_hoja_error, escalera=i_escalera, lapiz=i_lapiz, hojas=i_hojas, lupa=i_lupa, documento_lupa=i_documento_lupa, diana=i_diana, portatil=i_portatil,
               libro_abierto=i_libro_abierto, bombilla=i_bombilla, engranaje=i_engranaje, bocadillos=i_bocadillos, sobre=i_sobre,
               sobre_cerrado=i_sobre_cerrado, libros=i_libros, cuaderno_check=i_cuaderno_check, grafica=i_grafica, regla=i_regla,
               matraz=i_matraz, planta=i_planta, reloj=i_reloj, termometro=i_termometro, estrella=i_estrella, tiza=i_tiza,
