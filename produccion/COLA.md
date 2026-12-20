@@ -163,3 +163,6 @@ Un carrusel puede ser de cualquier tema útil, sin criterio de evaluación ni co
 
 ## WEB publicada el 18-dic (aprobado a la web por Nico, 12:07)
 Push a main 8be8c25: fichas Mates 8.2 (guía + 2 retos) en Tercer ciclo, CE8, criterio 8.2. Sin bloque de vídeo hasta que el carrusel del 21-dic esté publicado (se añade en el lote del lunes). Un solo push, 15 créditos Netlify.
+
+## HISTORIAS de Instagram (regla de Nico, 20-dic)
+Los martes y jueves (días de reel), junto al aviso de publicación, el asistente manda a Nico el texto de la HISTORIA: una pregunta corta para la pegatina de «Preguntas», relacionada con ese reel. Las historias las sube Nico a mano (no hay herramienta para historias): abrir el reel > avioncito > «Añadir a tu historia». Opcional (si Nico lo pide): Code prepara una imagen vertical de historia con la portada del reel.
