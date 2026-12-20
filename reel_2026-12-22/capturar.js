@@ -16,7 +16,7 @@ const FPS = Number(opt('fps', 30));
 const WORKERS = Number(opt('workers', 4));
 const SOLO = opt('solo', null);
 const OUT = path.resolve(__dirname, opt('out', SOLO ? 'previas' : 'frames'));
-const URL = 'file://' + path.resolve(__dirname, 'reel.html');
+const URL = 'file://' + path.resolve(__dirname, 'reel.html') + (opt('query', '') ? '?' + opt('query', '') : '');
 
 async function openPage(browser) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });

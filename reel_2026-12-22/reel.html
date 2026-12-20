@@ -1168,7 +1168,51 @@ function renderAt(t) {
   });
 }
 calcTimes(); build(); renderAt(0);
-window.renderAt = renderAt;
+// ---------------------------------------------------------------------
+//  Subtítulos grandes para TikTok (solo con ?subs; Instagram va sin ellos)
+//  Trozos de hasta 3 palabras; la palabra que se dice va en amarillo.
+//  El tiempo de cada palabra sale de las sílabas dentro de los tramos con voz.
+// ---------------------------------------------------------------------
+const SUBS_ON = new URLSearchParams(location.search).has('subs');
+const SIN_SUBS = { s11_credito: 1 };   // el crédito ya está escrito en la tarjeta
+let TROZOS = [];
+if (SUBS_ON) {
+  const css = document.createElement('style');
+  css.textContent = `#subs{position:absolute;left:50px;width:900px;top:1372px;text-align:center;z-index:95;font-family:Poppins;font-weight:800;font-size:76px;line-height:1.08;color:#F1EAD6;
+    paint-order:stroke fill;-webkit-text-stroke:14px #1B261F;text-shadow:0 8px 0 #1B261F;pointer-events:none}
+    #subs span{display:inline-block;margin:0 .14em;transform-origin:50% 80%}#subs .on{color:#F0CD5A}`;
+  document.head.appendChild(css);
+  const d = document.createElement('div'); d.id = 'subs'; document.getElementById('stage').appendChild(d);
+  for (const sc of ESC) {
+    if (SIN_SUBS[sc.id]) continue;
+    const pal = [...sc.frase.matchAll(/\S+/g)].map(m => ({ txt: m[0], t: sc.T0 + momento(sc, m.index) }));
+    const tr = (window.VOZ || {})[sc.id] || [];
+    const fin = sc.T0 + (tr.length ? tr[tr.length - 1][1] : sc.D - sc.cola) + .25;
+    let tz = [];
+    pal.forEach((w, i) => {
+      tz.push(w);
+      const corta = /[.,:;?!]$/.test(w.txt) || tz.length === 3 || i === pal.length - 1;
+      if (corta) { TROZOS.push({ pal: tz, t0: tz[0].t - .06 }); tz = []; }
+    });
+    TROZOS[TROZOS.length - 1].finEsc = fin;
+  }
+  TROZOS.forEach((z, i) => { const sig = TROZOS[i + 1]; z.t1 = z.finEsc || (sig ? sig.t0 : z.t0 + 1.5); });
+}
+let trozoActual = -1;
+function drawSubs(t) {
+  const el = document.getElementById('subs'); if (!el) return;
+  const i = TROZOS.findIndex(z => t >= z.t0 && t < z.t1);
+  if (i < 0 || t < .3) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  const z = TROZOS[i];
+  if (i !== trozoActual) { el.innerHTML = z.pal.map(w => `<span>${w.txt}</span>`).join(' '); trozoActual = i; }
+  const sp = el.children, p = Math.min(1, (t - z.t0) / .14);
+  el.style.transform = `scale(${(.86 + .14 * p).toFixed(3)})`; el.style.opacity = p.toFixed(2);
+  z.pal.forEach((w, k) => { const on = t >= w.t && (k === z.pal.length - 1 || t < z.pal[k + 1].t);
+    sp[k].className = on ? 'on' : ''; sp[k].style.transform = on ? `scale(${(1.08 - .08 * Math.min(1, (t - w.t) / .2)).toFixed(3)})` : ''; });
+}
+const renderBase = renderAt;
+window.renderAt = SUBS_ON ? (t => { renderBase(t); drawSubs(t); }) : renderBase;
 window.listo = document.fonts.ready.then(() => { fitPortada(); ESC.forEach(sc => sc.init && sc.init()); renderAt(0); }).then(() => Promise.all([...[...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })),
   ...[...document.querySelectorAll('video')].map(v => v.readyState >= 2 ? 1 : new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); v.load(); }))]));
 

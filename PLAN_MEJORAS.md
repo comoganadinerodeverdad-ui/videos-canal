@@ -88,3 +88,31 @@ Mismo estilo 3D de dibujos que esta aula (adjunta aula.jpg), formato vertical 9:
 | Etapa actual (0–1000): llegar a gente que NO te sigue: reels con gancho fuerte en el 1.er segundo, «Reels de prueba» de Instagram (se enseñan solo a no seguidores), publicar con constancia, perfil claro (bio + destacados) y compartir las fichas en grupos de maestros | yo preparo; Nico publica | prioridad ahora |
 | Comentar o seguir de forma automática | — | **NO** (Instagram lo castiga) |
 
+
+## 7. Lo que aprendemos de @rinconprofe en TikTok (20-dic; Nico: «sin perder mi identidad y a quién va dirigido lo que enseño»)
+Análisis con vidIQ de sus 10 últimos vídeos y, escena a escena, del más visto.
+- **Qué es:** la cuenta de una empresa (4Docentes, Mi Destino Docente, preparia.cat). Sube un vídeo al día de 50 a 60 s, siempre
+  con la misma plantilla, y anuncia herramientas gratis. Tiene 3.769 seguidores, muy pocos para sus visitas: se comparte, pero
+  no crea comunidad.
+- **Funciona** un problema urgente y concreto resuelto con algo gratis:
+  - destino a 90 km: 75 mil visitas, 1.400 compartidos y 2.300 guardados;
+  - la peli de fin de trimestre: 25 mil;
+  - oposiciones: 19 mil.
+- **No funciona** lo que no resuelve nada urgente: la curiosidad de la goma de pan (813) y la canción de los ODS (411).
+- **Cómo está montado el de 75 mil:**
+  - gancho en forma de pregunta con un número y un «tú» («¿Y si te dan un destino a 90 km?»);
+  - después aprieta el problema y da la solución en 3 bloques (cada problema con su respuesta);
+  - cierra con una prueba («gratis, 120.000 docentes») y la web en pantalla;
+  - cómic 2D con onomatopeyas, un corte cada 2 o 3 s, efectos de sonido en cada acción;
+  - **subtítulos grandes, palabra por palabra, durante todo el vídeo**;
+  - la descripción pide «guarda esto» o «mándaselo a ese compi».
+- **Qué cogemos, SIN perder la identidad de Nico** (su voz, su avatar, Pizarrín, su marca, maestros de primaria y familias, su tono):
+  1. **Versión para TikTok con subtítulos grandes**, palabra a palabra. PRUEBA en el próximo reel, cuando Nico mande el audio (Nico, 20-dic: «no lo hagas hasta que te mande el audio»). El código ya está en `reel_2026-12-22/reel.html` (`?subs`, apagado por defecto) y en `capturar.js --query subs`.
+     Instagram sigue con la versión de siempre. Ver si en TikTok la gente lo ve más tiempo.
+  2. **Ganchos de problema urgente con un número y un «tú»**, dentro de sus temas de primaria (notas, familias, evaluar por
+     criterios, rabietas, deberes…). Proponerlos en los guiones nuevos, sin tocar nunca un guion ya grabado.
+  3. **La web como solución gratis** en el centro del vídeo cuando haya fichas: «ya está hecho, gratis en mi web».
+  4. **Temas ligados al momento del curso:** notas, vuelta de vacaciones, reuniones con familias, primer día.
+  5. **Descripción:** pedir siempre «guárdalo» y «mándaselo a ese compi o a esa familia que…».
+- **Qué NO cogemos:** la voz sintética, la cuenta de empresa, los anuncios, las curiosidades sin utilidad y los temas que
+  no son de primaria (oposiciones de otras comunidades, institutos).
