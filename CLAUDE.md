@@ -168,6 +168,15 @@ del carrusel:
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
+## SIN BLENDER desde el reel siguiente al del 24-dic (Nico, 21-dic) — ESTA REGLA MANDA SOBRE LAS DE BLENDER DE MÁS ABAJO
+- «La próxima vez no lo haces con Blender. Utilizas el resto de herramientas, a ver si queda parecido y sin dedicarle tanto tiempo,
+  porque Blender tarda muchísimo. Three.js sobre todo, que es bastante buena, o el resto.» Así va más rápido y gasta menos créditos.
+- Las escenas 3D se hacen con **Three.js** (la principal: objetos con luz y sombras, materiales de la marca, cámara viva) y, según el
+  guion, con Manim, Rough.js, tiza, monigotes y personajes. Intenta que queden parecidas a las de Blender (luces, sombras suaves,
+  materiales, objetos que se abren, caen o giran).
+- Donde abajo pone «mínimo 2 escenas de Blender», léelo como **2–3 escenas 3D de Three.js** repartidas y nunca seguidas con la
+  misma composición. La biblioteca de Blender y su código quedan solo de consulta. En el control de calidad, comprobar esas escenas 3D.
+
 ## Dinamismo (lo que lo hace viral)
 - Nunca una pantalla quieta más de 2 s. Cada frase entra animada (deslizar, rebote, zoom, caída o sello).
 - Enseña la idea con un objeto o una tarjeta que la demuestre, mejor que con texto suelto.
