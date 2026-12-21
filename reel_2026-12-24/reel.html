@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La pizarra de Nico · Cinco minutos</title>
+<style>
+  @font-face { font-family: Lora; src: url(fonts/Lora.ttf); font-weight: 400 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-SemiBold.ttf); font-weight: 600; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-ExtraBold.ttf); font-weight: 800; }
+
+  html, body { margin: 0; padding: 0; background: #2D3E36; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #2D3E36; }
+  .scene { position: absolute; inset: 0; display: none; transform-origin: 50% 45%; }
+  .part { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  /* .o = punto de anclaje; .c = contenido centrado en él; .cb = contenido apoyado en él (pies) */
+  .o { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+  .c { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+  .cb { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); }
+  .cb img { display: block; }
+  svg { display: block; overflow: visible; }
+  .ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+  .title { font-family: Lora; font-weight: 700; font-size: 60px; color: #F1EAD6; text-transform: uppercase;
+           letter-spacing: 1px; white-space: nowrap; text-align: center; text-shadow: 0 5px 0 #1B261F; }
+  .label { font-family: Poppins; font-weight: 700; font-size: 29px; color: #C4A470; letter-spacing: 5px;
+           white-space: nowrap; padding-bottom: 12px; border-bottom: 3px solid #C4A470; }
+  .card { width: 790px; box-sizing: border-box; padding: 42px 50px 48px; background: #F1EAD6;
+          border: 6px solid #1B261F; border-radius: 40px; box-shadow: 0 12px 0 #1B261F;
+          font-family: Lora; font-weight: 700; font-size: 72px; line-height: 1.16; color: #1B261F; text-align: center; }
+  /* PORTADA CON TÍTULO GRANDE (regla de Nico, 12-dic): el gancho es lo más grande, legible a 200 px de ancho,
+     centrado dentro del recorte 3:4 de la cuadrícula (y 240–1680). fitPortada() ajusta la letra al ancho. */
+  .portada { width: 860px; box-sizing: border-box; padding: 40px 34px 50px; background: #F1EAD6;
+             border: 8px solid #1B261F; border-radius: 46px; box-shadow: 0 14px 0 #1B261F;
+             font-family: Lora; font-weight: 700; font-size: 150px; line-height: 1.04; color: #1B261F; text-align: center; }
+  .portada .ln { display: table; margin: 0 auto; white-space: nowrap; }
+  .pill { font-family: Poppins; font-weight: 700; font-size: 34px; color: #1B261F; background: #C4A470;
+          border: 5px solid #1B261F; border-radius: 999px; padding: 10px 34px; box-shadow: 0 7px 0 #1B261F; white-space: nowrap; }
+  .kw { font-family: Lora; font-weight: 700; text-transform: uppercase; white-space: nowrap; position: relative;
+        text-shadow: 0 6px 0 #1B261F; letter-spacing: 1px; display: inline-block; }
+  .chalk { font-family: Lora; font-weight: 700; color: #F1EAD6; white-space: nowrap; opacity: .94;
+           text-shadow: 0 0 3px rgba(241, 234, 214, .45); }
+  .chalkrow { font-family: Poppins; font-weight: 600; font-size: 42px; color: #F1EAD6; white-space: nowrap; opacity: .94;
+              display: flex; align-items: center; gap: 22px; text-shadow: 0 0 3px rgba(241, 234, 214, .4); }
+  .hl { display: inline-block; position: relative; transform-origin: 50% 60%; }
+  .u { position: absolute; left: -3%; width: 106%; bottom: -10px; height: 18px; }
+  .u path, .dp { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .u path { stroke-width: 5; }
+  .bubble { background: #F1EAD6; border: 6px solid #1B261F; border-radius: 34px; box-shadow: 0 10px 0 #1B261F; }
+  .row { display: flex; align-items: center; gap: 20px; font-family: Poppins; font-weight: 700; font-size: 40px;
+         color: #1B261F; white-space: nowrap; }
+  .credit { width: 830px; box-sizing: border-box; background: rgba(27, 38, 31, .94); border: 4px solid #C4A470;
+            border-radius: 30px; padding: 26px 30px 30px; font-family: Poppins; font-weight: 600; font-size: 34px;
+            line-height: 1.45; color: #F1EAD6; text-align: center; box-shadow: 0 10px 0 #1B261F; }
+  .credit .ln { display: block; }
+  .v3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #s2_cv canvas, #s6_cv canvas { display: block; }
+  .nv img { display: block; width: 110px; height: 110px; filter: drop-shadow(0 4px 0 #1B261F); }
+</style>
+<script src="lib/three.min.js"></script>
+<script src="lib/rough.js"></script>
+<script src="tiempos.js"></script>
+<script src="personaje/poses.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// =====================================================================
+//  Paleta del canal (+ tonos de piel y madera para el aula)
+// =====================================================================
+const C = { bg:'#2D3E36', gold:'#C4A470', cream:'#F1EAD6', coral:'#E5836F', yellow:'#F0CD5A',
+            mint:'#8FCFAE', blue:'#8DBBD6', dark:'#1B261F', red:'#D9453B', line:'#B8B09A',
+            board:'#22302A', boardIn:'#3C5A4B', goldDark:'#A98A57', wall2:'#283830',
+            wood:'#8A6B42', woodDark:'#6E5434', floor:'#4E3F2A', iris:'#5A3A22' };
+const SKIN = { a: ['#F3CBA6', '#D9A57E'], b: ['#B27650', '#8B5536'] };
+
+// =====================================================================
+//  Utilidades de animación: cada fotograma es función pura del tiempo
+// =====================================================================
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const pr = (t, t0, d) => cl((t - t0) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eBack = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const eEl = p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -9 * p) * Math.sin((p * 9 - .75) * (2 * Math.PI / 3)) + 1;
+const eBounce = p => { const n = 7.5625, d = 2.75;
+  if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
+  if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+const TAU = Math.PI * 2;
+const cache = {};
+const G = id => cache[id] || (cache[id] = document.getElementById(id));
+
+function M(...a) {
+  const q = { x: 0, y: 0, s: 1, sx: 1, sy: 1, r: 0, o: 1 };
+  for (const z of a) { if (!z) continue;
+    q.x += z.x || 0; q.y += z.y || 0; q.r += z.r || 0;
+    q.s *= z.s ?? 1; q.sx *= z.sx ?? 1; q.sy *= z.sy ?? 1; q.o *= z.o ?? 1; }
+  return q;
+}
+function S(id, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.style.transform = `translate(${q.x.toFixed(2)}px,${q.y.toFixed(2)}px) rotate(${q.r.toFixed(2)}deg) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)},${Math.max(1e-4, q.s * q.sy).toFixed(4)})`;
+  e.style.opacity = cl(q.o).toFixed(3);
+}
+function A(id, cx, cy, ...a) {
+  const e = G(id); if (!e) return; const q = M(...a);
+  e.setAttribute('transform', `translate(${(q.x + cx).toFixed(2)} ${(q.y + cy).toFixed(2)}) rotate(${q.r.toFixed(2)}) scale(${Math.max(1e-4, q.s * q.sx).toFixed(4)} ${Math.max(1e-4, q.s * q.sy).toFixed(4)}) translate(${-cx} ${-cy})`);
+  e.setAttribute('opacity', cl(q.o).toFixed(3));
+}
+function E(t, t0, k = 'up', d = .55) {
+  if (t < t0) return { o: 0 };
+  const p = pr(t, t0, d), fo = cl((t - t0) / (d * .3));
+  switch (k) {
+    case 'up':    return { y: (1 - eBack(p)) * 170, o: fo };
+    case 'down':  return { y: -(1 - eBack(p)) * 170, o: fo };
+    case 'left':  return { x: -(1 - eBack(p)) * 850, r: -(1 - eOut(p)) * 10, o: fo };
+    case 'right': return { x: (1 - eBack(p)) * 850, r: (1 - eOut(p)) * 10, o: fo };
+    case 'pop':   return { s: Math.max(.001, eEl(p)), o: fo };
+    case 'zoom':  return { s: .2 + .8 * eBack(p), o: fo };
+    case 'drop':  return { y: -(1 - eBounce(p)) * 750, o: fo };
+    case 'stamp': return { s: 1 + (1 - eOut(p)) * 2.2, r: -(1 - eOut(p)) * 25, o: fo };
+    case 'fade':  return { o: eOut(p) };
+  }
+}
+function X(t, t0, d = .3) { if (t < t0) return {}; const p = eInOut(pr(t, t0, d)); return { s: 1 - .6 * p, o: 1 - p, y: -30 * p }; }
+const bob = (t, a = 8, f = .5, ph = 0) => ({ y: a * Math.sin(TAU * f * t + ph) });
+const sway = (t, a = 2, f = .4, ph = 0) => ({ r: a * Math.sin(TAU * f * t + ph) });
+const breathe = (t, a = .025, f = .45, ph = 0) => ({ s: 1 + a * Math.sin(TAU * f * t + ph) });
+const pulse = (t, t0, a = .2, d = .45) => { const p = pr(t, t0, d); return { s: 1 + a * Math.sin(Math.PI * p) }; };
+const shake = (t, t0, a = 6, d = .45) => { const p = pr(t, t0, d); return { r: (p > 0 && p < 1) ? a * Math.sin(p * Math.PI * 6) * (1 - p) : 0 }; };
+const hop = (t, t0, h = 40, d = .4) => { const p = pr(t, t0, d); return { y: -h * Math.sin(Math.PI * p) }; };
+function drawP(id, p) { const e = G(id); if (e) { e.style.strokeDashoffset = (1 - cl(p)).toFixed(4); e.style.opacity = p > .001 ? 1 : 0; } }
+function reveal(id, p) { const e = G(id); if (e) e.firstElementChild.style.clipPath = `inset(-20% ${(100 - 100 * cl(p)).toFixed(2)}% -20% -5%)`; }
+function HL(id, t, t0, col, amt = .18) {
+  const e = G(id); if (!e) return;
+  e.style.color = t >= t0 ? col : '';
+  S(id, pulse(t, t0, amt, .5));
+  const u = G(id + '_u'); if (u) { u.style.stroke = col; drawP(id + '_u', eOut(pr(t, t0 + .08, .45))); }
+}
+// Palabra clave grande: entra con rebote y se subraya
+function KW(id, t, t0, col, ...extra) {
+  S(id, E(t, t0, 'pop', .65), ...extra);
+  const u = G(id + 'k_u'); if (u) { u.style.stroke = col; drawP(id + 'k_u', eOut(pr(t, t0 + .2, .45))); }
+}
+// Voz: envolvente (0-1) en el instante global t, para que el maestro "hable"
+let GT = 0;
+function voz(t = GT) { const s = window.VOZ_ENV || ''; const i = Math.floor(t * 30); return i >= 0 && i < s.length ? (+s[i]) / 9 : 0; }
+
+// =====================================================================
+//  Constructores
+// =====================================================================
+const O = (id, x, y, inner, cls = '', style = '') =>
+  `<div class="o" id="${id}" style="left:${x}px;top:${y}px"><div class="${cls.includes('cb') ? '' : 'c '}${cls}" style="${style}">${inner}</div></div>`;
+const U = id => `<svg class="u" viewBox="0 0 100 14" preserveAspectRatio="none"><path id="${id}_u" pathLength="1" d="M2 9 Q 26 3 50 8 T 98 6"/></svg>`;
+const hl = (id, txt) => `<span class="hl" id="${id}">${txt}${U(id)}</span>`;
+const kw = (id, x, y, txt, col, size) => O(id, x, y, `<span class="kw" style="color:${col};font-size:${size}px">${txt}${U(id + 'k')}</span>`);
+const portada = lineas => lineas.map(l => `<span class="ln">${l}</span>`).join('');
+// Ajusta la letra de cada tarjeta de portada para que la línea más larga llene el ancho (tope 210 px, mínimo 160 px: regla de Nico del 18-dic).
+function fitPortada() {
+  document.querySelectorAll('.portada').forEach(c => {
+    c.style.fontSize = '210px';
+    const ancho = (c.clientWidth - 68) * .9, max = Math.max(...[...c.querySelectorAll('.ln')].map(l => l.scrollWidth));
+    const fs = Math.max(160, Math.min(210, Math.floor(210 * ancho / max)));
+    c.style.fontSize = fs + 'px';
+    if (fs === 160 && max * 160 / 210 > ancho) console.warn('PORTADA: el título no cabe ni a 160 px; acórtalo o pártelo en más líneas');
+  });
+}
+const svgFull = inner => `<svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920">${inner}</svg>`;
+
+function arrow(id, x0, y0, cx, cy, x1, y1, col, w = 9) {
+  const ang = Math.atan2(y1 - cy, x1 - cx) * 180 / Math.PI;
+  return `<path id="${id}" class="dp" pathLength="1" d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" stroke="${col}" stroke-width="${w}"/>
+    <g id="${id}_h" opacity="0"><path d="M${x1 - 26} ${y1 - 17} L${x1} ${y1} L${x1 - 26} ${y1 + 17}" transform="rotate(${ang} ${x1} ${y1})"
+      fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function arrowAt(id, t, t0, d = .6) {
+  const p = eInOut(pr(t, t0, d)); drawP(id, p);
+  const h = G(id + '_h'); if (h) h.setAttribute('opacity', p > .9 ? 1 : 0);
+}
+
+// ---------- Aula (fondo) ----------------------------------------------
+// vista: 'aula' (plano general) · 'pizarra' (acercado a la pizarra) · 'cerca' (primer plano, fondo desenfocado)
+const VISTA = {                       // escala de la foto (756x1344), desplazamiento y franja oscura superior
+  aula:    { k: 1080 / 756, x: 0, y: 0, a: 430, b: 700 },
+  pizarra: { k: 2.83, x: -528, y: -1096, a: 300, b: 390 },
+  cerca:   { k: 2.2, x: -292, y: -980, a: 540, b: 820, blur: 5 },
+};
+function aula(id, { pizarra = true, vista, luz = true } = {}) {
+  const v = VISTA[vista || (pizarra ? 'pizarra' : 'aula')], g = 'rgba(45,62,54,';
+  return `<div id="${id}_bg" style="position:absolute;left:${v.x}px;top:${v.y}px;width:${756 * v.k}px;height:${1344 * v.k}px;transform-origin:${540 - v.x}px ${960 - v.y}px">
+      <img src="personaje/aula.jpg" style="width:100%;height:100%;display:block;${v.blur ? `filter:blur(${v.blur}px) brightness(.9)` : ''}"></div>
+    ${luz ? luzVentana(id) : ''}
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, ${g}.95) 0px, ${g}.9) ${v.a}px, ${g}.08) ${v.b}px, rgba(27,38,31,.18) 1920px)"></div>`;
+}
+// Luz que cambia (Nico, 12-dic): haces de sol desde las ventanas de la derecha que se mueven despacio,
+// y una nube que pasa de vez en cuando y baja la luz. Se pinta encima de la foto y debajo de los personajes.
+function luzVentana(id) {
+  const haz = (i, x, w) => `<div id="${id}_hz${i}" style="position:absolute;left:${x}px;top:-300px;width:${w}px;height:2700px;
+    transform-origin:50% 0;background:linear-gradient(to right, rgba(255,232,180,0), rgba(255,236,190,.95) 50%, rgba(255,232,180,0));filter:blur(22px)"></div>`;
+  return `<div id="${id}_luz" style="position:absolute;inset:0;mix-blend-mode:soft-light;pointer-events:none">
+      ${haz(0, 760, 170)}${haz(1, 980, 120)}${haz(2, 1180, 210)}</div>
+    <div id="${id}_sol" style="position:absolute;inset:0;mix-blend-mode:overlay;pointer-events:none;
+      background:radial-gradient(ellipse 620px 900px at 1080px 900px, rgba(255,226,170,.6), rgba(255,226,170,0) 70%)"></div>`;
+}
+function drawLuz(id, tg) {
+  const nube = .62 + .38 * (.5 + .5 * Math.sin(TAU * .07 * tg)) * (.75 + .25 * Math.sin(TAU * .19 * tg + 2));
+  for (let i = 0; i < 3; i++)
+    S(id + '_hz' + i, { x: 40 * Math.sin(TAU * .04 * tg + i * 1.7), r: 38 + 2.5 * Math.sin(TAU * .05 * tg + i), o: nube * (.75 + .25 * Math.sin(TAU * .23 * tg + i * 2.1)) });
+  S(id + '_sol', { o: .55 + .45 * nube });
+}
+// La foto respira: deriva lenta para que el fondo nunca esté quieto
+function drawAula(id, t, tg) {
+  S(id + '_bg', { x: 10 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.015 + .012 * Math.sin(TAU * .05 * tg) });
+  if (G(id + '_luz')) drawLuz(id, tg);
+}
+
+// ---------- Fondos nuevos (Gemini, 576x1024): rincón de lectura, pasillo, patio y escritorio en casa ----------
+// fondo(id, 'rincon_lectura' | 'pasillo' | 'patio' | 'escritorio_casa', { blur, franja }): a pantalla completa,
+// con deriva lenta (sin pasar del 125 %), desenfoque opcional detrás de los personajes y franja verde arriba si hay texto suelto.
+function fondo(id, nombre, { blur = 0, franja = true } = {}) {
+  const g = 'rgba(45,62,54,';
+  return `<div id="${id}_bg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px">
+      <img src="personaje/fondos/${nombre}.jpg" style="width:100%;height:100%;display:block;${blur ? `filter:blur(${blur}px) brightness(.92)` : ''}"></div>
+    ${franja ? `<div style="position:absolute;inset:0;background:linear-gradient(to bottom, ${g}.92) 0px, ${g}.8) 330px, ${g}0) 640px, rgba(27,38,31,.15) 1920px)"></div>` : ''}`;
+}
+function drawFondo(id, t, tg) {
+  S(id + '_bg', { x: 9 * Math.sin(TAU * .045 * tg), y: 5 * Math.sin(TAU * .06 * tg + 1), s: 1.045 + .015 * Math.sin(TAU * .05 * tg) });
+}
+
+// ---------- Personajes recortados (alumnos y poses nuevas) -------------
+function pj(id, name, x, feetY, h) {
+  return O(id + '_sh', x, feetY, `<div style="width:${h * POSES2[name] * .75}px;height:${h * .05}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
+    O(id, x, feetY, `<img src="personaje/${name}.png" style="height:${h}px;width:${h * POSES2[name]}px">`, 'cb');
+}
+// Respira (se estira un poco desde los pies) y se balancea
+function setPj(id, t, ph = 0, ...extra) {
+  S(id, { sy: 1 + .014 * Math.sin(TAU * .7 * t + ph), r: .8 * Math.sin(TAU * .35 * t + ph) }, ...extra);
+  const q = M(...extra), pz = pisoDe(extra);
+  S(id + '_sh', pz ? { x: pz.x, y: pz.y, s: pz.s, o: q.o * .9 } : { x: q.x, o: q.o * .9 });
+}
+// Caminar por el aula (Nico, 12-dic): el personaje llega a su sitio andando desde otro punto, con pasos
+// (rebote y balanceo) y más pequeño cuando está al fondo. desde = { x, y, s } respecto a su sitio final:
+// y negativa y s < 1 = viene desde el fondo del aula. Se usa igual con setPj y setMaestro.
+function camina(t, t0, d, desde = {}, paso = 2.1) {
+  const p = eInOut(pr(t, t0, d)), anda = t > t0 && t < t0 + d, k = Math.sin(Math.PI * pr(t, t0, d));
+  const dx = (desde.x || 0) * (1 - p), dy = (desde.y || 0) * (1 - p), sc = lerp(desde.s ?? 1, 1, p);
+  const f = anda ? Math.sin(TAU * paso * (t - t0)) : 0;
+  return { x: dx, y: dy - (anda ? 16 * k * Math.abs(f) : 0), s: sc, r: 3.5 * k * f, piso: { x: dx, y: dy, s: sc } };
+}
+const pisoDe = extra => (extra.find(z => z && z.piso) || {}).piso;
+// Cambio de pose: la nueva entra con un pequeño rebote
+const poseOn = (t, t0, t1 = 1e9) => ({ o: t >= t0 && t < t1 ? 1 : 0, ...(t >= t0 ? { s: 1 + .07 * Math.exp(-7 * (t - t0)) * Math.cos(18 * (t - t0)) } : {}) });
+
+// ---------- Maestro (tu personaje) -------------------------------------
+const POSE = { saludo: .522, explica: .508, libro: .549, bienvenida: .665 }; // ancho/alto (las poses nuevas, en POSES2)
+function maestro(id, pose, x, feetY, h = 800) {
+  const r = POSE[pose] || POSES2['maestro_' + pose], w = h * r, c = (window.CARAS || {})[pose];
+  // Poses de frente: capas de boca (habla / abierta) y ojos cerrados encima, que siguen tu voz y parpadean
+  const capas = c ? ['boca_habla', 'boca_abierta', 'ojos_cerrados'].map(n => {
+    const m = PARCHES[n], fw = c.w * w;
+    return `<img id="${id}_${n}" src="personaje/${n}.png" style="position:absolute;left:${(c.x * w + m.x * fw).toFixed(1)}px;top:${(c.y * h + m.y * fw).toFixed(1)}px;width:${(m.w * fw).toFixed(1)}px;opacity:0">`;
+  }).join('') : '';
+  return O(id + '_sh', x, feetY, `<div style="width:${h * .42}px;height:${h * .055}px;border-radius:50%;background:rgba(27,38,31,.45)"></div>`) +
+    O(id, x, feetY, `<div style="position:relative;width:${w}px;height:${h}px"><img src="personaje/maestro_${pose}.png" style="height:${h}px;width:${w}px;display:block">${capas}</div>`, 'cb');
+}
+// Boca: DESACTIVADA (Nico, 12-dic: «todo bien excepto el movimiento de boca; si no se puede mejorar, quítalo»).
+// El avatar sigue la voz con el cuerpo (sube y se estira un poco al hablar) y parpadea. HABLA = true la reactiva.
+const HABLA = false;
+// Flota suavemente, se balancea y "habla" con la voz: abre la boca según la envolvente y parpadea cada ~3 s
+function setMaestro(id, t, ...extra) {
+  const v = voz();
+  const fl = 10 * Math.sin(TAU * .55 * t);
+  S(id, { y: -14 + fl - 7 * v, sy: 1 + .012 * v, r: 1.2 * Math.sin(TAU * .4 * t) }, ...extra);
+  const q = M(...extra), pz = pisoDe(extra);
+  S(id + '_sh', { x: pz ? pz.x : q.x, y: pz ? pz.y : 0, s: pz ? pz.s : 1, o: q.o * .9, sx: 1 - .1 * (fl + 10) / 20 });
+  const bh = G(id + '_boca_habla');
+  if (bh) {
+    // Boca más fina (12-dic): sílabas a ritmo irregular (~5 por segundo, nunca idénticas), fundido corto entre
+    // boca cerrada, entreabierta y abierta, y la abierta se estira según lo fuerte que hablas. En las pausas, cerrada.
+    const sil = Math.abs(Math.sin(Math.PI * (4.6 * GT + .35 * Math.sin(TAU * 1.3 * GT) + .2 * Math.sin(TAU * 2.9 * GT + 1))));
+    const lv = v < .08 ? 0 : v * (.45 + .55 * sil);
+    const ab = cl((lv - .58) / .1), ha = cl((lv - .16) / .08) * (1 - ab);
+    bh.style.opacity = HABLA ? ha.toFixed(3) : 0;
+    const ba = G(id + '_boca_abierta');
+    ba.style.opacity = HABLA ? ab.toFixed(3) : 0;
+    ba.style.transformOrigin = '50% 30%'; ba.style.transform = `scaleY(${(.86 + .22 * cl(v)).toFixed(3)})`;
+    const ph = [...id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 7 * .41, c = (GT + ph) % 3.3;
+    G(id + '_ojos_cerrados').style.opacity = c > 3.17 ? 1 : 0;
+  }
+}
+
+// ---------- Mascota Pizarrín --------------------------------------------
+function piz(id, w = 240) {
+  const h = w * 320 / 300, d = C.dark;
+  return `<svg width="${w}" height="${h}" viewBox="-40 -10 300 320">
+    <g id="${id}_legL"><line x1="78" y1="200" x2="74" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="64" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_legR"><line x1="142" y1="200" x2="146" y2="272" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="156" cy="280" rx="24" ry="11" fill="${C.coral}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armL"><path d="M16 120 Q-6 142 -16 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="-17" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <g id="${id}_armR"><path d="M204 120 Q226 142 236 170" fill="none" stroke="${d}" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="237" cy="174" r="12" fill="${C.cream}" stroke="${d}" stroke-width="5"/></g>
+    <rect x="10" y="20" width="200" height="186" rx="18" fill="${C.gold}" stroke="${d}" stroke-width="7"/>
+    <rect x="27" y="37" width="166" height="152" rx="9" fill="${C.boardIn}" stroke="${d}" stroke-width="4"/>
+    <path d="M42 60 q8 -9 16 0 t16 0" fill="none" stroke="${C.cream}" stroke-opacity=".45" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M150 172 h26 M156 164 v16" fill="none" stroke="${C.cream}" stroke-opacity=".4" stroke-width="3.5" stroke-linecap="round"/>
+    <g id="${id}_eL"><ellipse cx="80" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pL" cx="80" cy="101" r="9.5" fill="${d}"/></g>
+    <g id="${id}_eR"><ellipse cx="140" cy="98" rx="22" ry="26" fill="${C.cream}" stroke="${d}" stroke-width="4"/>
+      <circle id="${id}_pR" cx="140" cy="101" r="9.5" fill="${d}"/></g>
+    <circle cx="60" cy="140" r="9" fill="${C.coral}" opacity=".65"/><circle cx="160" cy="140" r="9" fill="${C.coral}" opacity=".65"/>
+    <path id="${id}_m" d="M92 144 Q110 160 128 144" fill="none" stroke="${C.cream}" stroke-width="5.5" stroke-linecap="round"/>
+    <ellipse id="${id}_mo" cx="110" cy="150" rx="9" ry="11" fill="${d}" stroke="${C.cream}" stroke-width="4" opacity="0"/>
+    <rect x="28" y="200" width="164" height="11" rx="4" fill="${C.goldDark}" stroke="${d}" stroke-width="3.5"/>
+  </svg>`;
+}
+const PIZ_FEET = w => 140 * w / 300; // del centro de Pizarrín a sus pies
+function blinkV(t, ph = 0) { const c = ((t + ph) % 2.9); const dd = Math.abs(c - 2.75); return dd < .1 ? .12 + .88 * dd / .1 : 1; }
+function setPiz(id, t, o = {}) {
+  const { look = [0, 0], blink = blinkV(t, o.ph || 0), legL = 0, legR = 0, armL = 0, armR = 0, mouth = 1, wow = 0 } = o;
+  for (const s of ['L', 'R']) {
+    const cx = s === 'L' ? 80 : 140;
+    A(id + '_e' + s, cx, 98, { sy: blink });
+    const p = G(id + '_p' + s); p.setAttribute('transform', `translate(${look[0]} ${look[1]})`); p.setAttribute('r', 9.5 * (1 + .35 * wow));
+  }
+  A(id + '_legL', 78, 200, { r: legL }); A(id + '_legR', 142, 200, { r: legR });
+  A(id + '_armL', 16, 120, { r: armL }); A(id + '_armR', 204, 120, { r: armR });
+  G(id + '_m').setAttribute('d', `M92 144 Q110 ${144 + 16 * mouth} 128 144`);
+  G(id + '_m').setAttribute('opacity', wow > .5 ? 0 : 1); G(id + '_mo').setAttribute('opacity', wow > .5 ? 1 : 0);
+}
+const walk = (t, on) => on ? { legL: 22 * Math.sin(TAU * 2.4 * t), legR: -22 * Math.sin(TAU * 2.4 * t) } : {};
+const walkBob = (t, on) => on ? { y: -7 * Math.abs(Math.sin(TAU * 2.4 * t)) } : {};
+const pizShadow = (id, x, y, w) => O(id, x, y, `<div style="width:${w * .6}px;height:${w * .08}px;border-radius:50%;background:rgba(27,38,31,.4)"></div>`);
+
+// ---------- Alumnos (dibujados, genéricos) ------------------------------
+// style: 'corto' | 'coleta' | 'rizos'
+function child(id, { skin, shirt, hair, style, w = 380 }) {
+  const [sk, skD] = skin, d = C.dark, h = w * 560 / 400;
+  const back = style === 'coleta'
+    ? `<path d="M262 120 C350 96 376 214 334 296 C320 250 300 216 276 198 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+       <circle cx="288" cy="140" r="15" fill="${C.coral}" stroke="${d}" stroke-width="5"/>`
+    : style === 'rizos'
+    ? `<g fill="${hair}" stroke="${d}" stroke-width="6">${[[118, 150, 46], [150, 104, 50], [206, 86, 54], [262, 104, 50], [292, 154, 44], [100, 206, 34], [302, 210, 32]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`
+    : '';
+  const front = style === 'corto'
+    ? `<path d="M104 214 C92 122 148 78 206 80 C274 82 314 128 298 214 C290 180 272 158 252 150 C240 172 196 172 178 148 C160 170 128 172 110 192 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+       <path d="M200 82 C214 60 236 58 246 70 C230 70 220 76 214 90 Z" fill="${hair}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/>`
+    : style === 'coleta'
+    ? `<path d="M104 220 C96 118 156 78 204 80 C266 82 308 124 298 220 C286 170 248 134 200 130 C160 138 124 170 104 220 Z" fill="${hair}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>`
+    : `<g fill="${hair}" stroke="${d}" stroke-width="5">${[[140, 128, 30], [178, 112, 32], [222, 112, 32], [262, 130, 30]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+  const eye = (s, cx) => `<g id="${id}_e${s}"><ellipse cx="${cx}" cy="214" rx="21" ry="23" fill="#FFFFFF" stroke="${d}" stroke-width="4"/>
+      <g id="${id}_i${s}"><circle cx="${cx}" cy="217" r="13" fill="${C.iris}"/><circle cx="${cx}" cy="217" r="7" fill="${d}"/><circle cx="${cx - 5}" cy="211" r="4.5" fill="#fff"/></g></g>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 400 560">
+    <path d="M176 290 L176 378 Q200 392 224 378 L224 290 Z" fill="${skD}" stroke="${d}" stroke-width="5"/>
+    <g id="${id}_body"><path d="M58 560 C56 434 96 386 176 372 Q200 398 224 372 C304 386 344 434 342 560 Z" fill="${shirt}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M176 372 L200 412 L224 372" fill="none" stroke="${d}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M120 470 Q128 520 120 560 M280 470 Q272 520 280 560" fill="none" stroke="${d}" stroke-width="4" opacity=".5"/></g>
+    <g id="${id}_head">
+      ${back}
+      <ellipse cx="106" cy="224" rx="19" ry="27" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <ellipse cx="294" cy="224" rx="19" ry="27" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <path d="M200 96 C270 96 298 150 296 216 C294 290 252 330 200 330 C148 330 106 290 104 216 C102 150 130 96 200 96 Z" fill="${sk}" stroke="${d}" stroke-width="6"/>
+      ${front}
+      <g id="${id}_brL"><path d="M146 172 Q168 160 190 170" fill="none" stroke="${d}" stroke-width="8" stroke-linecap="round"/></g>
+      <g id="${id}_brR"><path d="M210 170 Q232 160 254 172" fill="none" stroke="${d}" stroke-width="8" stroke-linecap="round"/></g>
+      ${eye('L', 168)}${eye('R', 232)}
+      <path d="M200 232 Q190 256 206 258" fill="none" stroke="${skD}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="140" cy="262" r="14" fill="${C.coral}" opacity=".45"/><circle cx="260" cy="262" r="14" fill="${C.coral}" opacity=".45"/>
+      <path id="${id}_m" d="M178 282 Q200 300 222 282" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round"/>
+      <path id="${id}_mo" d="M174 278 Q200 318 226 278 Z" fill="${d}" stroke="${d}" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+    </g>
+  </svg>`;
+}
+// look=[dx,dy] (píxeles del iris), tilt (grados), smile (-1 triste … 1 contento), open (boca abierta), brow (subir cejas), frown (ceño)
+function setChild(id, t, { look = [0, 0], tilt = 0, smile = .6, open = 0, brow = 0, frown = 0, ph = 0 } = {}) {
+  A(id + '_head', 200, 340, { r: tilt });
+  for (const [s, cx] of [['L', 168], ['R', 232]]) {
+    A(id + '_e' + s, cx, 214, { sy: blinkV(t, ph) });
+    G(id + '_i' + s).setAttribute('transform', `translate(${look[0]} ${look[1]})`);
+  }
+  A(id + '_brL', 168, 168, { y: -brow, r: frown * 12 });
+  A(id + '_brR', 232, 168, { y: -brow, r: -frown * 12 });
+  G(id + '_m').setAttribute('d', `M178 ${284 - 4 * smile} Q200 ${284 + 18 * smile} 222 ${284 - 4 * smile}`);
+  G(id + '_m').setAttribute('opacity', open > .5 ? 0 : 1);
+  G(id + '_mo').setAttribute('opacity', open > .5 ? 1 : 0);
+}
+// Pupitre visto de frente, con una hoja encima (en perspectiva) y las manos del alumno
+function pupitre(id, { skin, shirt, grade = null, w = 440 }) {
+  const d = C.dark, [sk] = skin, h = w * 250 / 440;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 440 250">
+    <rect x="34" y="90" width="22" height="160" fill="${C.woodDark}" stroke="${d}" stroke-width="5"/>
+    <rect x="384" y="90" width="22" height="160" fill="${C.woodDark}" stroke="${d}" stroke-width="5"/>
+    <rect x="14" y="86" width="412" height="60" rx="6" fill="${C.wood}" stroke="${d}" stroke-width="6"/>
+    <path d="M40 0 H400 L430 90 H10 Z" fill="${C.gold}" stroke="${d}" stroke-width="6" stroke-linejoin="round"/>
+    <g id="${id}_paper"><g id="${id}_pf">
+      <path d="M150 14 H290 L304 80 H136 Z" fill="${C.cream}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/>
+      <g id="${id}_lines">${[34, 48, 62].map((y, i) => `<path d="M${156 - i * 2} ${y} H${[240, 270, 255][i]}" stroke="${C.line}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>
+      ${grade !== null ? `<g id="${id}_g"><ellipse id="${id}_glow" cx="270" cy="36" rx="34" ry="22" fill="${C.yellow}" opacity="0"/>
+        <ellipse cx="270" cy="36" rx="22" ry="16" fill="${C.cream}" stroke="${C.red}" stroke-width="4.5"/>
+        <text x="270" y="45" text-anchor="middle" font-family="Lora" font-weight="700" font-size="26" fill="${C.red}" transform="scale(1 .8)" style="transform-box:fill-box;transform-origin:center">${grade}</text></g>` : ''}
+    </g>
+    <path id="${id}_pb" d="M150 14 H290 L304 80 H136 Z" fill="#DCD3BC" stroke="${d}" stroke-width="4" stroke-linejoin="round" opacity="0"/></g>
+    <g id="${id}_hands">
+      <path d="M90 -30 Q96 30 128 58" fill="none" stroke="${d}" stroke-width="46" stroke-linecap="round"/>
+      <path d="M90 -30 Q96 30 128 58" fill="none" stroke="${shirt}" stroke-width="36" stroke-linecap="round"/>
+      <ellipse cx="136" cy="62" rx="24" ry="17" fill="${sk}" stroke="${d}" stroke-width="5"/>
+      <path d="M350 -30 Q344 30 312 58" fill="none" stroke="${d}" stroke-width="46" stroke-linecap="round"/>
+      <path d="M350 -30 Q344 30 312 58" fill="none" stroke="${shirt}" stroke-width="36" stroke-linecap="round"/>
+      <ellipse cx="304" cy="62" rx="24" ry="17" fill="${sk}" stroke="${d}" stroke-width="5"/>
+    </g>
+  </svg>`;
+}
+
+// ---------- Hojas, bocadillos y piezas --------------------------------
+function sheet(id, { grade = null, comment = false, w = 300 } = {}) {
+  const h = w * 390 / 300;
+  const lines = grade !== null ? [[105, 150], [145, 140], [200, 258], [240, 236], [280, 258], [320, 200]]
+              : comment ? [[105, 170], [145, 180], [190, 250]]
+              : [[105, 250], [145, 230], [185, 258], [225, 210]];
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 300 390">
+    <rect x="6" y="6" width="288" height="378" rx="22" fill="${C.cream}" stroke="${C.dark}" stroke-width="7"/>
+    <path d="M6 30 Q6 6 30 6 H270 Q294 6 294 30 V60 H6 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="7" stroke-linejoin="round"/>
+    <g id="${id}_lines">${lines.map(([y, x2]) => `<line x1="36" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.line}" stroke-width="10" stroke-linecap="round"/>`).join('')}</g>`;
+  if (grade !== null) s += `<g id="${id}_g"><circle cx="222" cy="128" r="50" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/>
+    <text x="222" y="150" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">${grade}</text></g>`;
+  if (comment) s += `<g id="${id}_bub">${bubbleIcon(198, 92, 1)}</g>
+    <clipPath id="${id}_cp"><rect id="${id}_cr" x="20" y="215" width="0" height="160"/></clipPath>
+    <g clip-path="url(#${id}_cp)">
+      <text x="36" y="262" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">¡Buen inicio!</text>
+      <text x="36" y="306" font-family="Lora" font-weight="700" font-size="31" fill="${C.dark}">Revisa el final</text>
+      <path d="M36 332 Q 120 346 250 328" fill="none" stroke="${C.mint}" stroke-width="7" stroke-linecap="round"/>
+    </g>`;
+  return s + `</svg>`;
+}
+function bubbleIcon(x, y, k = 1, fill = C.mint) {
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <path d="M14 0 H82 Q96 0 96 14 V54 Q96 68 82 68 H40 L20 88 L22 68 H14 Q0 68 0 54 V14 Q0 0 14 0 Z" fill="${fill}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="28" cy="34" r="6" fill="${C.dark}"/><circle cx="48" cy="34" r="6" fill="${C.dark}"/><circle cx="68" cy="34" r="6" fill="${C.dark}"/></g>`;
+}
+const star = (col = C.yellow, k = 1) => `<svg width="${60 * k}" height="${60 * k}" viewBox="-30 -30 60 60"><path d="M0 -26 L7 -8 L26 -8 L11 4 L17 23 L0 12 L-17 23 L-11 4 L-26 -8 L-7 -8 Z" fill="${col}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const gradeBadge = (n, size = 116) => `<svg width="${size}" height="${size}" viewBox="0 0 116 116"><circle cx="58" cy="58" r="52" fill="${C.cream}" stroke="${C.red}" stroke-width="8"/><text x="58" y="80" text-anchor="middle" font-family="Lora" font-weight="700" font-size="64" fill="${C.red}">${n}</text></svg>`;
+const sparkle = (col = C.yellow, k = 1) => `<svg width="${50 * k}" height="${50 * k}" viewBox="-25 -25 50 50"><path d="M0 -22 Q4 -4 22 0 Q4 4 0 22 Q-4 4 -22 0 Q-4 -4 0 -22 Z" fill="${col}" stroke="${C.dark}" stroke-width="3"/></svg>`;
+const chalkBox = id => `<svg width="56" height="56" viewBox="0 0 56 56"><rect x="5" y="5" width="46" height="46" rx="6" fill="none" stroke="${C.cream}" stroke-width="5" opacity=".9"/>
+  <path id="${id}" class="dp" pathLength="1" d="M12 29 L24 41 L50 8" stroke="${C.yellow}" stroke-width="8"/></svg>`;
+const pen = () => `<svg width="70" height="250" viewBox="0 0 70 250"><g transform="rotate(28 35 125)">
+  <rect x="22" y="10" width="28" height="180" rx="12" fill="${C.blue}" stroke="${C.dark}" stroke-width="6"/>
+  <rect x="22" y="60" width="28" height="22" fill="${C.cream}" stroke="${C.dark}" stroke-width="5"/>
+  <path d="M22 188 L36 236 L50 188 Z" fill="${C.gold}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="36" cy="232" r="4" fill="${C.dark}"/></g></svg>`;
+// =====================================================================
+//  ESCENAS — una por frase del guion (texto literal; guion aprobado el 20-dic, voz del 21-dic)
+// =====================================================================
+const ESC = [];
+const HOOK = .2;    // los destellos saltan nada más empezar (golpe del gancho)
+
+// Escenas 3D de Blender (blender/*.webm): se colocan en el fotograma exacto y la captura espera a que estén listos
+const video3d = (id, src) => `<video id="${id}" class="v3d" src="${src}" muted playsinline preload="auto"></video>`;
+function setVideo(id, tc) {
+  const v = G(id); if (!v || v.readyState < 1) return;
+  const tt = cl(tc, 0, (v.duration || 4) - .02);
+  if (Math.abs(v.currentTime - tt) > .004) { v._pend = new Promise(r => v.addEventListener('seeked', r, { once: true })); v.currentTime = tt; }
+}
+const clipMap = (g, g0, c0, g1, c1) => g < g1 ? lerp(c0, c1, cl((g - g0) / Math.max(.01, g1 - g0))) : c1 + (g - g1);
+const escena = id => ESC.find(e => e.id === id);
+window.esperaFrame = () => Promise.all([...document.querySelectorAll('video')].map(v => v._pend || 1))
+  .then(() => { document.querySelectorAll('video').forEach(v => v._pend = null); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+
+// ---------- Tiza (aprobada el 13-dic): trazos que se dibujan con stroke-dashoffset y la tiza en la punta ----------
+const FILTRO_TIZA = `<filter id="tiza" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="9" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.75" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>`;
+const TIZA_PIEZA = id => `<g id="${id}" opacity="0"><rect x="-11" y="-46" width="22" height="58" rx="6" fill="#F7F1E2" stroke="${C.dark}" stroke-width="3"/><rect x="-11" y="-46" width="22" height="14" rx="5" fill="#E6DCC4"/></g>`;
+function trazos(gid, lista) {   // lista: [inicio, fin, d, color]
+  const g = G(gid);
+  return lista.map(([a, b, d, col]) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); if (col) p.setAttribute('stroke', col);
+    g.appendChild(p); const L = p.getTotalLength(); p.style.strokeDasharray = `${L + 2} ${L + 2}`; p.style.strokeDashoffset = L + 2; return { a, b, p, L }; });
+}
+function dibujaTrazos(P, t) {
+  let tip = null;
+  for (const q of P) { const f = cl((t - q.a) / (q.b - q.a)); q.p.style.strokeDashoffset = (q.L + 2) * (1 - f);
+    if (t >= q.a && t < q.b + .04) { const pt = q.p.getPointAtLength(q.L * f); tip = [pt.x, pt.y]; } }
+  return tip;
+}
+
+
+// ---------- Piezas propias de este reel (Navidad y lectura) ----------
+// Guirnalda de luces de Navidad que parpadean (decoración, fuera de las zonas de texto)
+const LUCES_COL = [C.yellow, C.coral, C.mint, C.blue, C.cream];
+function luces(id, y0 = 150, amp = 45, n = 16) {
+  const Y = x => y0 + amp * Math.sin(Math.PI * (((x + 20) / 560) % 1));
+  let d = ''; for (let x = -20; x <= 1100; x += 10) d += (x === -20 ? 'M' : 'L') + x + ' ' + Y(x).toFixed(1) + ' ';
+  const b = [...Array(n)].map((_, i) => { const x = 20 + i * 1040 / (n - 1), y = Y(x), c = LUCES_COL[i % 5];
+    return `<g transform="translate(${x.toFixed(0)} ${(y + 4).toFixed(0)}) rotate(${(8 * Math.sin(i * 2.3)).toFixed(1)})"><circle id="${id}_g${i}" cx="0" cy="16" r="30" fill="${c}" opacity=".35" filter="url(#${id}_bl)"/>
+      <rect x="-7" y="-6" width="14" height="11" rx="2" fill="${C.dark}"/><ellipse id="${id}_b${i}" cx="0" cy="17" rx="10" ry="15" fill="${c}" stroke="${C.dark}" stroke-width="3"/></g>`; }).join('');
+  return `<svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><filter id="${id}_bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter></defs>
+    <path d="${d}" fill="none" stroke="${C.dark}" stroke-width="4"/>${b}</svg>`;
+}
+function drawLuces(id, t, n = 16) {
+  for (let i = 0; i < n; i++) { const k = .5 + .5 * Math.sin(TAU * (.8 + (i % 3) * .27) * t + i * 1.9);
+    const g = G(id + '_g' + i); if (g) g.setAttribute('opacity', (.12 + .55 * k).toFixed(3));
+    const b = G(id + '_b' + i); if (b) b.setAttribute('fill-opacity', (.6 + .4 * k).toFixed(3)); }
+}
+// Nieve que cae despacio
+function nieve(id, n = 28) { return `<svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920">${[...Array(n)].map((_, i) => `<circle id="${id}${i}" r="${3 + (i * 7) % 6}" fill="#FFFFFF" opacity="${.45 + (i % 4) * .1}"/>`).join('')}</svg>`; }
+function drawNieve(id, t, n = 28) {
+  for (let i = 0; i < n; i++) { const e = G(id + i); if (!e) continue; const v = 70 + (i * 37) % 90, x = (i * 211) % 1080 + 22 * Math.sin(TAU * .3 * t + i), y = ((i * 293) % 1920 + v * (t + 3)) % 1920;
+    e.setAttribute('cx', x.toFixed(1)); e.setAttribute('cy', y.toFixed(1)); }
+}
+// Libro cerrado (portada con estrella)
+const libroS = (col = C.red, w = 200) => `<svg width="${w}" height="${w * 1.25}" viewBox="0 0 200 250"><rect x="30" y="12" width="160" height="230" rx="14" fill="${C.cream}" stroke="${C.dark}" stroke-width="7"/>
+  <rect x="14" y="4" width="160" height="230" rx="14" fill="${col}" stroke="${C.dark}" stroke-width="7"/><rect x="14" y="4" width="32" height="230" rx="10" fill="${C.gold}" stroke="${C.dark}" stroke-width="6"/>
+  <path d="M112 76 l10 22 l24 3 l-18 16 l6 24 l-22 -12 l-22 12 l6 -24 l-18 -16 l24 -3 z" fill="${C.yellow}" stroke="${C.dark}" stroke-width="5"/></svg>`;
+// Ondas de voz que se dibujan (salen hacia la derecha)
+const ondas = (id, col = C.cream, k = 1) => `<svg width="${150 * k}" height="${200 * k}" viewBox="0 0 150 200">${[0, 1, 2].map(i => `<path id="${id}${i}" class="dp" pathLength="1" d="M${20 + i * 40} ${60 - i * 25} Q${55 + i * 48} 100 ${20 + i * 40} ${140 + i * 25}" stroke="${col}" stroke-width="13"/>`).join('')}</svg>`;
+const drawOndas = (id, t, t0) => [0, 1, 2].forEach(i => { const c = ((t - t0 - i * .12) % .9 + .9) % .9; drawP(id + i, t < t0 + i * .12 ? 0 : eOut(cl(c / .35))); const e = G(id + i); if (e && t >= t0) e.style.opacity = (1 - cl((c - .45) / .45)).toFixed(2); });
+// Pesa de gimnasio (leer solo = trabajo)
+const pesa = () => `<svg width="230" height="200" viewBox="0 0 230 200"><path d="M80 60 Q80 18 115 18 Q150 18 150 60" fill="none" stroke="${C.dark}" stroke-width="20"/><path d="M80 60 Q80 18 115 18 Q150 18 150 60" fill="none" stroke="#7C8B84" stroke-width="9"/>
+  <path d="M50 60 H180 L215 185 H15 Z" fill="#5B6B64" stroke="${C.dark}" stroke-width="8" stroke-linejoin="round"/><path d="M62 78 H120" stroke="#8C9C95" stroke-width="9" stroke-linecap="round"/></svg>`;
+const gota = () => `<svg width="40" height="56" viewBox="0 0 40 56"><path d="M20 3 C30 20 37 30 37 38 A17 17 0 0 1 3 38 C3 30 10 20 20 3 Z" fill="${C.blue}" stroke="${C.dark}" stroke-width="4"/></svg>`;
+// Lobo aullando (silueta) y luna
+const lobo = () => `<svg width="420" height="470" viewBox="0 0 300 340"><g fill="${C.dark}" stroke="${C.dark}" stroke-width="4" stroke-linejoin="round">
+  <path d="M104 336 C96 290 98 250 112 222 C96 206 90 186 96 166 L70 130 L44 96 L22 52 L54 78 L60 52 L74 70 L84 40 L96 82 C112 92 124 104 136 118 C176 128 204 168 212 222 C220 260 222 300 218 336 Z"/>
+  <path d="M212 320 C252 318 282 292 286 252 C270 278 244 292 214 292 Z"/></g>
+  <circle cx="86" cy="98" r="6" fill="${C.yellow}"/></svg>`;
+const luna = () => `<svg width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="${C.cream}" stroke="${C.dark}" stroke-width="7"/><circle cx="110" cy="110" r="22" fill="#E3D8BC"/><circle cx="190" cy="180" r="30" fill="#E3D8BC"/><circle cx="120" cy="200" r="14" fill="#E3D8BC"/></svg>`;
+const pausaI = () => `<svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="${C.red}" stroke="${C.dark}" stroke-width="7"/><rect x="34" y="30" width="15" height="50" rx="4" fill="${C.cream}"/><rect x="61" y="30" width="15" height="50" rx="4" fill="${C.cream}"/></svg>`;
+const lunita = () => `<svg width="90" height="90" viewBox="0 0 90 90"><path d="M58 8 A38 38 0 1 0 82 62 A30 30 0 1 1 58 8 Z" fill="${C.yellow}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+const solI = () => `<svg width="96" height="96" viewBox="-48 -48 96 96"><g stroke="${C.dark}" stroke-width="6" stroke-linecap="round">${[...Array(8)].map((_, i) => `<line x1="0" y1="-30" x2="0" y2="-44" transform="rotate(${i * 45})"/>`).join('')}</g><circle r="24" fill="${C.yellow}" stroke="${C.dark}" stroke-width="6"/></svg>`;
+const bocadillo = (inner, col = C.cream) => `<div style="position:relative;padding:18px 26px;background:${col};border:6px solid ${C.dark};border-radius:34px;box-shadow:0 8px 0 ${C.dark}">${inner}
+  <svg style="position:absolute;left:46px;bottom:-46px" width="56" height="52" viewBox="0 0 56 52"><path d="M4 0 L10 46 L46 0" fill="${col}" stroke="${C.dark}" stroke-width="6" stroke-linejoin="round"/><path d="M1 0 H52" stroke="${col}" stroke-width="9"/></svg></div>`;
+const aullido = () => bocadillo(`<span style="font-family:Lora;font-weight:700;font-size:64px;color:${C.dark};white-space:nowrap">¡Auuu!</span>`, C.yellow);
+
+// ---------- Three.js: base común (colores de la marca bien, sombras suaves y lienzo que se puede capturar) ----------
+function tres(cvId, { exp = 1.0 } = {}) {
+  const T3 = THREE; T3.ColorManagement.legacyMode = false;
+  const R = new T3.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920); R.setPixelRatio(1);
+  R.outputEncoding = T3.sRGBEncoding; R.toneMapping = T3.ACESFilmicToneMapping; R.toneMappingExposure = exp;
+  R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap;
+  G(cvId).appendChild(R.domElement);
+  const S3 = new T3.Scene(); S3.background = new T3.Color(C.bg);
+  const cam = new T3.PerspectiveCamera(34, 1080 / 1920, .1, 100);
+  S3.add(new T3.HemisphereLight('#FFF4E0', '#2D3E36', .8));
+  const sol = new T3.DirectionalLight('#FFE9C8', 1.35); sol.position.set(-4, 9, 7); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  Object.assign(sol.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); S3.add(sol);
+  const rec = new T3.DirectionalLight('#BFE0FF', .45); rec.position.set(5, 3, -4); S3.add(rec);
+  const suelo = new T3.Mesh(new T3.CircleGeometry(6, 72), m3('#3A5045', .92)); suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; S3.add(suelo);
+  return { T3, R, S3, cam };
+}
+function m3(c, r = .5, mt = 0, e) { return new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: mt, ...(e ? { emissive: e, emissiveIntensity: 0 } : {}) }); }
+function caja3(w, h, d, c, r = .45) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m3(c, r)); o.castShadow = o.receiveShadow = true;
+  const ed = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), new THREE.LineBasicMaterial({ color: C.dark })); o.add(ed); return o; }
+function pantalla(q, x, y, z) { const v = new THREE.Vector3(x, y, z).project(q.cam); return [(v.x + 1) / 2 * 1080, (1 - v.y) / 2 * 1920]; }
+// Estrella plana (forma de estrella extruida) para las portadas de los libros en 3D
+function estrella3(r, c, h = .04) { const s = new THREE.Shape();
+  for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; i ? s.lineTo(rr * Math.cos(a), rr * Math.sin(a)) : s.moveTo(rr * Math.cos(a), rr * Math.sin(a)); }
+  const o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false }), m3(c, .3, 0, c)); o.material.emissiveIntensity = .4; o.castShadow = true; return o; }
+// Luces de colores en 3D (pequeñas esferas que brillan) para el toque de Navidad
+function luces3(q, n, f) { return [...Array(n)].map((_, i) => { const c = LUCES_COL[i % 5], o = new q.T3.Mesh(new q.T3.SphereGeometry(.07, 16, 12), m3(c, .3, 0, c)); o.material.emissiveIntensity = 1.2; o.position.set(...f(i)); q.S3.add(o); return o; }); }
+
+// 1 · GANCHO / PORTADA: «Esta Navidad solo te pido cinco minutos.» (Blender 1: el reloj de arena de cinco minutos) --
+ESC.push({
+  id: 's1_gancho', cola: .4,
+  frase: 'Esta Navidad solo te pido cinco minutos.',
+  claves: { navidad: 'Navidad', pido: 'pido', cinco: 'cinco minutos' },
+  // Portada: «CINCO MINUTOS» gigante (orden de Nico: mínimo 160 px). La frase completa la dice la voz.
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s1_v', 'blender/reloj.webm')}</div>` +
+    nieve('s1_n', 26) + luces('s1_l', 118, 40) +
+    O('s1_label', 540, 262, 'LA PIZARRA DE NICO', 'label') +
+    O('s1_card', 540, 640, portada(['CINCO', `<span class="hl" id="s1_h" style="color:${C.coral}">MINUTOS${U('s1_h')}</span>`]), 'portada', 'width:940px;padding:40px 20px 50px;letter-spacing:-2px') +
+    O('s1_pill', 540, 1010, 'esta Navidad', 'pill', `background:${C.mint};font-size:42px`) +
+    [0, 1, 2].map(i => O('s1_sp' + i, [150, 930, 960][i], [450, 400, 880][i], sparkle([C.yellow, C.cream, C.yellow][i], 1.2))).join('') +
+    pizShadow('s1_ps', 800, 1520, 150) + O('s1_piz', 800, 1520 - PIZ_FEET(150), piz('s1_p', 150)),
+  draw(t, D, K) {
+    setVideo('s1_v', t);
+    drawNieve('s1_n', t); drawLuces('s1_l', t);
+    S('s1_label', sway(t, 1, .5));
+    S('s1_card', breathe(t, .008, .6), sway(t, .3, .35, 1), pulse(t, K.cinco, .05, .5));
+    S('s1_h', pulse(t, K.cinco, .1, .5)); G('s1_h_u').style.stroke = C.coral; drawP('s1_h_u', eOut(pr(t, K.cinco + .1, .45)));
+    S('s1_pill', E(t, K.navidad - .15, 'pop', .45), bob(t, 3, .8));
+    // gancho: tres destellos saltan alrededor de la tarjeta nada más empezar
+    [0, 1, 2].forEach(i => S('s1_sp' + i, t < HOOK ? { o: 0 } : E(t, HOOK + i * .08, 'pop', .4), { r: 60 * t + i * 30 }, breathe(t, .18, 1.3, i)));
+    setPiz('s1_p', t, { look: [-8, -8], wow: t > K.cinco && t < K.cinco + .8 ? 1 : 0, armR: t > K.pido ? -120 - 15 * Math.sin(TAU * 2 * t) : -20, ph: .8 });
+    S('s1_piz', bob(t, 3, .6), hop(t, K.cinco + .05, 28, .35));
+  }
+});
+
+// 2 · COGE UN LIBRO, EL QUE SEA. (Three.js 1: una estantería; al decir «el que sea» sale un libro cualquiera) --------
+ESC.push({
+  id: 's2_libro', cola: .4,
+  frase: 'Coge un libro, el que sea.',
+  claves: { coge: 'Coge', libro: 'libro', sea: 'el que sea' },
+  html: () => `<div id="s2_cv" style="position:absolute;inset:0;background:${C.bg}"></div>` +
+    `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(${C.bg} 55%, rgba(45,62,54,0))"></div>` +
+    O('s2_pill', 540, 300, 'coge un libro', 'pill', `background:${C.gold};font-size:44px`) +
+    kw('s2_k', 540, 445, 'El que sea', C.yellow, 124) +
+    pizShadow('s2_ps', 170, 1690, 170) + O('s2_piz', 170, 1690 - PIZ_FEET(170), piz('s2_p', 170)),
+  init() {
+    const q = tres('s2_cv'), T3 = q.T3;
+    const tabla = caja3(5.6, .2, 1.4, '#A9804F', .7); tabla.position.y = .1; q.S3.add(tabla);
+    const cols = [C.mint, C.blue, C.gold, C.coral, C.red, C.yellow, '#3F8F6B', C.cream, C.blue, C.coral];
+    const libros = cols.map((c, i) => { const w = .36 + .12 * ((i * 5) % 3) / 2, h = 1.25 + .45 * ((i * 7) % 4) / 3, g = new T3.Group();
+      const b = caja3(w, h, 1.05, c, .55); g.add(b);
+      [-.32, .3].forEach(y => { const f = caja3(w + .01, .07, .02, i === 4 ? C.yellow : C.gold, .5); f.position.set(0, y * h, .53); g.add(f); });
+      g.userData = { w, h }; q.S3.add(g); return g; });
+    let x = -2.55; libros.forEach(g => { g.userData.x = x + g.userData.w / 2; x += g.userData.w + .05; });
+    // estrella en la portada del libro elegido (cara lateral, que se ve cuando gira)
+    const elegido = libros[4], est = estrella3(.26, C.yellow);
+    est.rotation.y = Math.PI / 2; est.position.set(elegido.userData.w / 2 + .005, .12, 0); elegido.add(est);
+    const lz = luces3(q, 14, i => [-2.8 + i * .43, 2.75 + .18 * Math.sin(i * 1.3), -.7]);
+    const cable = new T3.Mesh(new T3.CylinderGeometry(.012, .012, 6, 6), m3(C.dark)); cable.rotation.z = Math.PI / 2; cable.position.set(0, 2.82, -.75); q.S3.add(cable);
+    const chis = [C.yellow, C.cream, C.mint, C.coral, C.yellow, C.blue].map(c => { const o = new T3.Mesh(new T3.OctahedronGeometry(.1), m3(c, .4, 0, c)); o.material.emissiveIntensity = .6; q.S3.add(o); return o; });
+    this.r3 = { ...q, libros, lz, chis };
+  },
+  draw(t, D, K) {
+    const q = this.r3; if (!q) return;
+    const sale = K.sea - .15;
+    q.libros.forEach((g, i) => { const t0 = .05 + i * .045, p = pr(t, t0, .35), u = g.userData;
+      g.visible = t > t0; g.position.set(u.x, .2 + u.h / 2 + 3.5 * (1 - eBounce(p)), 0); g.rotation.set(0, 0, (1 - eOut(p)) * (i % 2 ? .25 : -.25));
+      // los libros se «ofrecen»: cada uno asoma un poco al decir «libro»
+      g.position.z = .18 * Math.sin(Math.PI * pr(t, K.libro - .1 + i * .035, .3));
+      if (i === 4 && t > sale) { const s = eInOut(pr(t, sale, .6)), r = eBack(pr(t, sale + .25, .5));
+        g.position.set(lerp(u.x, 0, s), .2 + u.h / 2 + 1.35 * s + .08 * Math.sin(TAU * .9 * t), 1.25 * eOut(pr(t, sale, .3)) + .6 * s);
+        g.rotation.set(.1 * s, -Math.PI / 2 * r + .12 * Math.sin(TAU * .5 * t) * s, .06 * s); g.scale.setScalar(1 + .35 * s); } else g.scale.setScalar(1); });
+    q.lz.forEach((o, i) => o.material.emissiveIntensity = .5 + 1.1 * (.5 + .5 * Math.sin(TAU * (.8 + (i % 3) * .3) * t + i * 2)));
+    q.chis.forEach((o, i) => { const p = pr(t, K.sea + .1, .8), an = .3 + i * .5;
+      o.visible = p > 0 && p < 1; o.position.set(Math.cos(an) * 1.5 * eOut(p), 2.3 + Math.sin(an) * 1.2 * eOut(p), 1.4); o.rotation.set(5 * t + i, 3 * t, 0); o.scale.setScalar(1 - p * .7); });
+    q.cam.position.set(.8 * Math.sin(TAU * .08 * t + .5), 2.6, 15.5 - 1.2 * eInOut(pr(t, 0, D))); q.cam.lookAt(0, 1.2, 0); q.cam.updateProjectionMatrix();
+    q.R.render(q.S3, q.cam);
+    S('s2_pill', E(t, K.coge - .15, 'down', .45), bob(t, 3, .8));
+    KW('s2_k', t, K.sea, C.yellow, sway(t, 1.2, .6));
+    setPiz('s2_p', t, { look: [8, -6], ...walk(t, t < .7), armR: t > K.libro ? -125 - 12 * Math.sin(TAU * 1.8 * t) : -15, wow: t > K.sea && t < K.sea + .8 ? 1 : 0, ph: .9 });
+    S('s2_piz', camina(t, 0, .7, { x: -300 }), hop(t, K.sea + .1, 30, .4));
+    S('s2_ps', { o: pr(t, .1, .3) }, camina(t, 0, .7, { x: -300 }).piso);
+  }
+});
+
+// 3 · Y LÉESELO A TU HIJO EN VOZ ALTA. (Blender 2: el libro se abre y suelta estrellas) ------------------------------
+const LIBRO_VOZ = 54 / 30;   // libro.webm: la segunda ráfaga de estrellas, al decir «en voz alta»
+ESC.push({
+  id: 's3_leeselo', cola: .4,
+  frase: 'Y léeselo a tu hijo en voz alta.',
+  claves: { leeselo: 'léeselo', hijo: 'hijo', voz: 'en voz alta' },
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s3_v', 'blender/libro.webm')}</div>` +
+    O('s3_pill', 540, 300, 'léeselo a tu hijo', 'pill', `background:${C.mint};font-size:42px`) +
+    kw('s3_k', 540, 450, 'En voz alta', C.coral, 120) +
+    O('s3_on', 905, 450, ondas('s3_o', C.coral, .7)) +
+    pizShadow('s3_ps', 170, 1690, 160) + O('s3_piz', 170, 1690 - PIZ_FEET(160), piz('s3_p', 160)),
+  draw(t, D, K) {
+    const s = escena('s3_leeselo');
+    setVideo('s3_v', clipMap(GT, s.T0, 0, s.T0 + K.voz, LIBRO_VOZ));
+    S('s3_pill', E(t, K.leeselo - .15, 'down', .45), bob(t, 3, .8));
+    KW('s3_k', t, K.voz, C.coral, sway(t, 1.1, .6));
+    S('s3_on', { o: t > K.voz + .1 ? 1 : 0 }); drawOndas('s3_o', t, K.voz + .1);
+    setPiz('s3_p', t, { look: [9, -4], wow: t > K.voz && t < K.voz + .9 ? 1 : 0, armL: t > K.voz ? 130 : 10, armR: t > K.voz ? -130 : -10, ph: 1.4 });
+    S('s3_piz', E(t, .15, 'up', .5), bob(t, 4, .9), hop(t, K.voz + .05, 34, .4));
+    S('s3_ps', { o: pr(t, .15, .3) });
+  }
+});
+
+// 4 · AUNQUE YA SEPA LEER. SOBRE TODO SI YA SABE LEER. (rincón de lectura: Nico llega andando con el libro) -----------
+ESC.push({
+  id: 's4_sabe', cola: .4,
+  frase: 'Aunque ya sepa leer. Sobre todo si ya sabe leer.',
+  claves: { aunque: 'Aunque', sepa: 'sepa leer', sobre: 'Sobre todo', sabe: 'sabe leer' },
+  html: () => fondo('s4_f', 'rincon_lectura', { blur: 3 }) + luces('s4_l', 640, 26) +
+    maestro('s4_m', 'libro', 320, 1690, 780) +
+    pj('s4_n1', 'nina_mira', 800, 1680, 500) + pj('s4_n2', 'nina_feliz', 800, 1680, 470) +
+    O('s4_p1', 540, 300, 'aunque ya sepa leer', 'pill', `background:${C.gold};font-size:42px`) +
+    kw('s4_k', 540, 330, 'Sobre todo', C.mint, 128) +
+    O('s4_p2', 540, 500, 'si ya sabe leer', 'pill', `background:${C.mint};font-size:42px`) +
+    O('s4_ok', 880, 500, chalkBox('s4_okp'), '', 'transform:translate(-50%,-50%) scale(1.3)') +
+    [0, 1, 2].map(i => O('s4_st' + i, [690, 920, 800][i], [1040, 1000, 900][i], star([C.yellow, C.mint, C.coral][i], .75))).join(''),
+  draw(t, D, K) {
+    drawFondo('s4_f', t, GT); drawLuces('s4_l', t);
+    setMaestro('s4_m', t, camina(t, 0, .9, { x: -380 }), pulse(t, K.sobre, .04, .4));
+    const lee = K.sobre - .05;
+    setPj('s4_n1', t, 0, camina(t, .05, .8, { x: 320, y: -40, s: .9 }), poseOn(t, 0, lee));
+    setPj('s4_n2', t, 1, poseOn(t, lee), hop(t, lee, 14, .3));
+    S('s4_p1', E(t, K.aunque - .15, 'down', .45), bob(t, 3, .8), X(t, K.sobre - .15, .25));
+    KW('s4_k', t, K.sobre - .05, C.mint, sway(t, 1.2, .6));
+    S('s4_p2', E(t, K.sabe - .35, 'up', .45), bob(t, 3, .8, 1));
+    S('s4_ok', E(t, K.sabe + .1, 'pop', .4)); drawP('s4_okp', eOut(pr(t, K.sabe + .2, .35)));
+    [0, 1, 2].forEach(i => S('s4_st' + i, E(t, lee + .15 + i * .12, 'pop', .45), { r: 50 * t + i * 30 }, bob(t, 8, .8, i)));
+  }
+});
+
+// 5 · LEER SOLO, A VECES, ES TRABAJO. (el niño, solo en su mesa, y la pesa que cae al decir «trabajo») --------------
+ESC.push({
+  id: 's5_trabajo', cola: .4,
+  frase: 'Leer solo, a veces, es trabajo.',
+  claves: { solo: 'Leer solo', veces: 'a veces', trabajo: 'trabajo' },
+  html: () => fondo('s5_f', 'escritorio_casa', { blur: 4 }) +
+    pj('s5_n', 'nino_triste', 560, 1660, 560) +
+    O('s5_pesa', 860, 1640, pesa(), 'cb') +
+    [0, 1].map(i => O('s5_g' + i, [700, 420][i], [1130, 1160][i], gota())).join('') +
+    O('s5_pill', 430, 300, 'leer solo', 'pill', `background:${C.blue};font-size:44px`) +
+    O('s5_vec', 770, 300, 'a veces', 'pill', `background:${C.cream};font-size:38px`) +
+    kw('s5_k', 540, 455, 'Es trabajo', C.coral, 124) +
+    pizShadow('s5_ps', 170, 1700, 150) + O('s5_piz', 170, 1700 - PIZ_FEET(150), piz('s5_p', 150)),
+  draw(t, D, K) {
+    drawFondo('s5_f', t, GT);
+    const cae = K.trabajo - .3;
+    setPj('s5_n', t, 0, E(t, .02, 'zoom', .5), { sy: t > K.trabajo ? 1 - .05 * Math.exp(-6 * (t - K.trabajo)) - .02 : 1 });
+    S('s5_pesa', t < cae ? { o: 0 } : E(t, cae, 'drop', .45), shake(t, K.trabajo + .1, 3, .4));
+    [0, 1].forEach(i => { const t0 = K.trabajo + .15 + i * .25, p = pr(t, t0, .8); S('s5_g' + i, { o: p > 0 && p < 1 ? 1 - p * .6 : 0, y: 60 * eOut(p) }); });
+    S('s5_pill', E(t, K.solo - .15, 'down', .45), bob(t, 3, .8));
+    S('s5_vec', E(t, K.veces - .1, 'pop', .4), bob(t, 3, .8, 1));
+    KW('s5_k', t, K.trabajo - .05, C.coral, sway(t, 1.2, .6), shake(t, K.trabajo + .1, 3, .4));
+    setPiz('s5_p', t, { look: [9, 0], mouth: t > K.trabajo ? -.7 : .3, wow: t > K.trabajo && t < K.trabajo + .5 ? 1 : 0, ph: 1.9 });
+    S('s5_piz', E(t, .3, 'up', .5), bob(t, 3, .9), shake(t, K.trabajo + .1, 6, .5));
+    S('s5_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 6 · QUE TE LEAN ES UN REGALO. (Three.js 2, el giro: se abre un regalo y dentro hay un libro) ----------------------
+ESC.push({
+  id: 's6_regalo', cola: .4,
+  frase: 'Que te lean es un regalo.',
+  claves: { lean: 'te lean', regalo: 'regalo' },
+  html: () => `<div id="s6_cv" style="position:absolute;inset:0;background:${C.bg}"></div>` +
+    `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(${C.bg} 55%, rgba(45,62,54,0))"></div>` +
+    O('s6_pill', 540, 300, 'que te lean', 'pill', `background:${C.mint};font-size:44px`) +
+    kw('s6_k', 540, 445, 'Es un regalo', C.yellow, 120) +
+    pizShadow('s6_ps', 180, 1700, 170) + O('s6_piz', 180, 1700 - PIZ_FEET(170), piz('s6_p', 170)),
+  init() {
+    const q = tres('s6_cv', { exp: 1.05 }), T3 = q.T3;
+    const caja = new T3.Group(); q.S3.add(caja);
+    const base = caja3(2, 1.5, 2, C.coral, .5); base.position.y = .75; caja.add(base);
+    [[.32, 1.52, 2.03], [2.03, 1.52, .32]].forEach(d => { const c = caja3(...d, C.yellow, .4); c.position.y = .75; caja.add(c); });
+    const tapa = new T3.Group(); tapa.position.y = 1.5; caja.add(tapa);
+    const tp = caja3(2.2, .38, 2.2, C.coral, .5); tp.position.y = .19; tapa.add(tp);
+    [[.34, .4, 2.23], [2.23, .4, .34]].forEach(d => { const c = caja3(...d, C.yellow, .4); c.position.y = .19; tapa.add(c); });
+    [-1, 1].forEach(s => { const l = new T3.Mesh(new T3.TorusGeometry(.3, .09, 14, 36), m3(C.yellow, .35)); l.position.set(.28 * s, .58, 0); l.rotation.set(0, Math.PI / 2, s * .5); l.castShadow = true; tapa.add(l); });
+    // el libro de dentro (tapas verdes, páginas crema y cinta roja)
+    const libro = new T3.Group(); q.S3.add(libro);
+    const tapaL = caja3(1.25, .14, 1.6, '#3F8F6B', .5); libro.add(tapaL);
+    const pags = caja3(1.15, .22, 1.5, C.cream, .8); pags.position.y = .17; libro.add(pags);
+    const tapaL2 = caja3(1.25, .1, 1.6, '#3F8F6B', .5); tapaL2.position.y = .33; libro.add(tapaL2);
+    const cinta = caja3(.12, .02, .7, C.red, .5); cinta.position.set(.25, .39, -.2); libro.add(cinta);
+    const est = estrella3(.3, C.yellow); est.rotation.x = -Math.PI / 2; est.position.set(-.1, .38, .1); libro.add(est);
+    const brillo = new T3.PointLight('#FFE7A8', 0, 6); brillo.position.set(0, 2.2, 1); q.S3.add(brillo);
+    const lz = luces3(q, 12, i => { const a = i / 12 * TAU; return [2.7 * Math.cos(a), .12, 1.8 * Math.sin(a)]; });
+    const chis = [...Array(12)].map((_, i) => { const c = LUCES_COL[i % 5], o = new T3.Mesh(i % 2 ? new T3.OctahedronGeometry(.12) : new T3.TetrahedronGeometry(.13), m3(c, .4, 0, c)); o.material.emissiveIntensity = .7; q.S3.add(o); return o; });
+    this.r3 = { ...q, caja, tapa, libro, brillo, lz, chis };
+  },
+  draw(t, D, K) {
+    const q = this.r3; if (!q) return;
+    const ab = K.regalo - .25, pc = pr(t, .05, .45);
+    q.caja.position.y = 4 * (1 - eBounce(pc)); q.caja.visible = t > .05;
+    // tiembla un poco al decir «te lean» (algo hay dentro)
+    q.caja.rotation.set(0, .5 + .15 * Math.sin(TAU * .3 * t), t > K.lean && t < ab ? .05 * Math.sin(TAU * 7 * t) : 0);
+    const pt = pr(t, ab, .6);
+    q.tapa.position.set(-1.6 * eOut(pt), 1.5 + 2.4 * Math.sin(Math.PI * Math.min(.5, pt * .7)) * (pt > 0 ? 1 : 0) - 1.4 * Math.max(0, pt - .7), -.6 * eOut(pt));
+    q.tapa.rotation.set(-.9 * eOut(pt), 0, 1.6 * eOut(pt)); q.tapa.visible = pt < .98;
+    const pl = pr(t, ab + .1, .7), e = eBack(pl);
+    q.libro.visible = pl > 0; q.libro.position.set(0, .9 + 1.75 * e + .08 * Math.sin(TAU * .9 * t), .2 + .6 * e); q.libro.rotation.set(.75 * e, .5 + 1.2 * t, 0); q.libro.scale.setScalar(.8 + .3 * e);
+    q.brillo.intensity = 3.2 * eOut(pr(t, K.regalo - .1, .4));
+    q.lz.forEach((o, i) => o.material.emissiveIntensity = .5 + 1.1 * (.5 + .5 * Math.sin(TAU * (.8 + (i % 3) * .3) * t + i * 2)));
+    q.chis.forEach((o, i) => { const p = pr(t, K.regalo, 1.0), an = i / 12 * TAU;
+      o.visible = p > 0 && p < 1; o.position.set(Math.cos(an) * 2.3 * eOut(p), 2.6 + Math.sin(an) * 1.7 * eOut(p) - 1.0 * p * p, .8); o.rotation.set(6 * t + i, 4 * t, 0); o.scale.setScalar(1 - p * .6); });
+    q.cam.position.set(1.1 * Math.sin(TAU * .07 * t), 4.2, 15.5 - 1.1 * eInOut(pr(t, 0, D))); q.cam.lookAt(0, 1.5, 0); q.cam.updateProjectionMatrix();
+    q.R.render(q.S3, q.cam);
+    S('s6_pill', E(t, K.lean - .25, 'down', .45), bob(t, 3, .8));
+    KW('s6_k', t, K.regalo - .05, C.yellow, sway(t, 1.2, .6));
+    setPiz('s6_p', t, { look: [9, -8], wow: t > K.regalo - .2 && t < K.regalo + .9 ? 1 : 0, armL: t > K.regalo ? 140 : 10, armR: t > K.regalo ? -140 : -10, ph: 1.1 });
+    S('s6_piz', E(t, .2, 'up', .5), bob(t, 4, .9), hop(t, K.regalo, 40, .45));
+    S('s6_ps', { o: pr(t, .2, .3) });
+  }
+});
+
+// 7 · JIM TRELEASE DEFENDIÓ QUE LEER EN VOZ ALTA DESPIERTA EL AMOR POR LOS LIBROS. (pizarra con tiza) ---------------
+ESC.push({
+  id: 's7_trelease', cola: .4,
+  frase: 'Jim Trelease defendió que leer en voz alta despierta el amor por los libros.',
+  claves: { jim: 'Jim', defendio: 'defendió', voz: 'leer en voz alta', despierta: 'despierta', amor: 'amor', libros: 'libros' },
+  html: () => `<div id="s7_tab" style="position:absolute;inset:0;transform-origin:540px 860px"><div style="position:absolute;inset:-40px;background:url(assets/pizarra.jpg) center/cover"></div>
+    <svg class="ov" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${FILTRO_TIZA}${[0, 1, 2].map(i => `<clipPath id="s7_c${i}"><rect id="s7_r${i}" x="0" y="0" width="0" height="1920"/></clipPath>`).join('')}</defs>
+      <g filter="url(#tiza)">
+        <g clip-path="url(#s7_c0)"><text id="s7_t0" x="540" y="610" text-anchor="middle" font-family="Lora" font-weight="700" font-size="96" fill="${C.cream}">leer en voz alta</text></g>
+        <g clip-path="url(#s7_c1)"><text id="s7_t1" x="540" y="1010" text-anchor="middle" font-family="Lora" font-weight="700" font-size="190" fill="${C.coral}">amor</text></g>
+        <g clip-path="url(#s7_c2)"><text id="s7_t2" x="540" y="1190" text-anchor="middle" font-family="Lora" font-weight="700" font-size="100" fill="${C.cream}">por los libros</text></g></g>
+      <g id="s7_dib" filter="url(#tiza)" fill="none" stroke="${C.cream}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></g>
+      ${TIZA_PIEZA('s7_tz')}</svg></div>` +
+    O('s7_pill', 540, 300, 'Jim Trelease', 'pill', `background:${C.gold};font-size:46px`) +
+    maestro('s7_m', 'senala', 900, 2250, 560) +
+    pizShadow('s7_ps', 170, 1660, 170) + O('s7_piz', 170, 1660 - PIZ_FEET(170), piz('s7_p', 170)),
+  init() {
+    const K = this.K, esc = G('sc_s7_trelease'), d0 = esc.style.display; esc.style.display = 'block';
+    this.bb = [0, 1, 2].map(i => G('s7_t' + i).getBBox());
+    esc.style.display = d0;
+    const b1 = this.bb[1], cx = b1.x + b1.width / 2, rx = b1.width / 2 + 60;
+    this.tx = [[Math.max(.3, K.voz - .2), K.voz + .7], [K.amor - .2, K.amor + .25], [K.amor + .62, Math.min(this.D - .45, K.libros + .4)]];
+    const d = this.D, hz = Math.min(d - .2, this.tx[2][1] + .3);
+    this.P = trazos('s7_dib', [
+      [K.despierta - .2, K.despierta + .1, 'M540 660 C548 720 532 780 540 840', C.yellow],
+      [K.despierta + .1, K.despierta + .25, 'M500 800 L540 850 L580 800', C.yellow],
+      [K.amor + .25, K.amor + .62, `M${cx - 30} ${1010 - 160} C${cx - rx - 40} ${1010 - 150} ${cx - rx - 30} ${1010 + 40} ${cx} ${1010 + 48} C${cx + rx + 30} ${1010 + 40} ${cx + rx + 20} ${1010 - 160} ${cx - 60} ${1010 - 150}`, C.yellow],
+      [this.tx[2][1], hz, 'M880 860 C850 820 800 850 830 900 L880 950 L930 900 C960 850 910 820 880 860', C.coral]]);
+  },
+  draw(t, D, K) {
+    if (!this.P) return;
+    let tip = dibujaTrazos(this.P, t);
+    this.tx.forEach(([a, b], i) => { const ft = pr(t, a, b - a), bb = this.bb[i], x0 = bb.x - 8, xr = x0 + (bb.width + 20) * ft;
+      G('s7_r' + i).setAttribute('width', ft > 0 ? xr : 0);
+      if (t >= a && t < b) tip = [xr, bb.y + bb.height * (.45 + .3 * Math.sin(ft * TAU * 5))]; });
+    const tz = G('s7_tz');
+    if (tip) { tz.setAttribute('opacity', 1); tz.setAttribute('transform', `translate(${tip[0] + 6} ${tip[1] - 4}) rotate(${-20 + 6 * Math.sin(t * 23)})`); } else tz.setAttribute('opacity', 0);
+    S('s7_tab', { s: (1.08 - .08 * eOut(pr(t, 0, .5))) * (1 + .02 * Math.sin(Math.PI * pr(t, K.amor + .2, .4))) });
+    S('s7_pill', E(t, K.jim - .15, 'down', .45), bob(t, 3, .8), pulse(t, K.defendio, .06, .4));
+    setMaestro('s7_m', t, { y: -300 * eBack(pr(t, .25, .5)) }, pulse(t, K.amor, .04, .4));
+    setPiz('s7_p', t, { look: [8, -9], armR: -110 - 14 * Math.sin(TAU * 1.6 * t), mouth: 1, ph: 2.4, wow: t > K.amor && t < K.amor + .9 ? 1 : 0 });
+    S('s7_piz', E(t, .3, 'up', .5), bob(t, 4, .9), hop(t, K.amor + .3, 34, .4));
+    S('s7_ps', { o: pr(t, .3, .3) });
+  }
+});
+
+// 8 · PON VOCES. HAZ DE LOBO. (Nico lee con el libro y hace de lobo; aparece la silueta del lobo bajo la luna) -------
+ESC.push({
+  id: 's8_lobo', cola: .4,
+  frase: 'Pon voces. Haz de lobo.',
+  claves: { pon: 'Pon voces', haz: 'Haz de lobo', lobo: 'lobo' },
+  html: () => aula('s8_a', { vista: 'cerca', luz: false }) +
+    `<div id="s8_noche" style="position:absolute;inset:0;background:radial-gradient(ellipse 900px 1100px at 760px 760px, rgba(27,38,31,.25), rgba(27,38,31,.82))"></div>` +
+    O('s8_luna', 790, 830, luna()) + O('s8_lobo', 800, 1010, lobo()) +
+    O('s8_au', 560, 700, aullido()) +
+    maestro('s8_m1', 'libro', 300, 1700, 780) + maestro('s8_m2', 'celebra', 300, 1700, 800) +
+    pj('s8_n1', 'nina_mira', 850, 1700, 470) + pj('s8_n2', 'nina_salta', 850, 1700, 520) +
+    O('s8_pill', 470, 300, 'Pon voces', 'pill', `background:${C.blue};font-size:46px`) +
+    O('s8_on', 760, 300, ondas('s8_o', C.blue, .55)) +
+    kw('s8_k', 540, 455, 'Haz de lobo', C.gold, 122),
+  draw(t, D, K) {
+    drawAula('s8_a', t, GT);
+    const lo = K.haz - .05;
+    setMaestro('s8_m1', t, E(t, .02, 'left', .5), poseOn(t, 0, lo), pulse(t, K.pon + .3, .03, .4));
+    setMaestro('s8_m2', t, poseOn(t, lo), shake(t, K.lobo, 4, .5));
+    setPj('s8_n1', t, 0, camina(t, .05, .7, { x: 300 }), poseOn(t, 0, K.lobo + .05));
+    setPj('s8_n2', t, 1, poseOn(t, K.lobo + .05), hop(t, K.lobo + .05, 50, .4));
+    S('s8_noche', { o: .35 + .65 * eOut(pr(t, lo - .2, .4)) });
+    S('s8_luna', E(t, lo - .2, 'zoom', .5), breathe(t, .015, .5));
+    S('s8_lobo', t < lo ? { o: 0 } : { o: cl((t - lo) / .2), y: 120 * (1 - eBack(pr(t, lo, .5))) }, shake(t, K.lobo + .1, 2, .6));
+    S('s8_au', E(t, K.lobo, 'pop', .45), bob(t, 4, 1.2), shake(t, K.lobo + .1, 5, .5));
+    S('s8_pill', E(t, K.pon - .15, 'down', .45), bob(t, 3, .8));
+    S('s8_on', { o: t > K.pon ? 1 : 0 }); drawOndas('s8_o', t, K.pon);
+    KW('s8_k', t, lo, C.gold, sway(t, 1.2, .6));
+  }
+});
+
+// 9 · Y PARA EN LO MEJOR. MAÑANA SEGUIMOS. (Blender 3: el reloj se tumba y el libro se cierra hasta mañana) ----------
+const PAUSA_PARA = 16 / 30, PAUSA_MANANA = 48 / 30;
+ESC.push({
+  id: 's9_para', cola: .4,
+  frase: 'Y para en lo mejor. Mañana seguimos.',
+  claves: { para: 'para', mejor: 'lo mejor', manana: 'Mañana', seguimos: 'seguimos' },
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s9_v', 'blender/pausa.webm')}</div>` + luces('s9_l', 118, 40) +
+    O('s9_pp', 540, 300, `<div style="display:flex;align-items:center;gap:18px">${pausaI()}<span class="pill" style="background:${C.coral};font-size:44px">para en lo mejor</span></div>`) +
+    O('s9_man', 540, 470, `<div style="display:flex;align-items:center;gap:16px">${lunita()}<span class="kw" style="color:${C.mint};font-size:78px">Mañana seguimos</span></div>`) +
+    O('s9_z', 300, 1420, `<div style="font-family:Lora;font-weight:700;font-size:70px;color:${C.cream};text-shadow:0 5px 0 ${C.dark}">z<span style="font-size:52px">z</span><span style="font-size:38px">z</span></div>`) +
+    pizShadow('s9_ps', 180, 1700, 160) + O('s9_piz', 180, 1700 - PIZ_FEET(160), piz('s9_p', 160)),
+  draw(t, D, K) {
+    const s = escena('s9_para'), g = GT, a = s.T0 + K.para;
+    setVideo('s9_v', g < a ? clipMap(g, s.T0, 0, a, PAUSA_PARA) : clipMap(g, a, PAUSA_PARA, s.T0 + K.manana, PAUSA_MANANA));
+    drawLuces('s9_l', t);
+    S('s9_pp', E(t, K.para - .1, 'stamp', .45), bob(t, 3, .8), t > K.manana - .2 ? { y: -20 * eOut(pr(t, K.manana - .2, .3)), s: 1 - .1 * eOut(pr(t, K.manana - .2, .3)) } : {});
+    S('s9_man', E(t, K.manana - .1, 'pop', .55), sway(t, 1, .6), pulse(t, K.seguimos, .05, .4));
+    S('s9_z', { o: t > K.seguimos ? 1 : 0, y: -30 * ((t * .8) % 1), s: 1 + .1 * Math.sin(TAU * t) });
+    const duerme = t > K.seguimos;
+    setPiz('s9_p', t, { look: [-8, 2], blink: duerme ? .12 : blinkV(t, 2.2), wow: t > K.para && t < K.para + .6 ? 1 : 0, armL: t > K.para && t < K.manana ? 120 : 10, mouth: duerme ? .3 : .8, ph: 2.2 });
+    S('s9_piz', E(t, .25, 'up', .5), bob(t, 3, duerme ? .4 : .9), duerme ? { r: -6 * eOut(pr(t, K.seguimos, .4)) } : {}, hop(t, K.para, 30, .35));
+    S('s9_ps', { o: pr(t, .25, .3) });
+  }
+});
+
+// 10 · VERÁS CÓMO MAÑANA TE PIDE EL LIBRO. (al día siguiente la niña llega corriendo y aparece el libro) -------------
+ESC.push({
+  id: 's10_pide', cola: .4,
+  frase: 'Verás cómo mañana te pide el libro.',
+  claves: { veras: 'Verás', manana: 'mañana', pide: 'te pide', libro: 'el libro' },
+  html: () => fondo('s10_f', 'pasillo', { blur: 4 }) +
+    O('s10_sol', 170, 300, solI()) +
+    maestro('s10_m', 'bienvenida', 300, 1700, 760) +
+    pj('s10_n1', 'nina_saluda2', 820, 1700, 500) + pj('s10_n2', 'nina_salta', 820, 1700, 530) +
+    O('s10_bub', 720, 900, bocadillo(libroS(C.red, 150))) +
+    [0, 1, 2, 3].map(i => O('s10_sp' + i, [560, 930, 600, 960][i], [790, 760, 1080, 1060][i], sparkle([C.yellow, C.cream, C.mint, C.yellow][i], 1))).join('') +
+    O('s10_pill', 540, 300, 'mañana', 'pill', `background:${C.yellow};font-size:44px`) +
+    O('s10_k', 540, 500, `<div class="kw" style="font-size:112px;line-height:1.02;color:${C.coral};text-align:center">Te pide<br>el libro</div>`),
+  draw(t, D, K) {
+    drawFondo('s10_f', t, GT);
+    S('s10_sol', E(t, K.manana - .1, 'zoom', .5), { r: 40 * t }, { o: t > K.pide - .15 ? 1 - pr(t, K.pide - .15, .2) : 1 });
+    setMaestro('s10_m', t, E(t, .02, 'left', .5), pulse(t, K.libro, .04, .4));
+    const pide = K.pide - .05;
+    setPj('s10_n1', t, 0, camina(t, 0, .9, { x: 380, y: -70, s: .85 }), poseOn(t, 0, pide));
+    setPj('s10_n2', t, 1, poseOn(t, pide), hop(t, pide, 46, .4), hop(t, pide + .5, 30, .35));
+    S('s10_bub', E(t, K.libro - .15, 'pop', .5), bob(t, 5, .9), sway(t, 3, .7));
+    [0, 1, 2, 3].forEach(i => S('s10_sp' + i, E(t, K.libro + i * .1, 'pop', .4), { r: 80 * t + i * 20 }, breathe(t, .15, 1.4, i)));
+    S('s10_pill', E(t, K.manana - .15, 'down', .45), bob(t, 3, .8), X(t, K.pide - .15, .2));
+    S('s10_k', E(t, K.pide - .1, 'pop', .55), sway(t, 1.2, .6));
+  }
+});
+
+// 11 · CRÉDITO (la voz dice «Me inspiro en Jim Trelease, aplicación a primaria»; la tarjeta lleva el crédito completo) --
+ESC.push({
+  id: 's11_credito', cola: .4,
+  frase: 'Me inspiro en Jim Trelease, aplicación a primaria.',   // lo que dice la voz (solo para colocar los tiempos)
+  claves: { jim: 'Jim', aplicacion: 'aplicación' },
+  html: () => aula('s11_a', { vista: 'aula' }) + luces('s11_l', 760, 30) +
+    O('s11_card', 532, 520, `<div class="credit" style="font-size:36px">
+      <span class="ln" id="s11_l1">Me inspiro en <span id="s11_h1" style="color:${C.gold}">Jim Trelease</span>,</span>
+      <span class="ln" id="s11_l2"><span id="s11_h2" style="font-family:Lora;font-weight:700;color:${C.yellow}">«The Read-Aloud Handbook»</span>.</span>
+      <span class="ln" id="s11_l3">Aplicación a primaria: ${hl('s11_h3', 'idea propia')}.</span></div>`) +
+    maestro('s11_m', 'libro', 300, 1650, 760) +
+    O('s11_lib', 790, 1100, libroS('#3F8F6B', 210)) +
+    [0, 1, 2, 3].map(i => O('s11_sp' + i, [630, 950, 640, 940][i], [980, 960, 1240, 1250][i], star([C.yellow, C.mint, C.blue, C.coral][i], .8))).join('') +
+    pizShadow('s11_ps', 800, 1670, 200) + O('s11_piz', 800, 1670 - PIZ_FEET(200), piz('s11_p', 200)),
+  draw(t, D, K) {
+    drawAula('s11_a', t, GT); drawLuces('s11_l', t);
+    S('s11_card', E(t, .05, 'down', .5));
+    S('s11_l1', E(t, .1, 'up', .45)); S('s11_l2', E(t, .55, 'up', .45)); S('s11_l3', E(t, Math.max(.9, K.aplicacion - .2), 'up', .45));
+    ['s11_h1', 's11_h2'].forEach((h, i) => { G(h).style.display = 'inline-block'; S(h, pulse(t, [K.jim, .75][i], .07, .5)); });
+    HL('s11_h3', t, K.aplicacion + .5, C.mint, .14);
+    setMaestro('s11_m', t, camina(t, 0, .8, { x: -360 }));
+    S('s11_lib', E(t, .25, 'zoom', .5), bob(t, 8, .6), { r: 6 * Math.sin(TAU * .4 * t) });
+    [0, 1, 2, 3].forEach(i => S('s11_sp' + i, E(t, .6 + i * .12, 'pop', .5), { r: 70 * t + i * 20 }, breathe(t, .14, 1.4, i)));
+    S('s11_piz', E(t, .3, 'drop', .8), bob(t, 4, .8), hop(t, K.aplicacion + .5, 40, .45));
+    S('s11_ps', { o: pr(t, .6, .3) });
+    setPiz('s11_p', t, { look: [-6, -9], armL: 95 + 12 * Math.sin(TAU * 2.2 * t), armR: -110 + 22 * Math.sin(TAU * 2 * t), mouth: 1.1, ph: .4 });
+  }
+});
+
+// 12 · ¿QUÉ LIBRO TE LEÍAN A TI DE PEQUEÑO? (pregunta para comentar, con nieve y luces) --------------------------------
+ESC.push({
+  id: 's12_pregunta', cola: 1.8,
+  frase: '¿Qué libro te leían a ti de pequeño?',
+  claves: { libro: 'libro', leian: 'leían', ti: 'a ti', pequeno: 'pequeño' },
+  html: () => fondo('s12_f', 'rincon_lectura', { blur: 5 }) + nieve('s12_n', 24) + luces('s12_l', 118, 40) +
+    O('s12_q', 540, 560, `¿Qué ${hl('s12_hl', 'libro')} te leían<br>${hl('s12_ht', 'a ti')} de ${hl('s12_hp', 'pequeño')}?`, 'card', 'font-size:74px;padding:38px 34px 44px;width:880px') +
+    [[640, 960, C.mint], [860, 900, C.blue], [910, 1080, C.yellow]].map(([x, y, c], i) => O('s12_b' + i, x, y, `<div style="transform:scale(.62)">${bocadillo(libroS([C.red, C.coral, '#3F8F6B'][i], 110), c)}</div>`)).join('') +
+    maestro('s12_m', 'bienvenida', 300, 1660, 720) +
+    pj('s12_n1', 'nina_saluda', 830, 1660, 470) +
+    pizShadow('s12_ps', 600, 1700, 150) + O('s12_piz', 600, 1700 - PIZ_FEET(150), piz('s12_p', 150)),
+  draw(t, D, K) {
+    drawFondo('s12_f', t, GT); drawNieve('s12_n', t); drawLuces('s12_l', t);
+    S('s12_q', E(t, .02, 'down', .5), breathe(t, .008, .6));
+    HL('s12_hl', t, K.libro, C.red, .14); HL('s12_ht', t, K.ti, C.coral, .2); HL('s12_hp', t, K.pequeno, C.coral, .12);
+    [0, 1, 2].forEach(i => S('s12_b' + i, E(t, K.pequeno + .2 + i * .15, 'pop', .5), bob(t, 7, .7, i), sway(t, 5, .8, i)));
+    setMaestro('s12_m', t, E(t, .05, 'left', .55), pulse(t, K.ti, .03, .4));
+    setPj('s12_n1', t, 1, camina(t, .1, .9, { x: 300, y: -80, s: .85 }), hop(t, K.pequeno + .4, 40, .45));
+    setPiz('s12_p', t, { look: [6, -8], armR: -110 + 22 * Math.sin(TAU * 2 * t), armL: t > K.pequeno ? 95 + 12 * Math.sin(TAU * 2.2 * t) : 0, mouth: 1.1, ph: .4 });
+    S('s12_piz', E(t, .3, 'drop', .8), bob(t, 4, .8), hop(t, K.pequeno + .5, 40, .45));
+    S('s12_ps', { o: pr(t, .6, .3) });
+  }
+});
+
+// =====================================================================
+//  Transición de entrada de cada escena y efectos de sonido (con su golpe de cámara)
+// =====================================================================
+const EXTRA = {
+  s1_gancho: { trans: 'cut', sfx: K => [[HOOK, 'sparkle'], [HOOK + .1, 'pop'], [K.navidad - .15, 'pop'], [K.cinco, 'ding'], [K.cinco + .1, 'sparkle']] },
+  s2_libro: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [.15, 'pop'], [.3, 'pop'], [.45, 'pop'], [K.coge - .15, 'swish'], [K.libro, 'paper'], [K.sea - .15, 'swish'], [K.sea, 'ding'], [K.sea + .1, 'sparkle']] },
+  s3_leeselo: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.leeselo - .15, 'pop'], [K.voz * 10 / 54, 'paper'], [K.voz * 22 / 54, 'sparkle'], [K.voz, 'ding'], [K.voz + .05, 'sparkle']] },
+  s4_sabe: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.aunque - .15, 'pop'], [K.sobre - .05, 'stamp'], [K.sobre + .1, 'sparkle'], [K.sabe + .1, 'ding']] },
+  s5_trabajo: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.solo - .15, 'pop'], [K.veces - .1, 'pop'], [K.trabajo - .3, 'fall'], [K.trabajo, 'stamp']] },
+  s6_regalo: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [.1, 'fall'], [.42, 'boing'], [K.lean - .25, 'pop'], [K.regalo - .25, 'pop'], [K.regalo - .22, 'whoosh'], [K.regalo, 'sparkle'], [K.regalo + .05, 'ding']] },
+  s7_trelease: { trans: 'whip', sfx: K => { const a = Math.max(.3, K.voz - .2); return [[0, 'whoosh'], [K.jim - .15, 'pop'], [a, 'chalk', K.voz + .7 - a], [K.despierta - .2, 'chalk', .45],
+    [K.amor - .2, 'chalk', .45], [K.amor + .25, 'chalk', .37], [K.amor + .3, 'ding'], [K.amor + .62, 'chalk', K.libros - K.amor], [K.libros + .45, 'sparkle']]; } },
+  s8_lobo: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.pon - .15, 'pop'], [K.haz - .25, 'whoosh'], [K.haz - .05, 'boing'], [K.lobo, 'stamp'], [K.lobo + .05, 'pop']] },
+  s9_para: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.para - .1, 'stamp'], [K.para + .2, 'fall'], [K.manana - .1, 'pop'], [K.manana + .3, 'paper'], [K.seguimos, 'ding']] },
+  s10_pide: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.manana - .15, 'pop'], [K.manana - .1, 'sparkle'], [K.pide - .1, 'boing'], [K.libro - .15, 'pop'], [K.libro, 'ding'], [K.libro + .05, 'sparkle']] },
+  s11_credito: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [.25, 'pop'], [K.jim, 'swish'], [.6, 'sparkle'], [K.aplicacion + .5, 'pop'], [K.aplicacion + .55, 'ding']] },
+  s12_pregunta: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.libro, 'pop'], [K.ti, 'pop'], [K.pequeno, 'pop'], [K.pequeno + .2, 'pop'], [K.pequeno + .35, 'pop'], [K.pequeno + .5, 'pop'], [K.pequeno + .6, 'ding']] },
+};
+
+// Si una escena no está en DURACIONES, se quita
+for (let i = ESC.length - 1; i >= 0; i--) if (!(ESC[i].id in window.DURACIONES)) ESC.splice(i, 1);
+ESC.forEach(sc => Object.assign(sc, EXTRA[sc.id] || { trans: 'cut', sfx: () => [] }));
+const PUNCH = { stamp: [.05, 14], pop: [.028, 0], ding: [.012, 0], boing: [.015, 0] };  // [zoom, temblor] de cámara
+
+// =====================================================================
+//  Tiempos, montaje y render
+// =====================================================================
+const silabas = s => (s.toLowerCase().match(/[aeiouáéíóúü]+/g) || []).length;
+// Instante (desde el inicio de la escena) en que se dice la palabra que empieza en el carácter i
+function momento(sc, i) {
+  const frac = silabas(sc.frase.slice(0, i)) / Math.max(1, silabas(sc.frase));
+  const tr = (window.VOZ || {})[sc.id];
+  if (!tr || !tr.length) return .15 + frac * (sc.D - .15 - sc.cola);
+  const tot = tr.reduce((s, [a, b]) => s + (b - a), 0);
+  let obj = frac * tot;
+  for (const [a, b] of tr) { if (obj <= b - a) return a + obj; obj -= b - a; }
+  return tr[tr.length - 1][1];
+}
+function calcTimes() {
+  let acc = 0;
+  for (const sc of ESC) {
+    sc.D = Number(window.DURACIONES[sc.id]);
+    sc.T0 = acc; acc += sc.D; sc.K = {};
+    for (const k in sc.claves) {
+      const ov = (window.CLAVES[sc.id] || {})[k];
+      sc.K[k] = typeof ov === 'number' ? ov : momento(sc, Math.max(0, sc.frase.indexOf(sc.claves[k])));
+    }
+  }
+  window.DURACION_TOTAL = acc;
+  for (const sc of ESC) sc.EV = sc.sfx(sc.K, sc.D).map(([t, tipo, dur = 0]) => ({ t, tipo, dur }));
+  window.EVENTOS = ESC.flatMap(sc => sc.EV.map(e => ({ t: +(sc.T0 + e.t).toFixed(3), tipo: e.tipo, dur: +e.dur.toFixed(3) })))
+    .filter(e => e.t >= 0 && e.t < acc).sort((a, b) => a.t - b.t);
+  window.TABLA_TIEMPOS = ESC.map(sc => ({ escena: sc.id, inicio: +sc.T0.toFixed(2), dur: sc.D,
+    claves: Object.fromEntries(Object.entries(sc.K).map(([k, v]) => [k, +(sc.T0 + v).toFixed(2)])) }));
+}
+function build() {
+  document.getElementById('stage').innerHTML =
+    ESC.map(sc => `<div class="scene" id="sc_${sc.id}">${sc.html()}</div>`).join('') +
+    O('nv', 977, 1620, `<img src="assets/logo_nv.png" alt="NV">`, 'nv');
+  document.getElementById('nv').style.zIndex = 100;   // la marca NV siempre por encima
+}
+// Cámara: acercamiento lento durante la escena + golpe (zoom y temblor) en cada efecto
+function camara(sc, tl) {
+  let z = 1 + .03 * eInOut(cl(tl / sc.D)), x = 0, y = 0;
+  for (const e of sc.EV) {
+    const k = PUNCH[e.tipo], tau = tl - e.t; if (!k || tau < 0 || tau > .8) continue;
+    z += k[0] * Math.exp(-9 * tau) * Math.sin(Math.min(Math.PI / 2, tau * 40));
+    x += k[1] * Math.exp(-9 * tau) * Math.sin(70 * tau); y += k[1] * .7 * Math.exp(-9 * tau) * Math.cos(55 * tau);
+  }
+  return { s: z, x, y };
+}
+const OV = .16; // solape de las transiciones
+function renderAt(t) {
+  GT = t;
+  ESC.forEach((sc, i) => {
+    const tl = t - sc.T0, last = i === ESC.length - 1, el = G('sc_' + sc.id);
+    const next = ESC[i + 1], inOv = sc.trans === 'cut' ? 0 : OV, outOv = next && next.trans !== 'cut' ? OV : 0;
+    const vis = tl >= -inOv && (last || tl < sc.D + outOv);
+    if (!vis) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    let st = {}, blur = 0;
+    // Entrada
+    if (tl < OV && sc.trans !== 'cut') {
+      const p = eOut(pr(tl, -OV, 2 * OV));
+      if (sc.trans === 'whip') { st = { x: 1080 * (1 - p) }; blur = 16 * Math.sin(Math.PI * p); }
+      if (sc.trans === 'zoom') st = { s: .82 + .18 * p, o: cl(p * 1.6) };
+    }
+    // Salida (según cómo entra la siguiente)
+    if (next && tl > sc.D - OV && next.trans !== 'cut') {
+      const p = eInOut(pr(tl, sc.D - OV, 2 * OV));
+      if (next.trans === 'whip') { st = { x: -1080 * p }; blur = 16 * Math.sin(Math.PI * p); }
+      if (next.trans === 'zoom') st = { s: 1 + .45 * p, o: 1 - p };
+    }
+    S('sc_' + sc.id, st, camara(sc, tl));
+    el.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : '';
+    el.style.zIndex = i;
+    sc.draw(tl, sc.D, sc.K);
+  });
+}
+calcTimes(); build(); renderAt(0);
+// ---------------------------------------------------------------------
+//  Subtítulos grandes para TikTok (solo con ?subs; Instagram va sin ellos)
+//  Trozos de hasta 3 palabras; la palabra que se dice va en amarillo.
+//  El tiempo de cada palabra sale de las sílabas dentro de los tramos con voz.
+// ---------------------------------------------------------------------
+const SUBS_ON = new URLSearchParams(location.search).has('subs');
+const SIN_SUBS = { s11_credito: 1 };   // el crédito ya está escrito en la tarjeta
+let TROZOS = [];
+if (SUBS_ON) {
+  const css = document.createElement('style');
+  css.textContent = `#subs{position:absolute;left:50px;width:900px;top:1372px;text-align:center;z-index:95;font-family:Poppins;font-weight:800;font-size:76px;line-height:1.08;color:#F1EAD6;
+    paint-order:stroke fill;-webkit-text-stroke:14px #1B261F;text-shadow:0 8px 0 #1B261F;pointer-events:none}
+    #subs span{display:inline-block;margin:0 .14em;transform-origin:50% 80%}#subs .on{color:#F0CD5A}`;
+  document.head.appendChild(css);
+  const d = document.createElement('div'); d.id = 'subs'; document.getElementById('stage').appendChild(d);
+  for (const sc of ESC) {
+    if (SIN_SUBS[sc.id]) continue;
+    const pal = [...sc.frase.matchAll(/\S+/g)].map(m => ({ txt: m[0], t: sc.T0 + momento(sc, m.index) }));
+    const tr = (window.VOZ || {})[sc.id] || [];
+    const fin = sc.T0 + (tr.length ? tr[tr.length - 1][1] : sc.D - sc.cola) + .25;
+    let tz = [];
+    pal.forEach((w, i) => {
+      tz.push(w);
+      const corta = /[.,:;?!]$/.test(w.txt) || tz.length === 3 || i === pal.length - 1;
+      if (corta) { TROZOS.push({ pal: tz, t0: tz[0].t - .06 }); tz = []; }
+    });
+    TROZOS[TROZOS.length - 1].finEsc = fin;
+  }
+  TROZOS.forEach((z, i) => { const sig = TROZOS[i + 1]; z.t1 = z.finEsc || (sig ? sig.t0 : z.t0 + 1.5); });
+}
+let trozoActual = -1;
+function drawSubs(t) {
+  const el = document.getElementById('subs'); if (!el) return;
+  const i = TROZOS.findIndex(z => t >= z.t0 && t < z.t1);
+  if (i < 0 || t < .3) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  const z = TROZOS[i];
+  if (i !== trozoActual) { el.innerHTML = z.pal.map(w => `<span>${w.txt}</span>`).join(' '); trozoActual = i; }
+  const sp = el.children, p = Math.min(1, (t - z.t0) / .14);
+  el.style.transform = `scale(${(.86 + .14 * p).toFixed(3)})`; el.style.opacity = p.toFixed(2);
+  z.pal.forEach((w, k) => { const on = t >= w.t && (k === z.pal.length - 1 || t < z.pal[k + 1].t);
+    sp[k].className = on ? 'on' : ''; sp[k].style.transform = on ? `scale(${(1.08 - .08 * Math.min(1, (t - w.t) / .2)).toFixed(3)})` : ''; });
+}
+const renderBase = renderAt;
+window.renderAt = SUBS_ON ? (t => { renderBase(t); drawSubs(t); }) : renderBase;
+window.listo = document.fonts.ready.then(() => { fitPortada(); ESC.forEach(sc => sc.init && sc.init()); renderAt(0); }).then(() => Promise.all([...[...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })),
+  ...[...document.querySelectorAll('video')].map(v => v.readyState >= 2 ? 1 : new Promise(r => { v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); v.load(); }))]));
+
+// Vista previa: ?play reproduce en tiempo real, ?t=12.3 congela un instante
+const q = new URLSearchParams(location.search);
+if (q.has('t')) window.listo.then(() => renderAt(parseFloat(q.get('t'))));
+if (q.has('play')) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DURACION_TOTAL); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

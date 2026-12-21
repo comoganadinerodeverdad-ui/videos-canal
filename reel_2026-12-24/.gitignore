@@ -1,0 +1,12 @@
+frames/
+previas/
+musica.wav
+duracion.txt
+tiempos_calculados.json
+sfx.wav
+eventos.json
+ambiente.wav
+blender/frames_*/
+blender/*.log
+montar.log
+frames_tiktok/
