@@ -167,3 +167,6 @@ Push a main 8be8c25: fichas Mates 8.2 (guía + 2 retos) en Tercer ciclo, CE8, cr
 
 ## HISTORIAS de Instagram (regla de Nico, 20-dic)
 Los martes y jueves (días de reel), junto al aviso de publicación, el asistente manda a Nico el texto de la HISTORIA: una pregunta corta para la pegatina de «Preguntas», relacionada con ese reel. Las historias las sube Nico a mano (no hay herramienta para historias): abrir el reel > avioncito > «Añadir a tu historia». Opcional (si Nico lo pide): Code prepara una imagen vertical de historia con la portada del reel.
+
+## WEB publicada el 21-dic (aprobado por Nico)
+Push a main b410741: carruseles Lengua CE3 y Mates 8.2, reels «Cómo funciona mi web», «Me aburro» y «Llegan las notas», YouTube del carrusel 7.2, los 10 PDF corregidos del 12-dic y las **fichas de emociones del carrusel 23-dic (con el «ok» de Nico)**, en Mi forma de enseñar > Convivencia. El carrusel 23 puede decir «Fichas gratis». Créditos Netlify estimados: unos 75. Pendiente para el próximo lote: enlace de TikTok del carrusel 8.2 y las piezas publicadas desde el 22-dic.
