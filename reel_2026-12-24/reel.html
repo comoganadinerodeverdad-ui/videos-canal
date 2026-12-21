@@ -855,7 +855,7 @@ ESC.push({
   id: 's9_para', cola: .4,
   frase: 'Y para en lo mejor. Mañana seguimos.',
   claves: { para: 'para', mejor: 'lo mejor', manana: 'Mañana', seguimos: 'seguimos' },
-  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s9_v', 'blender/pausa.webm')}</div>` + luces('s9_l', 118, 40) +
+  html: () => `<div style="position:absolute;inset:0;background:${C.bg}">${video3d('s9_v', 'blender/pausa.webm')}</div>` +
     O('s9_pp', 540, 300, `<div style="display:flex;align-items:center;gap:18px">${pausaI()}<span class="pill" style="background:${C.coral};font-size:44px">para en lo mejor</span></div>`) +
     O('s9_man', 540, 470, `<div style="display:flex;align-items:center;gap:16px">${lunita()}<span class="kw" style="color:${C.mint};font-size:78px">Mañana seguimos</span></div>`) +
     O('s9_z', 300, 1420, `<div style="font-family:Lora;font-weight:700;font-size:70px;color:${C.cream};text-shadow:0 5px 0 ${C.dark}">z<span style="font-size:52px">z</span><span style="font-size:38px">z</span></div>`) +
@@ -863,7 +863,6 @@ ESC.push({
   draw(t, D, K) {
     const s = escena('s9_para'), g = GT, a = s.T0 + K.para;
     setVideo('s9_v', g < a ? clipMap(g, s.T0, 0, a, PAUSA_PARA) : clipMap(g, a, PAUSA_PARA, s.T0 + K.manana, PAUSA_MANANA));
-    drawLuces('s9_l', t);
     S('s9_pp', E(t, K.para - .1, 'stamp', .45), bob(t, 3, .8), t > K.manana - .2 ? { y: -20 * eOut(pr(t, K.manana - .2, .3)), s: 1 - .1 * eOut(pr(t, K.manana - .2, .3)) } : {});
     S('s9_man', E(t, K.manana - .1, 'pop', .55), sway(t, 1, .6), pulse(t, K.seguimos, .05, .4));
     S('s9_z', { o: t > K.seguimos ? 1 : 0, y: -30 * ((t * .8) % 1), s: 1 + .1 * Math.sin(TAU * t) });
