@@ -168,6 +168,13 @@ del carrusel:
 - **Clips de Nico:** si un plano real (sus manos, sus materiales, un sonido) mejora mucho el reel, pídele una lista concreta
   de clips de 2–3 s grabados con el móvil, sin alumnos ni el centro. Solo de vez en cuando.
 
+## Formato de entrega a partir de ahora (Nico, 22-dic)
+- **Todos los reels se hacen igual que la versión de TikTok:** subtítulos grandes en pantalla (`?subs`, palabra en amarillo), sin
+  hacer una versión distinta. El mismo vídeo sirve para Instagram y TikTok. Se entrega `reel.mp4` (ya con subtítulos) y no hace
+  falta `reel_tiktok.mp4` aparte. Los reels ya entregados no se rehacen.
+- **Reparto de temas:** 1 de cada 3 reels nuevos trata de **matemáticas** (Mates), y el resto de temas del calendario. Para los de
+  Mates se usan Manim, Rough.js, Three.js y tiza según el guion.
+
 ## SIN BLENDER desde el reel siguiente al del 24-dic (Nico, 21-dic) — ESTA REGLA MANDA SOBRE LAS DE BLENDER DE MÁS ABAJO
 - «La próxima vez no lo haces con Blender. Utilizas el resto de herramientas, a ver si queda parecido y sin dedicarle tanto tiempo,
   porque Blender tarda muchísimo. Three.js sobre todo, que es bastante buena, o el resto.» Así va más rápido y gasta menos créditos.
