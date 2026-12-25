@@ -7,6 +7,8 @@ Nico solo envía su audio. Todo lo demás se coordina aquí, en la rama `entrega
 `produccion/cola/<fecha>/audio.mp3` (rama `entregas`, haz `git fetch origin entregas`) y la pieza tendrá estado `audio recibido`.
 Si Nico solo te dice "haz el vídeo", usa ese audio. Si te manda el audio directamente a ti, usa el que te envíe.
 
+**Dirección de montaje (regla de Nico, 25-dic):** con cada audio, la pieza lleva también `produccion/cola/<fecha>/direccion.md`: la idea en una frase y qué se ve en cada frase del guion. Código y asistentes: léelo antes de montar; si falta, escríbelo tú a partir del guion y la estrategia.
+
 **Estrategia viral:** cada `guion.md` lleva una sección `## Estrategia` (gancho, mapa de retención, giro, cierre, hashtags) que sale
 del análisis del asistente. **Combínala con tu propia estrategia de montaje** (ritmo, cámara, efectos, momentos de impacto) para
 maximizar retención y comentarios. No cambies ni una palabra del guion de Nico; la estrategia manda sobre el montaje, no sobre el texto.
