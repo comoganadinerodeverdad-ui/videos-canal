@@ -304,3 +304,9 @@ Nico solo te manda el **audio**. El guion y todo lo demás ya están en la cola.
   Le envío a Nico los PDF y la hoja de contactos. Nunca se suben a `main`.
 - Las fichas hechas hasta el 18-dic no se rehacen. Las adaptadas por tipo de alumno están en pausa.
 
+
+## Silencios en la voz (Nico, 29-dic: «guárdalo para otras veces»)
+- Nico no quiere silencios muertos dentro de la voz: si en un tramo no dice nada durante más de ~0,3 s, se recorta.
+- Antes de montar, analizar cada toma por silencios (no solo por el principio y el final de la toma). Un hueco interno de 1 o 2 s es un fallo.
+- `preparar_voz.py` acorta los huecos internos a `MAX_HUECO` (0,28 s) y usa `PAUSA` de 0,40 s entre frases. Comprobar después con `silencedetect` que no queda ningún hueco largo.
+- Revisar sobre todo el principio del reel: el primer segundo de voz debe estar pegado al inicio.
