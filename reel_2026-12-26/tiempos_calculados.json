@@ -1,0 +1,107 @@
+[
+  {
+    "escena": "s1_gancho",
+    "inicio": 0,
+    "dur": 3.33,
+    "claves": {
+      "crees": 0.18,
+      "florece": 2.35
+    }
+  },
+  {
+    "escena": "s2_defendieron",
+    "inicio": 3.33,
+    "dur": 3.57,
+    "claves": {
+      "eso": 3.58,
+      "defendieron": 3.86,
+      "decadas": 5.82
+    }
+  },
+  {
+    "escena": "s3_dijeron",
+    "inicio": 6.9,
+    "dur": 5.28,
+    "claves": {
+      "dijeron": 7.15,
+      "maestros": 7.8,
+      "salto": 10.37,
+      "curso": 10.7
+    }
+  },
+  {
+    "escena": "s4_truco",
+    "inicio": 12.18,
+    "dur": 3.23,
+    "claves": {
+      "truco": 12.87,
+      "azar": 14.5
+    }
+  },
+  {
+    "escena": "s5_avanzado",
+    "inicio": 15.41,
+    "dur": 3.9,
+    "claves": {
+      "acabar": 15.66,
+      "curso": 16.38,
+      "avanzado": 18.01,
+      "mas": 18.7
+    }
+  },
+  {
+    "escena": "s6_magia",
+    "inicio": 19.31,
+    "dur": 1.54,
+    "claves": {
+      "no": 19.57,
+      "magia": 20.06
+    }
+  },
+  {
+    "escena": "s7_lupa",
+    "inicio": 20.85,
+    "dur": 4.17,
+    "claves": {
+      "maestros": 21.1,
+      "sin": 21.72,
+      "distinto": 23.83
+    }
+  },
+  {
+    "escena": "s8_paciencia",
+    "inicio": 25.02,
+    "dur": 4.27,
+    "claves": {
+      "paciencia": 25.47,
+      "animo": 26.52,
+      "tiempo": 27.66
+    }
+  },
+  {
+    "escena": "s9_mirada",
+    "inicio": 29.29,
+    "dur": 2.13,
+    "claves": {
+      "mirada": 29.6,
+      "ensena": 30.51
+    }
+  },
+  {
+    "escena": "s10_credito",
+    "inicio": 31.42,
+    "dur": 6.34,
+    "claves": {
+      "aplicacion": 34.83
+    }
+  },
+  {
+    "escena": "s11_pregunta",
+    "inicio": 37.76,
+    "dur": 4.34,
+    "claves": {
+      "quien": 38.01,
+      "tu": 39.68
+    }
+  }
+]
