@@ -1,5 +1,7 @@
 # Reel sábado 26-dic-2026: «Si crees en él, mejora» (Rosenthal y Jacobson)
 
+**LEER TAMBIÉN `produccion/cola/2026-12-26/direccion.md`: explica la idea de la pieza y qué se ve en cada frase.**
+
 Estado: guion APROBADO por Nico (22-dic, propuesta A). Falta su audio. Sin fichas: el reel no menciona la web.
 Título de portada (Nico pidió uno más llamativo que se entienda solo): «SI CREES EN ÉL, MEJORA» (la voz no cambia).
 

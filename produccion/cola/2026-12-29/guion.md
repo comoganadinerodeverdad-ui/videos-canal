@@ -1,5 +1,7 @@
 # Reel martes 29-dic-2026: «¿Dos por seis o seis por dos?» (propiedad conmutativa con manos y material)
 
+**LEER TAMBIÉN `produccion/cola/2026-12-29/direccion.md`: explica la idea de la pieza y qué se ve en cada frase.**
+
 Estado: guion APROBADO por Nico (23-dic 15:32, opción A, versión detallada). Falta su audio. Sin fichas: el reel no menciona la web.
 Formato NUEVO («manos y material»): idea de Nico a partir de un reel que vio de otra cuenta (solo como referencia de formato, privado: NO copiar su ejemplo, su material ni su montaje). Aquí: caja de huevos y fichas, ejemplo propio.
 Título de portada (≥160 px, 4–6 palabras, probar a 200 px): «2 × 6 = 6 × 2»

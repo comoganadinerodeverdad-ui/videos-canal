@@ -1,5 +1,7 @@
 # Reel jueves 31-dic-2026: «Parte la tableta» (propiedad distributiva con manos y material)
 
+**LEER TAMBIÉN `produccion/cola/2026-12-31/direccion.md`: explica la idea de la pieza y qué se ve en cada frase.**
+
 Estado: guion APROBADO por Nico (24-dic, opción B). Falta su audio. Sin fichas: el reel no menciona la web.
 Formato «manos y material» (como el reel del 29-dic). Ejemplo propio (tableta de chocolate); no copiar ejemplo, material ni montaje de otra cuenta.
 Título de portada (≥160 px, 4–6 palabras): «PARTE LA TABLETA». Pregunta concreta con números en pantalla desde el primer segundo: «7 × 6».
