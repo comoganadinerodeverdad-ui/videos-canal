@@ -1,0 +1,102 @@
+[
+  {
+    "escena": "s1_gancho",
+    "inicio": 0,
+    "dur": 5.03,
+    "claves": {
+      "siete": 0.01,
+      "tableta": 4.29
+    }
+  },
+  {
+    "escena": "s2_filas",
+    "inicio": 5.03,
+    "dur": 2.12,
+    "claves": {
+      "filas": 5.29,
+      "onzas": 6.26
+    }
+  },
+  {
+    "escena": "s3_corte",
+    "inicio": 7.15,
+    "dur": 4.82,
+    "claves": {
+      "corte": 8.24,
+      "cinco": 8.98,
+      "dos": 10.64
+    }
+  },
+  {
+    "escena": "s4_cinco",
+    "inicio": 11.97,
+    "dur": 3.52,
+    "claves": {
+      "cinco": 12.23,
+      "treinta": 12.98,
+      "dedo": 14.94
+    }
+  },
+  {
+    "escena": "s5_dos",
+    "inicio": 15.49,
+    "dur": 2.22,
+    "claves": {
+      "dos": 15.76,
+      "doce": 16.6
+    }
+  },
+  {
+    "escena": "s6_suma",
+    "inicio": 17.71,
+    "dur": 2.74,
+    "claves": {
+      "mas": 18.02,
+      "cuarenta": 19.32
+    }
+  },
+  {
+    "escena": "s7_junta",
+    "inicio": 20.45,
+    "dur": 3.61,
+    "claves": {
+      "junto": 20.72,
+      "falta": 23.03
+    }
+  },
+  {
+    "escena": "s8_cuenta",
+    "inicio": 24.06,
+    "dur": 3.6,
+    "claves": {
+      "siete": 24.32,
+      "cinco": 25.51,
+      "mas": 26.47
+    }
+  },
+  {
+    "escena": "s9_distrib",
+    "inicio": 27.66,
+    "dur": 4.64,
+    "claves": {
+      "parto": 27.92,
+      "distrib": 31.19
+    }
+  },
+  {
+    "escena": "s10_credito",
+    "inicio": 32.3,
+    "dur": 2.81,
+    "claves": {
+      "aplic": 33.44
+    }
+  },
+  {
+    "escena": "s11_pregunta",
+    "inicio": 35.11,
+    "dur": 3.29,
+    "claves": {
+      "partirias": 35.9
+    }
+  }
+]

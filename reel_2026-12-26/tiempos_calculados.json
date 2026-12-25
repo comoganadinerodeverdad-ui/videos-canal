@@ -2,106 +2,106 @@
   {
     "escena": "s1_gancho",
     "inicio": 0,
-    "dur": 3.33,
+    "dur": 2.97,
     "claves": {
       "crees": 0.18,
-      "florece": 2.35
+      "florece": 2.27
     }
   },
   {
     "escena": "s2_defendieron",
-    "inicio": 3.33,
-    "dur": 3.57,
+    "inicio": 2.97,
+    "dur": 3.29,
     "claves": {
-      "eso": 3.58,
-      "defendieron": 3.86,
-      "decadas": 5.82
+      "eso": 3.22,
+      "defendieron": 3.5,
+      "decadas": 5.46
     }
   },
   {
     "escena": "s3_dijeron",
-    "inicio": 6.9,
-    "dur": 5.28,
+    "inicio": 6.26,
+    "dur": 4.76,
     "claves": {
-      "dijeron": 7.15,
-      "maestros": 7.8,
-      "salto": 10.37,
-      "curso": 10.7
+      "dijeron": 6.51,
+      "maestros": 7.16,
+      "salto": 9.49,
+      "curso": 9.82
     }
   },
   {
     "escena": "s4_truco",
-    "inicio": 12.18,
-    "dur": 3.23,
+    "inicio": 11.02,
+    "dur": 2.95,
     "claves": {
-      "truco": 12.87,
-      "azar": 14.5
+      "truco": 11.71,
+      "azar": 13.34
     }
   },
   {
     "escena": "s5_avanzado",
-    "inicio": 15.41,
-    "dur": 3.9,
+    "inicio": 13.97,
+    "dur": 3.62,
     "claves": {
-      "acabar": 15.66,
-      "curso": 16.38,
-      "avanzado": 18.01,
-      "mas": 18.7
+      "acabar": 14.22,
+      "curso": 14.94,
+      "avanzado": 16.57,
+      "mas": 17.26
     }
   },
   {
     "escena": "s6_magia",
-    "inicio": 19.31,
-    "dur": 1.54,
+    "inicio": 17.59,
+    "dur": 1.26,
     "claves": {
-      "no": 19.57,
-      "magia": 20.06
+      "no": 17.85,
+      "magia": 18.34
     }
   },
   {
     "escena": "s7_lupa",
-    "inicio": 20.85,
-    "dur": 4.17,
+    "inicio": 18.85,
+    "dur": 3.89,
     "claves": {
-      "maestros": 21.1,
-      "sin": 21.72,
-      "distinto": 23.83
+      "maestros": 19.1,
+      "sin": 19.72,
+      "distinto": 21.83
     }
   },
   {
     "escena": "s8_paciencia",
-    "inicio": 25.02,
-    "dur": 4.27,
+    "inicio": 22.74,
+    "dur": 3.93,
     "claves": {
-      "paciencia": 25.47,
-      "animo": 26.52,
-      "tiempo": 27.66
+      "paciencia": 23.19,
+      "animo": 24.24,
+      "tiempo": 25.32
     }
   },
   {
     "escena": "s9_mirada",
-    "inicio": 29.29,
-    "dur": 2.13,
+    "inicio": 26.67,
+    "dur": 1.85,
     "claves": {
-      "mirada": 29.6,
-      "ensena": 30.51
+      "mirada": 26.98,
+      "ensena": 27.89
     }
   },
   {
     "escena": "s10_credito",
-    "inicio": 31.42,
-    "dur": 6.34,
+    "inicio": 28.52,
+    "dur": 5.01,
     "claves": {
-      "aplicacion": 34.83
+      "aplicacion": 31.78
     }
   },
   {
     "escena": "s11_pregunta",
-    "inicio": 37.76,
-    "dur": 4.34,
+    "inicio": 33.53,
+    "dur": 3.6,
     "claves": {
-      "quien": 38.01,
-      "tu": 39.68
+      "quien": 33.78,
+      "tu": 35.31
     }
   }
 ]

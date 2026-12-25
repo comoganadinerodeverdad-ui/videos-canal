@@ -16,7 +16,7 @@ import wave
 
 import numpy as np
 
-ORIGINAL = 'audio.mp3'   # grabación de Nico del 25-dic (un audio con tres guiones; tomas en produccion/cola/2026-12-26/audio_tomas.md)
+ORIGINAL = 'audio.mp3'   # grabación de Nico del 25-dic (tomas en produccion/cola/2026-12-26/audio_tomas.md)
 SR = 48000
 # Frase -> trozos (archivo, inicio, fin): la última toma buena de cada frase, en orden del reel
 TOMAS = [
@@ -33,10 +33,11 @@ TOMAS = [
     ('s11_pregunta', [(ORIGINAL, 58.65, 60.98)]),
 ]
 NIVEL_DB = -21         # volumen medio (con voz) al que se iguala cada frase
-PAUSA_INTERNA = 0.38   # entre los dos trozos de una misma frase
-PAUSA = 0.68           # entre frases
+PAUSA_INTERNA = 0.20   # entre los dos trozos de una misma frase
+PAUSA = 0.40           # entre frases (antes 0,68: se recortan los silencios muertos, orden de Nico)
+MAX_HUECO = 0.28       # dentro de una frase, un silencio mayor se acorta a esto (lo que no dice nada se quita)
 ADELANTO = 0.25        # la escena nueva entra este tiempo antes de que empiece su frase
-FINAL = 1.8            # imagen tras la última palabra
+FINAL = 1.2            # imagen tras la última palabra
 UMBRAL_DB = -40        # por debajo, se considera silencio
 
 
@@ -67,7 +68,29 @@ def recortar_habla(x, a, b):
     f = int(.012 * SR)
     s[:f] *= np.linspace(0, 1, f)
     s[-f:] *= np.linspace(1, 0, f)
-    return s
+    return comprimir_pausas(s)
+
+
+def comprimir_pausas(s, maxh=MAX_HUECO):
+    """Acorta a maxh los silencios de dentro de la frase (más largos que eso), quitando su parte central."""
+    hop = SR // 100
+    d = db_frames(s, hop) > UMBRAL_DB
+    keep = np.ones(len(s), bool)
+    n, lim = len(d), int(maxh * 100)
+    i = 0
+    while i < n:
+        if not d[i]:
+            j = i
+            while j < n and not d[j]:
+                j += 1
+            if i > 0 and j < n and j - i > lim:
+                exceso = (j - i) - lim
+                a = (i + lim // 2) * hop
+                keep[a:a + exceso * hop] = False
+            i = j
+        else:
+            i += 1
+    return s[keep]
 
 
 def tramos_con_voz(s, t0):
