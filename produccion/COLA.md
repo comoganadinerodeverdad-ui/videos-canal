@@ -11,6 +11,8 @@ Si Nico solo te dice "haz el vídeo", usa ese audio. Si te manda el audio direct
 
 **Regla de Nico para los reels de MATEMÁTICAS (25-dic):** el reel empieza diciendo CÓMO SE EXPLICA el concepto al alumnado (p. ej. «Así explico la propiedad distributiva a mis alumnos»), para que se note que es una explicación real para el alumnado, y después se hace paso a paso con las manos. Aplica a los guiones nuevos que se propongan desde ahora; no se tocan los ya grabados (29-dic y 31-dic).
 
+**Regla de Nico (27-dic): LOS DOMINGOS NO SE PUBLICA NADA** (ni reel, ni carrusel, ni Short). Calendario: lunes, miércoles y viernes carrusel; martes y jueves reel de mates; sábado lo que mejor encaje; domingo nada. Si una pieza caería en domingo, pasa al lunes.
+
 **Estrategia viral:** cada `guion.md` lleva una sección `## Estrategia` (gancho, mapa de retención, giro, cierre, hashtags) que sale
 del análisis del asistente. **Combínala con tu propia estrategia de montaje** (ritmo, cámara, efectos, momentos de impacto) para
 maximizar retención y comentarios. No cambies ni una palabra del guion de Nico; la estrategia manda sobre el montaje, no sobre el texto.
