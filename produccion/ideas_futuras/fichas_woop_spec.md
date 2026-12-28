@@ -1,0 +1,2 @@
+# Spec de fichas WOOP (NO aprobadas por Nico; no hacer hasta que las pida)
+Guía para el maestro «WOOP en el aula y en casa» (dos hojas) y tres retos de una hoja: «Mi WOOP» (el alumno completa deseo, resultado, obstáculo y plan; se observa si el obstáculo es real y el plan concreto), «Mi si… entonces» (cinco obstáculos de su vida con su plan), «WOOP en familia» (un propósito de la familia). Formato: FORMATO_DOCUMENTOS.md, dorado #C4A470.
