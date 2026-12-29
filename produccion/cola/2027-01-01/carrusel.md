@@ -1,46 +1,46 @@
-# Carrusel viernes 1-ene-2027 (Año Nuevo), 08:00: «La aduana del diez» (mates, aula y casa; SIN criterio)
+# Carrusel viernes 1-ene-2027 (Año Nuevo), 08:00: «Ensaya la rutina» (aula, vuelta de vacaciones; SIN criterio)
 
-Estado: TEXTO APROBADO por Nico (27-dic, propuesta F del análisis nocturno). Hay que hacer carrusel y fichas.
+Estado: TEXTO APROBADO por Nico (29-dic, propuesta A del análisis nocturno, tras tres ajustes suyos). SUSTITUYE al carrusel «La aduana del diez» (no aprobado): lo que haya en `entregas/2027-01-01/` de la aduana queda sin usar; hay que rehacer carrusel, portada y caption. Hay que hacer carrusel y fichas.
 No va ligado a criterio ni competencia: sin texto literal ni seis piezas; estructura libre de 10 diapositivas. Portada con TÍTULO GRANDE (ver COLA.md).
 
-- **Píldora de portada:** MATES · AULA Y CASA.
-- **Autor:** Zoltán Dienes, «Building Up Mathematics» (1960), creador del material multibase / bloques de base diez. **PENDIENTE DE CODE: verificar título y editorial en catálogo antes de maquetar** (la búsqueda confirmó a Dienes y sus bloques, no la ficha del libro). Si no se verifica, no citar la obra: «Me inspiro en Zoltán Dienes» y su material multibase. Aplicación a primaria: idea propia (la historia de la aduana, el contrabandista y las actividades). Nunca decir que Nico ya lo hace en su clase.
-- **Enfoque:** el valor posicional se entiende manipulando: nueve como máximo por cajón; al llegar a diez se canjea por una pieza del cajón siguiente. Restar con llevada = deshacer un canje.
-- **Pendiente (regla de Nico, 24-dic):** análisis de creadores reales de mates (cuentas, formato, gancho, cifras) por hacer; el asistente lo añade a este archivo si Nico lo pide.
+- **Píldora de portada:** AULA · VUELTA DE VACACIONES.
+- **Autores:** Harry K. Wong y Rosemary Wong, «The First Days of School: How to Be an Effective Teacher» (1991 según EdWeek: https://www.edweek.org/leadership/harry-and-rosemary-wong-following-up-on-first-days/2013/10). Aplicación a primaria: idea propia. Nunca decir que Nico ya lo hace en su clase.
+- **Enfoque:** una rutina se enseña en tres pasos (explicarla, ensayarla, reforzarla). Se mira la CONDUCTA (si recogen, si dejan la clase ordenada, si piden la palabra levantando la mano), NUNCA la rapidez: ni cronómetros, ni «tardar menos», ni decir «no se mira la velocidad» (orden de Nico, 29-dic). Menos texto por diapositiva (orden de Nico).
+- **Cuidado:** a Wong lo critican por prescriptivo; por eso el alumnado demuestra y ensaya.
 
 ## Las diez diapositivas (texto aprobado; solo se ajusta la letra)
-**1 · Portada** LA ADUANA DEL DIEZ · MATES · AULA Y CASA
-**2 · Gancho** Tienes doce garbanzos y la aduana no deja pasar más de nueve. ¿Qué haces?
-**3 · La regla** En cada cajón caben hasta nueve. Al llegar a diez, se cambian por UNA pieza del cajón de al lado.
-**4 · Material (de casa)** Garbanzos para unidades, palillos atados en grupos de diez para decenas y un vaso por cajón.
-**5 · Actividad 1 · El cambio** El niño tira doce garbanzos, hace el canje en la aduana y dice qué hay en cada cajón.
-**6 · Actividad 2 · El contrabandista** El adulto esconde una barra y dice «ahora tengo 23». El niño adivina cuántos garbanzos hay fuera.
-**7 · Actividad 3 · Cambio al revés** Para restar siete de treinta y dos, el niño desata una barra en la aduana. Así descubre por qué «se pide prestado».
-**8 · Quién hace qué** El niño mueve y canjea. El adulto hace de aduanero («¡Eso no pasa!»). En el aula, un alumno hace de aduanero por parejas.
-**9 · Qué se observa** Que el niño explique el canje con sus palabras, no que haga la cuenta rápido.
-**10 · Cierre** Guárdalo para la mesa. ¿Cómo se llama tu aduana? Cuéntamelo 👇
-Me inspiro en Zoltán Dienes, «Building Up Mathematics». Aplicación a primaria: idea propia. (Ajustar la obra según la verificación.)
+**1 · Portada** ENSAYA LA RUTINA · AULA
+**2 · Gancho** Tras las vacaciones, la clase «se ha olvidado» de recoger y de levantar la mano. No es mala intención: la rutina se enfría.
+**3 · Idea** Una rutina se enseña en tres pasos: explicarla, ensayarla, reforzarla. Casi todos nos quedamos en el primero.
+**4 · Elige tres rutinas** Recoger, dejar la clase ordenada y pedir la palabra levantando la mano.
+**5 · Explicar** Una norma corta con ejemplo: «Al terminar, guardamos el material y no dejamos nada en el suelo». Un alumno lo demuestra delante de la clase.
+**6 · Ensayar** «Recogemos como si fuera de verdad». El maestro da la señal, la clase ensaya y una pareja observa. Lo mismo con levantar la mano y esperar el turno.
+**7 · Reforzar** Describe lo que ves, sin premios: «Nadie ha dejado papeles en el suelo».
+**8 · Quién hace qué** El maestro explica y da la señal. El alumnado demuestra y ensaya. En casa, lo mismo con la mochila y la mesa.
+**9 · Qué se observa** Si recogen sin que se lo digas, si dejan la clase ordenada y si piden la palabra levantando la mano.
+**10 · Cierre** ¿Qué rutina se te enfría más después de las vacaciones? Guárdalo para la vuelta.
+Me inspiro en Harry K. Wong y Rosemary Wong, «The First Days of School». Aplicación a primaria: idea propia.
 
-Enlace de la web GRANDE en la diapositiva 10 (o la 9 si cabe): «Fichas gratis: lapizarradenico.netlify.app».
-Respaldo si las fichas no están en la web a tiempo: «Las actividades las iré subiendo a la web (enlace en mi perfil).» en esa línea y en el caption.
+Enlace de la web GRANDE en la diapositiva 10 solo si las fichas están en la web a tiempo («Fichas gratis: lapizarradenico.netlify.app»). Respaldo si no: «Las actividades las iré subiendo a la web (enlace en mi perfil).» en esa línea y en el caption (el caption ya lleva el respaldo).
 
 ## Actividades (quién hace qué)
-- El cambio (principal): el niño tira doce garbanzos y canjea diez por una barra; dice qué hay en cada cajón.
-- El contrabandista: el adulto esconde una barra y da el número total; el niño deduce los garbanzos sueltos.
-- Cambio al revés: restar desatando una barra en la aduana.
+- Principal, explicar y ensayar: el maestro da la norma con ejemplo, un alumno la demuestra y la clase ensaya con una pareja observadora.
+- Reforzar: el maestro describe lo que ve, sin premios.
+- En casa: la misma secuencia con la mochila y la mesa.
 
 ## Fichas (las hace Code; FORMATO_DOCUMENTOS.md; dorado #C4A470, sin rosa ni coral)
 | Documento | Qué hace el alumno | Qué se observa | Hojas |
 |---|---|---|---|
-| Guía general «La aduana del diez» | (maestro) material, reglas de la aduana, cómo preguntar y cerrar | — | 2 |
-| Reto «El cambio» | Registra los canjes de varias tiradas | Si explica por qué se cambia diez | 1 |
-| Reto «El contrabandista» | Adivina cuántos sueltos hay fuera y lo razona con los cajones | Si razona con el valor posicional | 2 |
+| Guía general «Ensayamos las rutinas» | (maestro) elegir rutinas, explicar con ejemplo, ensayar, reforzar describiendo | — | 2 |
+| Reto «Ensayamos recoger y pedir la palabra» | Demuestra y ensaya cada rutina y dice qué ha hecho | Si recoge y pide la palabra sin recordatorio | 1 |
+| Reto «Pareja observadora» | Marca sí o no: recoge, deja ordenado, levanta la mano | Si observa conductas, no personas | 1 |
+| Reto «Mi rutina en casa» | Elige una rutina de casa y la ensaya | Si la recuerda sin aviso | 1 |
 
-Seguridad: palillos y garbanzos solo con supervisión de un adulto (piezas pequeñas, palillos romos o pajitas si hay alumnos pequeños). Nada de datos de alumnos ni de centro; no revelar técnicas de convivencia de Nico.
+Nada de datos de alumnos ni de centro; no revelar técnicas de convivencia de Nico. Las fichas no entran en la web hasta el «ok» de Nico y el lote del lunes o jueves.
 
 ## Estrategia (del análisis)
-- Gancho de pregunta con números y conflicto («¿qué haces?»), que invita a seguir y a comentar.
-- Mapa de retención: portada → conflicto (2) → regla (3) → material (4) → tres juegos (5-7) → giro en la 7 (restar = deshacer un canje) → qué se observa (9) → pregunta (10).
-- Compartible/guardable: juego para cualquier mesa con material que ya hay en casa.
-- Cierre con pregunta de comentario (Metricool: pedir comentarios en el caption +203%, pedir guardados +92%, una pregunta +37%; https://metricool.com/es/tendencias-instagram/).
-- Hashtags: #matemáticas #primaria #familias #maestros #LaPizarraDeNico. Hora: la de Nico (08:00).
+- Gancho de reconocimiento: todo maestro lo ha vivido; giro en la diapositiva 3 («casi todos nos quedamos en el primero»).
+- Mapa de retención: portada → gancho (2) → idea (3) → tres rutinas (4) → explicar, ensayar, reforzar (5-7) → quién hace qué (8) → qué se observa (9) → pregunta (10).
+- Cierre con pregunta de una palabra; guardable por la fecha de la vuelta.
+- Base: Metricool, estudio de Instagram 2026: carruseles se guardan 9 veces más que una imagen; pedir guardados +92% y comentarios +203% (https://metricool.com/es/tendencias-instagram/). Luzzi Digital: 6-10 diapositivas, la 2 confirma el valor, una idea por diapositiva (https://www.luzzidigital.com/como-hacer-un-carrusel-de-instagram-que-genere-guardados-estructura-probada/).
+- Hashtags: #maestros #primaria #gestiondeaula. Hora: 08:00.
