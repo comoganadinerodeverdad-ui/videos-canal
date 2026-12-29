@@ -1,0 +1,96 @@
+[
+  {
+    "escena": "s1_gancho",
+    "inicio": 0,
+    "dur": 3.15,
+    "claves": {
+      "dos": 0.14,
+      "poco": 2.53
+    }
+  },
+  {
+    "escena": "s2_imaginamos",
+    "inicio": 3.15,
+    "dur": 2.56,
+    "claves": {
+      "imaginamos": 3.96
+    }
+  },
+  {
+    "escena": "s3_woop",
+    "inicio": 5.71,
+    "dur": 4.21,
+    "claves": {
+      "woop": 9.45
+    }
+  },
+  {
+    "escena": "s4_deseo",
+    "inicio": 9.92,
+    "dur": 3.14,
+    "claves": {
+      "deseo": 11
+    }
+  },
+  {
+    "escena": "s5_resultado",
+    "inicio": 13.06,
+    "dur": 4.65,
+    "claves": {
+      "resultado": 14.08
+    }
+  },
+  {
+    "escena": "s6_obstaculo",
+    "inicio": 17.71,
+    "dur": 5.48,
+    "claves": {
+      "obstaculo": 18.26,
+      "tele": 22.69
+    }
+  },
+  {
+    "escena": "s7_plan",
+    "inicio": 23.19,
+    "dur": 4.73,
+    "claves": {
+      "plan": 24.05,
+      "entonces": 25.74
+    }
+  },
+  {
+    "escena": "s8_pagina",
+    "inicio": 27.92,
+    "dur": 3.85,
+    "claves": {
+      "pagina": 28.17,
+      "cinco": 29.27
+    }
+  },
+  {
+    "escena": "s9_cuatro",
+    "inicio": 31.77,
+    "dur": 3.25,
+    "claves": {
+      "deseo": 32.02,
+      "resultado": 32.43,
+      "obstaculo": 33.37,
+      "plan": 34.63
+    }
+  },
+  {
+    "escena": "s10_credito",
+    "inicio": 35.02,
+    "dur": 3.06,
+    "claves": {}
+  },
+  {
+    "escena": "s11_pregunta",
+    "inicio": 38.08,
+    "dur": 4.28,
+    "claves": {
+      "obstaculo": 38.68,
+      "comentarios": 40.7
+    }
+  }
+]

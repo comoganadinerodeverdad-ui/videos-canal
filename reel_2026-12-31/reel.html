@@ -635,24 +635,32 @@ function cuchillo(o) {
 // Fila r (0 arriba) en coordenada z
 const zFila = (r, filas) => (r - (filas - 1) / 2) * PITCH;
 
-// 1 · GANCHO (portada): «Siete por seis. ¿Y si te lo sabes sin saber la tabla del siete? Mira esta tableta.»
+// 1 · PORTADA (primer fotograma con el título, como el 26-dic): aula + franja + luces, «LA PIZARRA DE NICO»,
+// tarjeta crema con el título grande (≥160 px) visible desde el segundo 0; a 1,2 s sale y entra la tableta.
 ESC.push({
   id: 's1_gancho', cola: .4,
   frase: 'Siete por seis. ¿Y si te lo sabes sin saber la tabla del siete? Mira esta tableta.',
   claves: { siete: 'Siete por seis', tableta: 'tableta' },
-  html: () => mesa2D('s1_m', O('s1_card', 540, 300, portada(['PARTE LA', `<span class="hl" id="s1_h" style="color:${C.coral}">TABLETA${U('s1_h')}</span>`]), 'portada', 'width:860px;padding:34px 20px 44px;') + kw('s1_k', 540, 530, '7 × 6', C.yellow, 130)),
-  init() { this.o = mundo31('s1_m'); this.o.tb.G.scale.setScalar(.001); },
+  html: () => aula('s1_a', { vista: 'aula' }) + luces('s1_l', 118, 40) +
+    `<div id="s1_mesa" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;background:radial-gradient(ellipse 900px 1000px at 540px 960px,rgba(221,191,148,.96),rgba(185,143,94,.96) 75%,rgba(154,114,70,.96))"></div>` +
+    O('s1_label', 540, 262, 'LA PIZARRA DE NICO', 'label') +
+    O('s1_card', 540, 700, portada(['PARTE LA', 'TABLETA', 'SIN', `<span class="hl" id="s1_h" style="color:${C.coral}">TABLA${U('s1_h')}</span>`]), 'portada', 'width:800px;letter-spacing:-2px') +
+    `<div id="s1_m_cv" style="position:absolute;inset:0"></div>` +
+    kw('s1_k', 540, 300, '7 × 6', C.yellow, 130),
+  init() { this.o = mundo31('s1_m'); this.o.tb.G.scale.setScalar(.0001); },
   draw(t, D, K) {
     const o = this.o; if (!o) return;
-    const e = eOut(pr(t, 0, .9));
-    o.tb.G.scale.setScalar(.0001 + e);
-    const u = eOut(pr(t, 0, 1.0));
+    drawAula('s1_a', t, GT); drawLuces('s1_l', t);
+    const sale = pr(t, 1.0, .3), ent = pr(t, 1.25, .6);
+    S('s1_card', { o: 1 - sale, y: -260 * eInOut(sale) }, breathe(t, .006, .6));
+    S('s1_label', { o: 1 - sale }, sway(t, 1, .5));
+    S('s1_h', pulse(t, K.tableta, .05, .5)); G('s1_h_u').style.stroke = C.coral; drawP('s1_h_u', eOut(pr(t, K.tableta + .1, .45)));
+    S('s1_mesa', { o: eOut(pr(t, 1.25, .3)) });
+    o.tb.G.scale.setScalar(.0001 + eOut(ent));
+    const u = eOut(pr(t, 1.3, .6));
     o.manos[0].position.set(lerp(-3.2, -2.2, u), .32, lerp(3.4, 1.7, u)); o.manos[0].rotation.y = .25;
     o.manos[1].position.set(lerp(3.2, 2.2, u), .32, lerp(3.4, 1.7, u)); o.manos[1].rotation.y = -.25;
-    moverTab(o.tb, () => ({}));
-    S('s1_card', E(t, .05, 'down', .5), breathe(t, .008, .6));
-    S('s1_k', E(t, K.siete, 'pop', .4)); KW('s1_k', t, K.siete, C.yellow, sway(t, 1, .4));
-    S('s1_h', pulse(t, K.tableta, .06, .5)); drawP('s1_h_u', eOut(pr(t, K.tableta + .1, .45)));
+    S('s1_k', { o: pr(t, 1.3, .3) }, E(t, 1.3, 'pop', .4));
     o.q.R.render(o.q.S3, o.q.cam);
   }
 });
@@ -834,7 +842,7 @@ ESC.push({
 //  Transición de entrada de cada escena y efectos de sonido (con su golpe de cámara)
 // =====================================================================
 const EXTRA = {
-  s1_gancho: { trans: 'cut', sfx: K => [[0, 'whoosh'], [K.siete, 'pop'], [K.tableta, 'ding']] },
+  s1_gancho: { trans: 'cut', sfx: K => [[0, 'whoosh'], [1.25, 'pop'], [K.siete, 'pop'], [K.tableta, 'ding']] },
   s2_filas: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.filas, 'pop'], [K.onzas, 'ding']] },
   s3_corte: { trans: 'whip', sfx: K => [[0, 'whoosh'], [K.corte, 'stamp'], [K.corte + .5, 'paper'], [K.cinco, 'pop'], [K.dos, 'pop']] },
   s4_cinco: { trans: 'zoom', sfx: K => [[0, 'whoosh'], [K.cinco, 'pop'], [K.treinta, 'ding'], [K.dedo, 'pop']] },
