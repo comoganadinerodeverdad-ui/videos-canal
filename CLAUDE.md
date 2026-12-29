@@ -35,7 +35,7 @@ Todas las herramientas (personajes, tiza, monigotes, Blender, Three.js, Manim, R
 - **La voz es su grabación tal cual. No se cambia ni una palabra del guion**, ni en el audio ni en el texto en pantalla.
   Solo se quitan las tomas repetidas (se queda la última) y los silencios largos.
 - Vertical 1080×1920, **unos 45 s**, H.264 + AAC.
-- Primer fotograma: tarjeta con el gancho, que hace de portada. Marca NV pequeña abajo a la derecha.
+- **La portada NO es el primer fotograma del vídeo** (Nico, 31-dic/2-ene: «la portada solo es para verlo desde fuera, desde el perfil; una vez dentro, el vídeo engancha desde el principio»). El vídeo empieza ya con el gancho (segundo 0). La portada es solo la miniatura (`portada_miniatura.png`), que sale de la vista `reel.html?portada` (`montar.sh` la genera con `capturar.js --query portada`). Marca NV pequeña abajo a la derecha.
 - **PORTADA CON TÍTULO GRANDE** (regla de Nico, 12-dic; reels y carruseles nuevos): ver la sección «Portada» más abajo.
 - Mucho movimiento, ilustraciones o personajes 3D de dibujos, poco texto en pantalla y música propia suave por
   debajo de la voz.
@@ -57,8 +57,7 @@ Todas las herramientas (personajes, tiza, monigotes, Blender, Three.js, Manim, R
 - Fondo verde oscuro `#2D3E36`. Paleta: dorado `#C4A470`, crema `#F1EAD6`, coral `#E5836F`, amarillo `#F0CD5A`,
   menta `#8FCFAE` y azul `#8DBBD6`. Contornos `#1B261F` y rojo de nota `#D9453B`.
 - Tipografías: Lora para títulos y palabras clave, Poppins para los textos. Se incluyen en `fonts/` con su licencia OFL.
-- La portada es el primer fotograma: la pregunta del gancho en una tarjeta crema redondeada, y la voz empieza en el
-  segundo 0. Arriba va la etiqueta «LA PIZARRA DE NICO».
+- La portada (miniatura del perfil) es la tarjeta crema con el título; NO aparece en los primeros segundos del vídeo. La voz empieza en el segundo 0 y el gancho engancha desde el principio. Arriba va la etiqueta «LA PIZARRA DE NICO» (solo en la miniatura).
 - La marca NV es **el logo real del perfil**: la imagen `produccion/assets/logo_nv.png` (copiada en `assets/` de cada reel),
   de unos 110 px, centrada en (977, 1620), por encima de todo (z-index 100) y en todos los fotogramas. Nunca una «NV»
   dibujada con texto. (Regla de Nico, 11-dic.)
@@ -148,6 +147,7 @@ del carrusel:
   cámara entra en la pizarra y la tiza dibuja trazo a trazo (`stroke-dashoffset`, filtro SVG `#tiza` con grano, la tiza en la punta,
   polvillo y sonido `chalk` en cada trazo). La palabra clave se escribe a mano y se rodea JUSTO al decirla. Código en
   `prueba_tiza/tiza.html`. Úsala a menudo como un tipo de escena más (sin repetir composición seguida).
+- **MONIGOTES 1 DE CADA 2 REELS (Nico, 2-ene: «se te olvida a veces poner los monigotes; dijimos que de vez en cuando. 1 de cada 2»).** En la mitad de los reels, las escenas de los niños se hacen con monigotes (`monigote()`/`pose()` de `prueba_monigotes/monigotes.html`, copiados en el reel con `MG(id)`), no con los alumnos 3D. Si el reel no usa monigotes, usa los alumnos 3D. Lleva el libro en las manos con `pose()` y coloca el libro con `r.manos[i].h`.
 - **Monigotes animados (APROBADOS para algunas ocasiones, Nico 13-dic: «se mueven bastante bien; los gestos, las manos, los pies,
   andar»):** personajes de dibujo hechos con código (cara blanca expresiva, pelo, ropa, guantes, cinemática de cadera, rodillas,
   hombros y codos) sobre las ilustraciones del aula. Código en `prueba_monigotes/monigotes.html` (`monigote()`, `pose()`, `andar()`).
