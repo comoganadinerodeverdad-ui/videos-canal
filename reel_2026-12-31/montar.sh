@@ -53,5 +53,6 @@ echo "Hecho: $OUT"
 
 # PORTADA CON TÍTULO GRANDE (regla de Nico, 12-dic): portada en miniatura (200 px y recorte 3:4 de la cuadrícula)
 # para revisarla y enseñársela a Nico junto al vídeo.
-ffmpeg -v error -y -i "$OUT" -frames:v 1 -q:v 2 portada.jpg
+# La portada NO es el primer fotograma del vídeo: sale de la vista ?portada (solo la miniatura del perfil)
+node "$(dirname "$0")/capturar.js" --solo 0 --query portada --out portada_src >/dev/null && ffmpeg -v error -y -i portada_src/t_000.00.jpg -q:v 2 portada.jpg
 python3 "$(dirname "$0")/../produccion/herramientas/miniatura.py" portada.jpg portada_miniatura.png || true
