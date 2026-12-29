@@ -13,6 +13,8 @@ Si Nico solo te dice "haz el vídeo", usa ese audio. Si te manda el audio direct
 
 **Regla de Nico (27-dic): LOS DOMINGOS NO SE PUBLICA NADA** (ni reel, ni carrusel, ni Short). Calendario: lunes, miércoles y viernes carrusel; martes y jueves reel de mates; sábado lo que mejor encaje; domingo nada. Si una pieza caería en domingo, pasa al lunes.
 
+**REGLA DE PORTADA EN LOS REELS (Nico, 29-dic):** el PRIMER FOTOGRAMA de todo reel lleva el título grande (≥160 px, 4–6 palabras o la cuenta, Lora bold, contorno oscuro, dentro de zonas seguras, y legible a 200 px de ancho y recortado a 3:4), también en el formato «manos y material»: la tarjeta de título entra en el fotograma 0 y se queda ~1,2 s sobre el material mientras la voz ya suena. `portada_miniatura.png` debe enseñar ese título. El reel del 29-dic salió sin título en la portada (solo la caja de huevos); el del 31-dic tiene el primer fotograma vacío: hay que rehacerlo antes de las 08:00 del jueves.
+
 **Estrategia viral:** cada `guion.md` lleva una sección `## Estrategia` (gancho, mapa de retención, giro, cierre, hashtags) que sale
 del análisis del asistente. **Combínala con tu propia estrategia de montaje** (ritmo, cámara, efectos, momentos de impacto) para
 maximizar retención y comentarios. No cambies ni una palabra del guion de Nico; la estrategia manda sobre el montaje, no sobre el texto.
