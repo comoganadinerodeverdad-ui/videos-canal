@@ -13,6 +13,8 @@ Si Nico solo te dice "haz el vídeo", usa ese audio. Si te manda el audio direct
 
 **Regla de Nico (27-dic): LOS DOMINGOS NO SE PUBLICA NADA** (ni reel, ni carrusel, ni Short). Calendario: lunes, miércoles y viernes carrusel; martes y jueves reel de mates; sábado lo que mejor encaje; domingo nada. Si una pieza caería en domingo, pasa al lunes.
 
+**MÁS MATEMÁTICAS, POCO A POCO (Nico, 29-dic):** sin quitar nada del resto de áreas, ir incluyendo un pelín más de matemáticas cada vez, de TODA la primaria (primer, segundo y tercer ciclo; rotar el ciclo), no de golpe. Además de los reels de martes y jueves, matemáticas en uno de cada tres carruseles (o en el del sábado). Cinco tipos de contenido a rotar: (1) actividades y juegos de mates; (2) explicaciones de conceptos matemáticos con material manipulativo; (3) lectoescritura importante; (4) consejos para familias del día a día; (5) recursos para maestros. Cada propuesta dice su ciclo y su tipo.
+
 **REGLA DE PORTADA EN LOS REELS (Nico, 29-dic):** el PRIMER FOTOGRAMA de todo reel lleva el título grande (≥160 px, 4–6 palabras o la cuenta, Lora bold, contorno oscuro, dentro de zonas seguras, y legible a 200 px de ancho y recortado a 3:4), también en el formato «manos y material»: la tarjeta de título entra en el fotograma 0 y se queda ~1,2 s sobre el material mientras la voz ya suena. `portada_miniatura.png` debe enseñar ese título. El reel del 29-dic salió sin título en la portada (solo la caja de huevos); el del 31-dic tiene el primer fotograma vacío: hay que rehacerlo antes de las 08:00 del jueves.
 
 **Estrategia viral:** cada `guion.md` lleva una sección `## Estrategia` (gancho, mapa de retención, giro, cierre, hashtags) que sale
