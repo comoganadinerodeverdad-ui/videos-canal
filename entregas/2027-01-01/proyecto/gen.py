@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Carrusel 1-ene-2027 «La aduana del diez» (mates, aula y casa; sin criterio).
-Texto APROBADO por Nico (27-dic, propuesta F) en produccion/cola/2027-01-01/carrusel.md: va tal cual, sin cambiar palabras.
-Obra citada: Zoltán Dienes, «Building up Mathematics» (Hutchinson, 1960), verificada en el catálogo de The Mathematical Gazette.
-Lleva la línea de fichas y web en la diapositiva 10."""
+"""Carrusel 1-ene-2027 «Ensaya la rutina» (aula, vuelta de vacaciones; sin criterio).
+Texto APROBADO por Nico (29-dic, propuesta A con sus ajustes) en produccion/cola/2027-01-01/carrusel.md:
+se mira la CONDUCTA, nunca la rapidez; menos texto. Portada con título grande (≥130 px en el JPG).
+Obra: Harry K. Wong y Rosemary Wong, «The First Days of School» (1991).
+Diapositiva 10: frase de respaldo mientras las fichas no estén en la web.
+Uso: python3 gen.py  →  luego  node ../carrusel_plantilla/capturar.js .  """
 import os, sys, html, math
 CAR = os.path.dirname(os.path.abspath(__file__))
 PL = os.path.join(CAR, '..', 'carrusel_plantilla')
@@ -27,65 +29,64 @@ def card(txt, top, cls='tarj', extra='', bg=None):
 # 1 · PORTADA
 S.append(f"""{etiqueta('LA PIZARRA DE NICO')}
 <div class=portada-col style="top:40px;height:430px">
- <div class="papel portada"><div class=ln>LA ADUANA</div><div class="ln oro">DEL DIEZ</div></div>
- <div class=pildora-p><b>MATES</b> · <b>AULA Y CASA</b></div>
+ <div class="papel portada"><div class=ln>ENSAYA</div><div class="ln oro">LA RUTINA</div></div>
+ <div class=pildora-p style="font-size:24px;white-space:nowrap;letter-spacing:0"><b>AULA</b> · <b>VUELTA DE VACACIONES</b></div>
 </div>
 {PJ('maestro_saludo', 'right:150px;bottom:0;height:136px')}{PJ('nino_feliz', 'right:50px;bottom:2px;height:110px')}
 <div class=desliza style="left:150px;bottom:40px">DESLIZA <b>→</b></div>""")
 
 # 2 · GANCHO
-S.append(f"""{card('Tienes doce garbanzos y la aduana no deja pasar más de nueve. ¿Qué haces?', 40, 'tarj', 'padding-right:150px;', '#F1EAD6')}
-{IC('dado', 130, 'right:30px;top:250px;transform:rotate(-6deg)')}
+S.append(f"""{card('Tras las vacaciones, la clase «se ha olvidado» de recoger y de levantar la mano. No es mala intención: la rutina se enfría.', 40, 'tarj', 'padding-right:150px;', '#F1EAD6')}
+{IC('reloj', 130, 'right:30px;top:300px;transform:rotate(-6deg)')}
 {PJ('nino_piensa', 'left:70px;bottom:0;height:260px')}""")
 
-# 3 · LA REGLA
-S.append(f"""<div class=ptag style="top:16px">LA REGLA</div>
-{card('En cada cajón caben hasta nueve. Al llegar a diez, se cambian por UNA pieza del cajón de al lado.', 60, 'tarj', 'padding-right:40px;', '#8FCFAE')}
-{IC('escalera', 150, 'right:24px;top:320px;transform:rotate(-8deg)')}
-{PJ('maestro_explica', 'left:40px;bottom:0;height:300px')}""")
+# 3 · IDEA
+S.append(f"""<div class=ptag style="top:16px">LA IDEA</div>
+{card('Una rutina se enseña en tres pasos: explicarla, ensayarla, reforzarla. Casi todos nos quedamos en el primero.', 60, 'tarj', 'padding-right:40px;', '#8FCFAE')}
+{IC('escalera', 150, 'right:24px;top:330px;transform:rotate(-8deg)')}
+{PJ('maestro_senala', 'left:40px;bottom:0;height:300px')}""")
 
-# 4 · MATERIAL
-S.append(f"""<div class=ptag style="top:16px">MATERIAL DE CASA</div>
-{card('Garbanzos para unidades, palillos atados en grupos de diez para decenas y un vaso por cajón.', 60, 'tarj', '', '#F0CD5A')}
-{IC('pieza_amarillo', 150, 'left:70px;top:320px;transform:rotate(-10deg)')}{IC('pieza_azul', 150, 'right:70px;top:330px;transform:rotate(8deg)')}
+# 4 · ELIGE TRES RUTINAS
+S.append(f"""<div class=ptag style="top:16px">ELIGE TRES RUTINAS</div>
+{card('Recoger, dejar la clase ordenada y pedir la palabra levantando la mano.', 60, 'tarj', '', '#F0CD5A')}
+{IC('bocadillos', 150, 'left:70px;top:330px;transform:rotate(-6deg)')}{IC('cuaderno_check', 150, 'right:70px;top:340px;transform:rotate(6deg)')}
 {PJ('nina_feliz', 'right:40px;bottom:0;height:200px')}""")
 
-# 5 · ACTIVIDAD 1
-S.append(f"""<div class=ptag style="top:16px">ACTIVIDAD 1 · EL CAMBIO</div>
-{card('El niño tira doce garbanzos, hace el canje en la aduana y dice qué hay en cada cajón.', 60, 'tarj', '', '#8DBBD6')}
-{IC('monedas', 150, 'right:40px;top:320px;transform:rotate(-6deg)')}
+# 5 · EXPLICAR
+S.append(f"""<div class=ptag style="top:16px">EXPLICAR</div>
+{card('Una norma corta con ejemplo: «Al terminar, guardamos el material y no dejamos nada en el suelo». Un alumno lo demuestra delante de la clase.', 60, 'tarj', '', '#8DBBD6')}
+{IC('lapiz', 130, 'right:40px;top:350px;transform:rotate(-6deg)')}
 {PJ('nino_tableta', 'left:60px;bottom:0;height:240px')}""")
 
-# 6 · ACTIVIDAD 2
-S.append(f"""<div class=ptag style="top:16px">ACTIVIDAD 2 · EL CONTRABANDISTA</div>
-{card('El adulto esconde una barra y dice «ahora tengo 23». El niño adivina cuántos garbanzos hay fuera.', 60, 'tarj', '', '#F1EAD6')}
-{IC('lupa', 150, 'right:40px;top:330px;transform:rotate(-6deg)')}
+# 6 · ENSAYAR
+S.append(f"""<div class=ptag style="top:16px">ENSAYAR</div>
+{card('«Recogemos como si fuera de verdad». El maestro da la señal, la clase ensaya y una pareja observa. Lo mismo con levantar la mano y esperar el turno.', 60, 'tarj', '', '#F1EAD6')}
+{IC('rueda', 140, 'right:40px;top:370px;transform:rotate(8deg)')}
 {PJ('nina_piensa', 'left:60px;bottom:0;height:240px')}""")
 
-# 7 · ACTIVIDAD 3
-S.append(f"""<div class=ptag style="top:16px">ACTIVIDAD 3 · CAMBIO AL REVÉS</div>
-{card('Para restar siete de treinta y dos, el niño desata una barra en la aduana. Así descubre por qué «se pide prestado».', 60, 'tarj', '', '#8FCFAE')}
-{IC('rueda', 140, 'right:40px;top:370px;transform:rotate(8deg)')}
+# 7 · REFORZAR
+S.append(f"""<div class=ptag style="top:16px">REFORZAR</div>
+{card('Describe lo que ves, sin premios: «Nadie ha dejado papeles en el suelo».', 70, 'tarj', '', '#8FCFAE')}
+{IC('estrella', 140, 'right:40px;top:340px;transform:rotate(-6deg)')}
 {PJ('nino_feliz', 'left:60px;bottom:0;height:240px')}""")
 
 # 8 · QUIÉN HACE QUÉ
 S.append(f"""<div class=ptag style="top:16px">QUIÉN HACE QUÉ</div>
-<div class="papel bocata grande2" style="left:26px;right:26px;top:70px;height:auto;font-size:25px;background-color:#F0CD5A">El niño mueve y canjea. El adulto hace de aduanero («¡Eso no pasa!»). En el aula, un alumno hace de aduanero por parejas.</div>
-{PJ('maestro_saludo', 'right:40px;bottom:0;height:250px')}""")
+<div class="papel bocata grande2" style="left:26px;right:26px;top:70px;height:auto;font-size:25px;background-color:#F0CD5A">El maestro explica y da la señal. El alumnado demuestra y ensaya. En casa, lo mismo con la mochila y la mesa.</div>
+{PJ('maestro_explica', 'right:40px;bottom:0;height:250px')}""")
 
 # 9 · QUÉ SE OBSERVA
 S.append(f"""<div class=ptag style="top:16px">QUÉ SE OBSERVA</div>
-{card('Que el niño explique el canje con sus palabras, no que haga la cuenta rápido.', 70, 'tarj', '', '#F1EAD6')}
-{IC('bocadillos', 150, 'right:30px;top:330px;transform:rotate(-6deg)')}
+{card('Si recogen sin que se lo digas, si dejan la clase ordenada y si piden la palabra levantando la mano.', 70, 'tarj', '', '#F1EAD6')}
+{IC('documento_lupa', 150, 'right:30px;top:340px;transform:rotate(-6deg)')}
 {PJ('nina_feliz', 'left:50px;bottom:0;height:230px')}""")
 
 # 10 · CIERRE
 S.append(f"""{etiqueta('LA PIZARRA DE NICO')}
-<div class=preg style="top:56px;font-size:46px"><div>¿Cómo se llama</div><div class=oro>tu aduana?</div></div>
-<div class=cuenta style="top:250px">Cuéntamelo 👇</div>
-<div class=gratis style="top:300px;font-size:30px">Fichas gratis: lapizarradenico.netlify.app</div>
-<div class=guarda style="left:30px;top:430px;font-size:18px">Guárdalo para la mesa</div>
-<div class=pie style="bottom:40px;left:30px;right:100px;font-size:12px;line-height:1.45">Me inspiro en Zoltán Dienes, «Building up Mathematics». Aplicación a primaria: idea propia.</div>""")
+<div class=preg style="top:56px;font-size:46px"><div>¿Qué rutina se te</div><div class=oro>enfría más?</div></div>
+<div class=cuenta style="top:250px">Guárdalo para la vuelta</div>
+<div class=gratis style="top:300px;font-size:26px">Las actividades las iré subiendo a la web (enlace en mi perfil).</div>
+<div class=pie style="bottom:40px;left:30px;right:100px;font-size:12px;line-height:1.45">Me inspiro en Harry K. Wong y Rosemary Wong, «The First Days of School». Aplicación a primaria: idea propia.</div>""")
 
 # línea de tiza que cruza las 10 diapositivas
 pts = [f'{k},{650 + 9 * math.sin(k / 170) + 4 * math.sin(k / 53):.1f}' for k in range(0, 5401, 30)]
