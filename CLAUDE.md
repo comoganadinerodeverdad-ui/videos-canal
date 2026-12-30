@@ -310,3 +310,9 @@ Nico solo te manda el **audio**. El guion y todo lo demás ya están en la cola.
 - Antes de montar, analizar cada toma por silencios (no solo por el principio y el final de la toma). Un hueco interno de 1 o 2 s es un fallo.
 - `preparar_voz.py` acorta los huecos internos a `MAX_HUECO` (0,28 s) y usa `PAUSA` de 0,40 s entre frases. Comprobar después con `silencedetect` que no queda ningún hueco largo.
 - Revisar sobre todo el principio del reel: el primer segundo de voz debe estar pegado al inicio.
+
+## Regla fija de estados en la cola (Nico, 30-dic)
+- `produccion/COLA.md` (rama `entregas`): cuando Nico apruebe una pieza en el chat (diga «aprobado», «sí», «ok» o «está aprobado»), cambia en ese mismo momento su fila a `aprobado`, escribe la fecha y hora de la aprobación y haz push a `entregas`.
+- Lo mismo con cualquier cambio que él pida.
+- No dejes una pieza aprobada en `entregado`: el asistente de publicación solo programa las filas `aprobado`.
+- Nunca hagas push a `main`.
