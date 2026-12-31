@@ -16,21 +16,20 @@ import wave
 
 import numpy as np
 
-ORIGINAL = 'audio.mp3'   # grabación de Nico del 29-dic (tomas en produccion/cola/2027-01-02/audio_tomas.md)
+ORIGINAL = 'audio.mp3'   # audio de Nico del 31-dic (tomas en produccion/cola/2027-01-07/audio_tomas.md)
 SR = 48000
 # Frase -> trozos (archivo, inicio, fin): la última toma buena de cada frase, en orden del reel
 TOMAS = [
-    ('s1_gancho', [(ORIGINAL, 6.24, 9.24)]),
-    ('s2_imaginamos', [(ORIGINAL, 11.34, 13.50)]),
-    ('s3_woop', [(ORIGINAL, 16.10, 20.08)]),
-    ('s4_deseo', [(ORIGINAL, 22.57, 25.83)]),
-    ('s5_resultado', [(ORIGINAL, 27.92, 32.51)]),
-    ('s6_obstaculo', [(ORIGINAL, 33.60, 39.03)]),
-    ('s7_plan', [(ORIGINAL, 41.12, 45.71)]),
-    ('s8_pagina', [(ORIGINAL, 49.54, 53.20)]),
-    ('s9_cuatro', [(ORIGINAL, 55.32, 58.17)]),
-    ('s10_credito', [(ORIGINAL, 68.93, 71.59)]),
-    ('s11_pregunta', [(ORIGINAL, 73.30, 76.23)]),
+    ('s1_gancho', [(ORIGINAL, 5.20, 12.01)]),
+    ('s2_trimestre', [(ORIGINAL, 24.64, 27.76)]),
+    ('s3_observatorio', [(ORIGINAL, 43.83, 49.99)]),
+    ('s4_clima', [(ORIGINAL, 58.73, 64.87)]),
+    ('s5_pescador', [(ORIGINAL, 74.12, 79.45)]),
+    ('s6_galerna1878', [(ORIGINAL, 82.46, 89.32)]),
+    ('s7_estrellas', [(ORIGINAL, 90.65, 96.09)]),
+    ('s8_luminica', [(ORIGINAL, 98.05, 102.06)]),
+    ('s9_informe', [(ORIGINAL, 104.57, 110.45)]),
+    ('s10_cierre', [(ORIGINAL, 113.09, 118.33)]),
 ]
 NIVEL_DB = -21         # volumen medio (con voz) al que se iguala cada frase
 PAUSA_INTERNA = 0.20   # entre los dos trozos de una misma frase

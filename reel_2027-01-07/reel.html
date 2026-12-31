@@ -964,8 +964,8 @@ ESC.push({
 // 6 · «La galerna del Sábado de Gloria de 1878…» Mar oscuro y olas altas (Three.js), con el barco en la tormenta.
 ESC.push({
   id: 's6_galerna1878', cola: .3,
-  frase: 'La galerna del Sábado de Gloria de 1878 costó la vida a muchos pescadores del Cantábrico.',
-  claves: { anio: '1878' },
+  frase: 'La galerna del Sábado de Gloria de mil ochocientos setenta y ocho costó la vida a muchos pescadores del Cantábrico.',
+  claves: { anio: 'ochocientos' },
   html: () => CIELO_FONDO('to bottom,#0F1A22 0px,#24363F 700px,#3C4C52 1200px,#2D3E36 1920px') +
     '<div id="s6_cv" style="position:absolute;inset:0"></div>' +
     kw('s6_k', 540, 300, '1878', C.coral, 230) +
@@ -1129,11 +1129,16 @@ function calcTimes() {
   window.TABLA_TIEMPOS = ESC.map(sc => ({ escena: sc.id, inicio: +sc.T0.toFixed(2), dur: sc.D,
     claves: Object.fromEntries(Object.entries(sc.K).map(([k, v]) => [k, +(sc.T0 + v).toFixed(2)])) }));
 }
+// Tarjeta de título: los primeros 0,3 s del vídeo (regla de portada, Nico 31-dic). Texto: TITULO_TARJETA.
+const TITULO_TARJETA = ['MIRA EL', 'CIELO'];
 function build() {
   document.getElementById('stage').innerHTML =
     ESC.map(sc => `<div class="scene" id="sc_${sc.id}">${sc.html()}</div>`).join('') +
+    '<div id="tit_fondo" style="position:absolute;inset:0;background:#2D3E36;z-index:98;display:none"></div>' +
+    O('tit_card', 540, 900, portada(TITULO_TARJETA), 'portada', 'width:860px') +
     O('nv', 977, 1620, `<img src="assets/logo_nv.png" alt="NV">`, 'nv');
   document.getElementById('nv').style.zIndex = 100;   // la marca NV siempre por encima
+  document.getElementById('tit_card').style.zIndex = 99; document.getElementById('tit_card').style.display = 'none';
 }
 // Cámara: acercamiento lento durante la escena + golpe (zoom y temblor) en cada efecto
 function camara(sc, tl) {
@@ -1148,6 +1153,8 @@ function camara(sc, tl) {
 const OV = .16; // solape de las transiciones
 function renderAt(t) {
   GT = t;
+  const enTit = t < .3 - 1e-6 && !new URLSearchParams(location.search).has('portada');
+  G('tit_fondo').style.display = G('tit_card').style.display = enTit ? 'block' : 'none';
   ESC.forEach((sc, i) => {
     const tl = t - sc.T0, last = i === ESC.length - 1, el = G('sc_' + sc.id);
     const next = ESC[i + 1], inOv = sc.trans === 'cut' ? 0 : OV, outOv = next && next.trans !== 'cut' ? OV : 0;
