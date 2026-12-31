@@ -1,0 +1,202 @@
+[
+ {
+  "t": 0,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 3.145,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 4.699,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 5.745,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 7.21,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 7.963,
+  "tipo": "paper",
+  "dur": 0
+ },
+ {
+  "t": 8.67,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 9.887,
+  "tipo": "sparkle",
+  "dur": 0
+ },
+ {
+  "t": 10.59,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 11.399,
+  "tipo": "paper",
+  "dur": 0
+ },
+ {
+  "t": 11.967,
+  "tipo": "paper",
+  "dur": 0
+ },
+ {
+  "t": 12.686,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 13.614,
+  "tipo": "swish",
+  "dur": 0
+ },
+ {
+  "t": 14.966,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 18.08,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 18.35,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 19.092,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 21.212,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 22.41,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 23.693,
+  "tipo": "sparkle",
+  "dur": 0
+ },
+ {
+  "t": 25.643,
+  "tipo": "swish",
+  "dur": 0
+ },
+ {
+  "t": 27.429,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 28.62,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 31.146,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 32.937,
+  "tipo": "boing",
+  "dur": 0
+ },
+ {
+  "t": 34.356,
+  "tipo": "boing",
+  "dur": 0
+ },
+ {
+  "t": 35.09,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 37.101,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 37.802,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 39.368,
+  "tipo": "sparkle",
+  "dur": 0
+ },
+ {
+  "t": 41.63,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 42.203,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 43.183,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 43.97,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 45.233,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 45.856,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 47.55,
+  "tipo": "whoosh",
+  "dur": 0
+ },
+ {
+  "t": 47.973,
+  "tipo": "pop",
+  "dur": 0
+ },
+ {
+  "t": 49.08,
+  "tipo": "ding",
+  "dur": 0
+ },
+ {
+  "t": 49.945,
+  "tipo": "pop",
+  "dur": 0
+ }
+]

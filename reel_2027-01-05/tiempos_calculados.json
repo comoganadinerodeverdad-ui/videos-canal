@@ -1,0 +1,110 @@
+[
+  {
+    "escena": "s1_gancho",
+    "inicio": 0,
+    "dur": 7.21,
+    "claves": {
+      "fracciones": 0.98,
+      "medio": 3.15,
+      "octavos": 4.7,
+      "tira": 5.74
+    }
+  },
+  {
+    "escena": "s2_mitad",
+    "inicio": 7.21,
+    "dur": 3.38,
+    "claves": {
+      "mitad": 7.96,
+      "medio": 8.67,
+      "colorear": 9.89
+    }
+  },
+  {
+    "escena": "s3_octavos",
+    "inicio": 10.59,
+    "dur": 7.49,
+    "claves": {
+      "doblo": 11.4,
+      "mas": 11.97,
+      "octavos": 12.69,
+      "desdoblo": 13.61,
+      "cuento": 14.48,
+      "cuatro": 14.97,
+      "cubren": 16.39
+    }
+  },
+  {
+    "escena": "s4_equivalentes",
+    "inicio": 18.08,
+    "dur": 4.33,
+    "claves": {
+      "mismo": 18.35,
+      "dos": 19.09,
+      "equiv": 21.21
+    }
+  },
+  {
+    "escena": "s5_pizza",
+    "inicio": 22.41,
+    "dur": 6.21,
+    "claves": {
+      "usas": 22.66,
+      "pizza": 23.69,
+      "comes": 25.64,
+      "media": 27.43
+    }
+  },
+  {
+    "escena": "s6_taza",
+    "inicio": 28.62,
+    "dur": 6.47,
+    "claves": {
+      "cocina": 28.87,
+      "media": 31.15,
+      "cuarto": 32.94,
+      "dos": 34.36
+    }
+  },
+  {
+    "escena": "s7_tiempo",
+    "inicio": 35.09,
+    "dur": 6.54,
+    "claves": {
+      "tiempo": 35.57,
+      "hora": 37.1,
+      "treinta": 37.8,
+      "euro": 39.37,
+      "cent": 40.07
+    }
+  },
+  {
+    "escena": "s8_mismo",
+    "inicio": 41.63,
+    "dur": 2.34,
+    "claves": {
+      "mismo": 42.2,
+      "nombre": 43.18
+    }
+  },
+  {
+    "escena": "s9_credito",
+    "inicio": 43.97,
+    "dur": 3.58,
+    "claves": {
+      "van": 45.23,
+      "aplic": 45.86
+    }
+  },
+  {
+    "escena": "s10_pizza16",
+    "inicio": 47.55,
+    "dur": 8.16,
+    "claves": {
+      "pizza": 47.97,
+      "dieciseis": 49.08,
+      "cuantos": 49.94,
+      "dimelo": 51.29
+    }
+  }
+]
