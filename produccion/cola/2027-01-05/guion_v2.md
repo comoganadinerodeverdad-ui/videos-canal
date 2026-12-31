@@ -3,7 +3,7 @@
 Idea: cada paso del método se hace con la tira de papel y, en ese mismo paso, la fracción se relaciona con su decimal y su porcentaje.
 En pantalla solo cifras escritas (1/2, 0,5, 50 %). La voz va tal cual la grabes.
 
-1. Así lo explico en clase: con una tira de papel. ¿Un medio es lo mismo que cuatro octavos? Lo vemos doblándola.
+1. Fracciones equivalentes: son distintos nombres para el mismo trozo. Así se lo explico a mis alumnos, con una tira de papel. ¿Un medio es lo mismo que cuatro octavos? Lo vemos doblándola.
 2. Primer paso: la doblo por la mitad. Ya tengo una parte de dos: un medio. En decimal, cero coma cinco. En porcentaje, el cincuenta por ciento.
 3. Segundo paso: la vuelvo a doblar, y otra vez más. Ahora son ocho partes iguales. Coloreo cuatro: cuatro octavos.
 4. Tercer paso: cuatro octavos, ¿cuánto es? Cero coma cinco. El cincuenta por ciento. Lo mismo que el medio de antes.
