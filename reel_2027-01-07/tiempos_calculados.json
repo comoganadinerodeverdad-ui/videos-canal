@@ -1,0 +1,84 @@
+[
+  {
+    "escena": "s1_gancho",
+    "inicio": 0,
+    "dur": 4.6,
+    "claves": {
+      "cielo": 0.48
+    }
+  },
+  {
+    "escena": "s2_trimestre",
+    "inicio": 4.6,
+    "dur": 3.8,
+    "claves": {
+      "trimestre": 7.64
+    }
+  },
+  {
+    "escena": "s3_observatorio",
+    "inicio": 8.4,
+    "dur": 4.9,
+    "claves": {
+      "observatorio": 9.66,
+      "anemometro": 12.21
+    }
+  },
+  {
+    "escena": "s4_clima",
+    "inicio": 13.3,
+    "dur": 5,
+    "claves": {
+      "clima": 17.09
+    }
+  },
+  {
+    "escena": "s5_pescador",
+    "inicio": 18.3,
+    "dur": 4.6,
+    "claves": {
+      "galerna": 21.46
+    }
+  },
+  {
+    "escena": "s6_galerna1878",
+    "inicio": 22.9,
+    "dur": 4.8,
+    "claves": {
+      "anio": 24.85
+    }
+  },
+  {
+    "escena": "s7_estrellas",
+    "inicio": 27.7,
+    "dur": 4.9,
+    "claves": {
+      "estrellas": 30.16
+    }
+  },
+  {
+    "escena": "s8_luminica",
+    "inicio": 32.6,
+    "dur": 4.4,
+    "claves": {
+      "contaminacion": 33.83,
+      "luminica": 34.73
+    }
+  },
+  {
+    "escena": "s9_informe",
+    "inicio": 37,
+    "dur": 4.6,
+    "claves": {
+      "informe": 38
+    }
+  },
+  {
+    "escena": "s10_cierre",
+    "inicio": 41.6,
+    "dur": 4.6,
+    "claves": {
+      "cuentamelo": 43.59
+    }
+  }
+]
