@@ -2,6 +2,9 @@
 
 Nico solo envía su audio. Todo lo demás se coordina aquí, en la rama `entregas`.
 
+**REGLA DE NICO (2-ene): TIKTOK LO SUBE CLAUDE, NUNCA NICO.** Si TikTok deja una publicación como borrador (`deliveredAsDraft`), Claude busca la manera de publicarla (reintentar con un post nuevo, publicar al momento) antes de pedírselo a Nico. El asistente de recogida y las tareas de una sola vez deben comprobar el estado de TikTok tras publicar y reintentar si queda en borrador.
+**REGLA DE NICO (2-ene): AL FINAL DE CADA MENSAJE A NICO VA EL AUDIO PENDIENTE** (el guion que espera su grabación).
+
 ## Para Claude Code
 **Atajo de audio:** Nico puede mandar el audio al asistente de publicación en vez de a ti. Entonces lo encontrarás en
 `produccion/cola/<fecha>/audio.mp3` (rama `entregas`, haz `git fetch origin entregas`) y la pieza tendrá estado `audio recibido`.
